@@ -316,7 +316,10 @@
         <img id="imgPreviewTag" src="" alt="Preview" />
       </div>
       <div id="imgPreviewTitle" style="color:#fff; font-size:13px; margin-top:8px;"></div>
-      <button type="button" id="closeImgModalBtn" class="btn btn-sm btn-danger img-modal-close">Close</button>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" id="modalDirectSaveBtn" class="btn btn-sm btn-approve" style="display:none;">Save / Share</button>
+        <button type="button" id="closeImgModalBtn" class="btn btn-sm btn-danger">Close</button>
+      </div>
     </div>
   </div>
   <script>
@@ -1878,6 +1881,11 @@
       if (!imgModal) return;
       resetImageViewerState();
       if (imgModalTag) imgModalTag.src = "";
+      const directSaveBtn = el("modalDirectSaveBtn");
+      if (directSaveBtn) {
+        directSaveBtn.style.display = "none";
+        directSaveBtn.onclick = null;
+      }
       imgModal.classList.remove("open");
     }
     if (imgModalViewport) {
@@ -2637,15 +2645,55 @@
         while (n--) u8arr[n] = bstr.charCodeAt(n);
         return new Blob([u8arr], { type: mime });
       };
-      const showImageSaveFallback = (dataUrl, titleText, filename) => {
+      const triggerSystemFileShare = async (blob, filename, titleText) => {
+        const fileObj = new File([blob], filename, { type: "image/jpeg" });
+        if (typeof navigator.share === "function") {
+          const canShareFiles = typeof navigator.canShare === "function" ? navigator.canShare({ files: [fileObj] }) : true;
+          if (canShareFiles) {
+            await navigator.share({
+              files: [fileObj],
+              title: titleText || filename
+            });
+            return true;
+          }
+        }
+        return false;
+      };
+      const showImageSaveFallback = (dataUrl, titleText, filename, blob = null) => {
         if (imgModal && imgModalTag) {
           resetImageViewerState();
           imgModalTag.src = dataUrl;
           if (imgModalTitle) {
             const hint = window.appState.lang === "ur"
-              ? `نام: ${filename} — محفوظ کرنے کے لیے تصویر پر انگلی دبا کر رکھیں (Save Image)`
-              : `File: ${filename} — Press and hold the image to Save / Download`;
+              ? `فائل: ${filename} — نیچے 'Save / Share' دبائیں یا تصویر پر انگلی دبا کر رکھیں`
+              : `File: ${filename} — Tap 'Save / Share' below or press and hold the image`;
             imgModalTitle.textContent = `${titleText} | ${hint}`;
+          }
+          const directSaveBtn = el("modalDirectSaveBtn");
+          if (directSaveBtn) {
+            directSaveBtn.style.display = "inline-block";
+            directSaveBtn.textContent = window.appState.lang === "ur" ? "محفوظ / شیئر کریں" : "Save / Share";
+            directSaveBtn.onclick = async () => {
+              try {
+                const targetBlob = blob || dataUrlToBlob(dataUrl);
+                const shared = await triggerSystemFileShare(targetBlob, filename, titleText);
+                if (shared) {
+                  window.showAdminMsg(
+                    window.appState.lang === "ur" ? `تصویر شیئر / محفوظ ہو گئی: ${filename}` : `Image shared/saved: ${filename}`,
+                    "success"
+                  );
+                } else {
+                  window.showAdminMsg(
+                    window.appState.lang === "ur" ? "اس ایپ ویو میں ڈائریکٹ شیئر سپورٹ نہیں ہے؛ تصویر پر انگلی دبا کر سیو کریں یا 'شیئر کریں' بٹن سے اخراجات فولڈر میں بھیجیں۔" : "Direct share is not supported in this view; long-press the image to save.",
+                    "error"
+                  );
+                }
+              } catch (err) {
+                if (err && err.name !== "AbortError") {
+                  window.showAdminMsg(err && err.message ? err.message : "Share failed", "error");
+                }
+              }
+            };
           }
           imgModal.classList.add("open");
         }
@@ -2653,12 +2701,8 @@
       const saveJpegDirectly = async (dataUrl, filename, titleText) => {
         const blob = dataUrlToBlob(dataUrl);
         try {
-          const fileObj = new File([blob], filename, { type: "image/jpeg" });
-          if (typeof navigator.share === "function" && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
-            await navigator.share({
-              files: [fileObj],
-              title: titleText || filename
-            });
+          const shared = await triggerSystemFileShare(blob, filename, titleText);
+          if (shared) {
             window.showAdminMsg(
               window.appState.lang === "ur" ? `تصویر تیار ہے: ${filename}` : `Image ready: ${filename}`,
               "success"
@@ -2670,7 +2714,7 @@
             return;
           }
         }
-        showImageSaveFallback(dataUrl, titleText, filename);
+        showImageSaveFallback(dataUrl, titleText, filename, blob);
       };
       el("openLedgerDownloadModalBtn").addEventListener("click", () => { if (dlModal) dlModal.style.display = "flex"; });
       el("closeLedgerDlModalBtn").addEventListener("click", () => { if (dlModal) dlModal.style.display = "none"; });

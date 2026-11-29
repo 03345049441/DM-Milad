@@ -2652,9 +2652,9 @@
       };
       const saveJpegDirectly = async (dataUrl, filename, titleText) => {
         const isWebView = /; wv\)|Android.*Version\/[0-9.]+/i.test(navigator.userAgent || "");
-        try {
-          const blob = dataUrlToBlob(dataUrl);
-          if (!isWebView && typeof window.showSaveFilePicker === "function") {
+        const blob = dataUrlToBlob(dataUrl);
+        if (!isWebView && typeof window.showSaveFilePicker === "function") {
+          try {
             const handle = await window.showSaveFilePicker({
               suggestedName: filename,
               types: [{ description: "JPEG Image", accept: { "image/jpeg": [".jpg", ".jpeg"] } }]
@@ -2667,29 +2667,36 @@
               "success"
             );
             return;
+          } catch (err) {
+            // Fall back cleanly if mobile browser rejects or aborts showSaveFilePicker
           }
-          if (!isWebView) {
+        }
+        if (!isWebView) {
+          try {
             const blobUrl = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = blobUrl;
             a.download = filename;
+            a.rel = "noopener";
+            a.style.display = "none";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
-            return;
-          }
-        } catch (err) {
-          if (err && err.name === "AbortError") {
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
             window.showAdminMsg(
-              window.appState.lang === "ur"
-                ? "ڈاؤن لوڈ منسوخ کر دیا گیا یا فائل پہلے سے موجود ہونے پر اوور رائٹ نہیں کی گئی۔"
-                : "Download cancelled or existing file not overwritten.",
-              "error"
+              window.appState.lang === "ur" ? `ڈاؤن لوڈ شروع ہو گیا: ${filename}` : `Download started: ${filename}`,
+              "success"
             );
             return;
-          }
+          } catch (e) {}
         }
+        try {
+          const fileObj = new File([blob], filename, { type: "image/jpeg" });
+          if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+            await navigator.share({ files: [fileObj], title: titleText || filename });
+            return;
+          }
+        } catch (e) {}
         showImageSaveFallback(dataUrl, titleText, filename);
       };
       el("openLedgerDownloadModalBtn").addEventListener("click", () => { if (dlModal) dlModal.style.display = "flex"; });

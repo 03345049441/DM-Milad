@@ -371,8 +371,8 @@ window.upgradeDateInputs = (root = document) => {
       monthSel.appendChild(opt);
     });
 
-    const minYear = Math.min(2016, curY);
-    const maxYear = Math.max(2026, curY);
+    const minYear = Math.min(2000, curY);
+    const maxYear = Math.max(2050, curY);
     for (let y = minYear; y <= maxYear; y += 1) {
       const opt = document.createElement("option");
       opt.value = String(y);
@@ -995,7 +995,7 @@ async function renderAccountsLedgerSection(area, { silent = false } = {}) {
   const prevScrollY = window.scrollY || 0;
   const snap = await getDocs(collection(db, "accounts_ledger"));
   const allEntries = [];
-  const yearsSet = new Set(["2020", "2024", "2025", "2026", String(new Date().getFullYear())]);
+  const yearsSet = new Set(Array.from({ length: 51 }, (_, i) => String(2000 + i)));
 
   snap.forEach((d) => {
     const data = d.data();
@@ -1015,7 +1015,8 @@ async function renderAccountsLedgerSection(area, { silent = false } = {}) {
 
   const sortedYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
   if (!window.appState.ledgerYear || !yearsSet.has(window.appState.ledgerYear)) {
-    window.appState.ledgerYear = sortedYears[0];
+    const curYrStr = String(new Date().getFullYear());
+    window.appState.ledgerYear = yearsSet.has(curYrStr) ? curYrStr : sortedYears[0];
   }
   const activeYear = window.appState.ledgerYear;
   const activeTab = window.appState.ledgerViewTab || "classic_exp";

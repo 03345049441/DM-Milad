@@ -316,8 +316,10 @@
         <img id="imgPreviewTag" src="" alt="Preview" />
       </div>
       <div id="imgPreviewTitle" style="color:#fff; font-size:13px; margin-top:8px;"></div>
-      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+      <div id="imgModalStatusMsg" style="color:#fde047; font-size:12px; font-weight:700; margin-top:6px; min-height:18px;"></div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
         <button type="button" id="modalDirectSaveBtn" class="btn btn-sm btn-approve" style="display:none;">Save / Share</button>
+        <button type="button" id="modalOpenBlobBtn" class="btn btn-sm btn-edit" style="display:none;">Open Image</button>
         <button type="button" id="closeImgModalBtn" class="btn btn-sm btn-danger">Close</button>
       </div>
     </div>
@@ -1886,6 +1888,13 @@
         directSaveBtn.style.display = "none";
         directSaveBtn.onclick = null;
       }
+      const openBlobBtn = el("modalOpenBlobBtn");
+      if (openBlobBtn) {
+        openBlobBtn.style.display = "none";
+        openBlobBtn.onclick = null;
+      }
+      const statusMsgEl = el("imgModalStatusMsg");
+      if (statusMsgEl) statusMsgEl.textContent = "";
       imgModal.classList.remove("open");
     }
     if (imgModalViewport) {
@@ -2665,10 +2674,12 @@
           imgModalTag.src = dataUrl;
           if (imgModalTitle) {
             const hint = window.appState.lang === "ur"
-              ? `فائل: ${filename} — نیچے 'Save / Share' دبائیں یا تصویر پر انگلی دبا کر رکھیں`
-              : `File: ${filename} — Tap 'Save / Share' below or press and hold the image`;
+              ? `فائل: ${filename}`
+              : `File: ${filename}`;
             imgModalTitle.textContent = `${titleText} | ${hint}`;
           }
+          const statusMsgEl = el("imgModalStatusMsg");
+          if (statusMsgEl) statusMsgEl.textContent = "";
           const directSaveBtn = el("modalDirectSaveBtn");
           if (directSaveBtn) {
             directSaveBtn.style.display = "inline-block";
@@ -2678,20 +2689,41 @@
                 const targetBlob = blob || dataUrlToBlob(dataUrl);
                 const shared = await triggerSystemFileShare(targetBlob, filename, titleText);
                 if (shared) {
-                  window.showAdminMsg(
-                    window.appState.lang === "ur" ? `تصویر شیئر / محفوظ ہو گئی: ${filename}` : `Image shared/saved: ${filename}`,
-                    "success"
-                  );
+                  if (statusMsgEl) statusMsgEl.textContent = window.appState.lang === "ur" ? `تصویر تیار ہو گئی: ${filename}` : `Image ready: ${filename}`;
                 } else {
-                  window.showAdminMsg(
-                    window.appState.lang === "ur" ? "اس ایپ ویو میں ڈائریکٹ شیئر سپورٹ نہیں ہے؛ تصویر پر انگلی دبا کر سیو کریں یا 'شیئر کریں' بٹن سے اخراجات فولڈر میں بھیجیں۔" : "Direct share is not supported in this view; long-press the image to save.",
-                    "error"
-                  );
+                  if (statusMsgEl) {
+                    statusMsgEl.textContent = window.appState.lang === "ur"
+                      ? "اس WebView میں شیئر مینیو دستیاب نہیں؛ 'تصویر کھولیں' دبائیں یا 'شیئر کریں' سے اخراجات فولڈر میں بھیجیں۔"
+                      : "Share sheet unavailable in WebView; tap 'Open Image' or share to Expenses folder.";
+                  }
                 }
               } catch (err) {
                 if (err && err.name !== "AbortError") {
-                  window.showAdminMsg(err && err.message ? err.message : "Share failed", "error");
+                  if (statusMsgEl) statusMsgEl.textContent = err && err.message ? err.message : "Share failed";
                 }
+              }
+            };
+          }
+          const openBlobBtn = el("modalOpenBlobBtn");
+          if (openBlobBtn) {
+            openBlobBtn.style.display = "inline-block";
+            openBlobBtn.textContent = window.appState.lang === "ur" ? "تصویر کھولیں" : "Open Image";
+            openBlobBtn.onclick = () => {
+              try {
+                const targetBlob = blob || dataUrlToBlob(dataUrl);
+                const blobUrl = URL.createObjectURL(targetBlob);
+                const a = document.createElement("a");
+                a.href = blobUrl;
+                a.download = filename;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.open(blobUrl, "_blank", "noopener,noreferrer");
+                setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 30000);
+              } catch (err) {
+                if (statusMsgEl) statusMsgEl.textContent = err && err.message ? err.message : "Open failed";
               }
             };
           }

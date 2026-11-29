@@ -2651,52 +2651,25 @@
         }
       };
       const saveJpegDirectly = async (dataUrl, filename, titleText) => {
-        const isWebView = /; wv\)|Android.*Version\/[0-9.]+/i.test(navigator.userAgent || "");
         const blob = dataUrlToBlob(dataUrl);
-        if (!isWebView && typeof window.showSaveFilePicker === "function") {
-          try {
-            const handle = await window.showSaveFilePicker({
-              suggestedName: filename,
-              types: [{ description: "JPEG Image", accept: { "image/jpeg": [".jpg", ".jpeg"] } }]
-            });
-            const writable = await handle.createWritable();
-            await writable.write(blob);
-            await writable.close();
-            window.showAdminMsg(
-              window.appState.lang === "ur" ? `تصویر محفوظ ہو گئی: ${handle.name}` : `Image saved: ${handle.name}`,
-              "success"
-            );
-            return;
-          } catch (err) {
-            // Fall back cleanly if mobile browser rejects or aborts showSaveFilePicker
-          }
-        }
-        if (!isWebView) {
-          try {
-            const blobUrl = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = blobUrl;
-            a.download = filename;
-            a.rel = "noopener";
-            a.style.display = "none";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
-            window.showAdminMsg(
-              window.appState.lang === "ur" ? `ڈاؤن لوڈ شروع ہو گیا: ${filename}` : `Download started: ${filename}`,
-              "success"
-            );
-            return;
-          } catch (e) {}
-        }
         try {
           const fileObj = new File([blob], filename, { type: "image/jpeg" });
-          if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
-            await navigator.share({ files: [fileObj], title: titleText || filename });
+          if (typeof navigator.share === "function" && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+            await navigator.share({
+              files: [fileObj],
+              title: titleText || filename
+            });
+            window.showAdminMsg(
+              window.appState.lang === "ur" ? `تصویر تیار ہے: ${filename}` : `Image ready: ${filename}`,
+              "success"
+            );
             return;
           }
-        } catch (e) {}
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            return;
+          }
+        }
         showImageSaveFallback(dataUrl, titleText, filename);
       };
       el("openLedgerDownloadModalBtn").addEventListener("click", () => { if (dlModal) dlModal.style.display = "flex"; });

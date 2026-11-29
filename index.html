@@ -2693,8 +2693,8 @@
                 } else {
                   if (statusMsgEl) {
                     statusMsgEl.textContent = window.appState.lang === "ur"
-                      ? "اس WebView میں شیئر مینیو دستیاب نہیں؛ 'تصویر کھولیں' دبائیں یا 'شیئر کریں' سے اخراجات فولڈر میں بھیجیں۔"
-                      : "Share sheet unavailable in WebView; tap 'Open Image' or share to Expenses folder.";
+                      ? "اس WebView میں سسٹم شیئر مینیو دستیاب نہیں؛ 'ڈاؤن لوڈ آزمائیں' دبائیں یا مین اسکرین پر 'شیئر کریں' سے اخراجات فولڈر میں سیو کریں۔"
+                      : "System share sheet is not available in this WebView; tap 'Try Download' or use Share on the main screen to save to Expenses.";
                   }
                 }
               } catch (err) {
@@ -2707,7 +2707,7 @@
           const openBlobBtn = el("modalOpenBlobBtn");
           if (openBlobBtn) {
             openBlobBtn.style.display = "inline-block";
-            openBlobBtn.textContent = window.appState.lang === "ur" ? "تصویر کھولیں" : "Open Image";
+            openBlobBtn.textContent = window.appState.lang === "ur" ? "ڈاؤن لوڈ آزمائیں" : "Try Download";
             openBlobBtn.onclick = () => {
               try {
                 const targetBlob = blob || dataUrlToBlob(dataUrl);
@@ -2715,15 +2715,17 @@
                 const a = document.createElement("a");
                 a.href = blobUrl;
                 a.download = filename;
-                a.target = "_blank";
-                a.rel = "noopener noreferrer";
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                window.open(blobUrl, "_blank", "noopener,noreferrer");
                 setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 30000);
+                if (statusMsgEl) {
+                  statusMsgEl.textContent = window.appState.lang === "ur"
+                    ? "ڈاؤن لوڈ کی درخواست بھیج دی گئی؛ اگر فائل سیو نہ ہو تو 'شیئر کریں' سے اخراجات فولڈر میں محفوظ کریں۔"
+                    : "Download triggered; if not saved by WebView, use Share to save in Expenses.";
+                }
               } catch (err) {
-                if (statusMsgEl) statusMsgEl.textContent = err && err.message ? err.message : "Open failed";
+                if (statusMsgEl) statusMsgEl.textContent = err && err.message ? err.message : "Download failed";
               }
             };
           }

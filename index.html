@@ -686,9 +686,15 @@
       return `<span dir="auto">${baseLabel}</span>`;
     };
     window.getOrderedYears2000To2050 = () => {
+      const nowYr = new Date().getFullYear();
+      const defStart = 2016;
+      const defEnd = nowYr;
       const list = [];
+      for (let y = defStart; y <= defEnd; y += 1) {
+        if (y >= 2000 && y <= 2050) list.push(y);
+      }
       for (let y = 2000; y <= 2050; y += 1) {
-        list.push(y);
+        if (y < defStart || y > defEnd) list.push(y);
       }
       return list;
     };
@@ -2509,7 +2515,9 @@
           _ts: parsed ? parsed.ts : 0
         });
       });
-      const sortedYears = Array.from(yearsSet).sort((a, b) => Number(a) - Number(b));
+      const baseOrdered = window.getOrderedYears2000To2050().map(String);
+      const extraYears = Array.from(yearsSet).filter((y) => !baseOrdered.includes(y)).sort((a, b) => Number(b) - Number(a));
+      const sortedYears = [...baseOrdered, ...extraYears];
       if (!window.appState.ledgerYear || (window.appState.ledgerYear !== "__ALL__" && !yearsSet.has(window.appState.ledgerYear))) {
         window.appState.ledgerYear = "__ALL__";
       }

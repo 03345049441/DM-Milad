@@ -686,15 +686,9 @@
       return `<span dir="auto">${baseLabel}</span>`;
     };
     window.getOrderedYears2000To2050 = () => {
-      const nowYr = new Date().getFullYear();
-      const defStart = nowYr - 10;
-      const defEnd = nowYr;
       const list = [];
-      for (let y = defStart; y <= defEnd; y += 1) {
-        if (y >= 2000 && y <= 2050) list.push(y);
-      }
       for (let y = 2000; y <= 2050; y += 1) {
-        if (y < defStart || y > defEnd) list.push(y);
+        list.push(y);
       }
       return list;
     };
@@ -920,18 +914,9 @@
           if (mVal === curM) opt.selected = true;
           monthSel.appendChild(opt);
         });
-        const defStartYr = nowYear - 10;
-        const defEndYr = nowYear;
         const minYear = 2000;
         const maxYear = 2050;
-        const orderedYears = [];
-        for (let y = defStartYr; y <= defEndYr; y += 1) {
-          if (y >= minYear && y <= maxYear) orderedYears.push(y);
-        }
-        for (let y = minYear; y <= maxYear; y += 1) {
-          if (y < defStartYr || y > defEndYr) orderedYears.push(y);
-        }
-        orderedYears.forEach((y) => {
+        window.getOrderedYears2000To2050().forEach((y) => {
           const opt = document.createElement("option");
           opt.value = String(y);
           opt.textContent = String(y);
@@ -1616,6 +1601,72 @@
           } catch (err) {
             if (saveBtn) saveBtn.disabled = false;
             window.showAdminMsg(err && err.message ? err.message : "Update failed", "error");
+          }
+        });
+        return;
+      }
+      if (ctx.type === "ledger_add") {
+        const l = window.appState.lang || "ur";
+        const initType = ctx.entryType === "income" ? "income" : "expense";
+        const initDate = ctx.defaultDate || todayISO();
+        const fallbackYear = ctx.defaultYear || String(new Date().getFullYear());
+        entryArea.innerHTML = `
+          <div class="entry-box" style="margin-top:0;">
+            <h4>${initType === "income" ? window.t("addIncomeEntryBtn") : window.t("addExpenseEntryBtn")}</h4>
+            <div class="field">
+              <label>${window.t("entryTypeLabel")}</label>
+              <select id="sepAddLedgerType">
+                <option value="income" ${initType === "income" ? "selected" : ""}>${window.t("typeIncomeOpt")}</option>
+                <option value="expense" ${initType === "expense" ? "selected" : ""}>${window.t("typeExpenseOpt")}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>${window.t("lblDate")}</label>
+              <input id="sepAddLedgerDate" type="date" class="date-ltr" value="${initDate}" />
+            </div>
+            <div class="field">
+              <label>${window.t("detailDescLabel")}</label>
+              <input id="sepAddLedgerDetail" type="text" dir="auto" value="" placeholder="${window.t("detailDescLabel")}" />
+            </div>
+            <div class="field">
+              <label>${window.t("colAmountShort")}</label>
+              <input id="sepAddLedgerAmount" type="number" value="" placeholder="1500" />
+            </div>
+            <div class="row-actions">
+              <button type="button" id="sepSaveLedgerAddBtn" class="btn btn-sm btn-approve">${window.t("saveLedgerEntryBtn")}</button>
+              <button type="button" id="sepCancelLedgerAddBtn" class="btn btn-sm btn-secondary">${window.t("cancelEditBtn")}</button>
+            </div>
+          </div>`;
+        if (typeof window.upgradeDateInputs === "function") window.upgradeDateInputs(entryArea);
+        el("sepCancelLedgerAddBtn").addEventListener("click", async () => { await window.closeEditWindowAndRestoreScroll(); });
+        el("sepSaveLedgerAddBtn").addEventListener("click", async () => {
+          const eType = el("sepAddLedgerType").value;
+          const eDate = el("sepAddLedgerDate").value;
+          const eDetail = el("sepAddLedgerDetail").value.trim();
+          const eAmount = Number(el("sepAddLedgerAmount").value);
+          if (!eDate || !eDetail || !eAmount) {
+            return window.showAdminMsg(l === "en" ? "Please enter date, detail, and amount." : "براہِ کرم تاریخ، تفصیل اور رقم درج کریں۔", "error");
+          }
+          const p = parseDateParts(eDate);
+          const eYear = p ? p.yyyy : fallbackYear;
+          el("sepSaveLedgerAddBtn").disabled = true;
+          try {
+            if (window.appState.handlers.addLedgerRecord) {
+              await window.appState.handlers.addLedgerRecord({
+                type: eType,
+                date: eDate,
+                year: eYear,
+                detail: eDetail,
+                detailUr: eDetail,
+                detailEn: eDetail,
+                amount: eAmount
+              });
+            }
+            window.showAdminMsg(l === "en" ? "Entry saved." : "اندراج محفوظ ہو گیا۔", "success");
+            await window.closeEditWindowAndRestoreScroll();
+          } catch (err) {
+            if (el("sepSaveLedgerAddBtn")) el("sepSaveLedgerAddBtn").disabled = false;
+            window.showAdminMsg(err && err.message ? err.message : "Save failed", "error");
           }
         });
         return;
@@ -2458,9 +2509,7 @@
           _ts: parsed ? parsed.ts : 0
         });
       });
-      const baseOrdered = window.getOrderedYears2000To2050().map(String);
-      const extraYears = Array.from(yearsSet).filter((y) => !baseOrdered.includes(y)).sort((a, b) => Number(b) - Number(a));
-      const sortedYears = [...baseOrdered, ...extraYears];
+      const sortedYears = Array.from(yearsSet).sort((a, b) => Number(a) - Number(b));
       if (!window.appState.ledgerYear || (window.appState.ledgerYear !== "__ALL__" && !yearsSet.has(window.appState.ledgerYear))) {
         window.appState.ledgerYear = "__ALL__";
       }
@@ -2672,8 +2721,22 @@
           }
         });
       };
-      el("openLedgerIncomeFormBtn").addEventListener("click", () => openLedgerEntryForm("income", null));
-      el("openLedgerExpenseFormBtn").addEventListener("click", () => openLedgerEntryForm("expense", null));
+      const openDedicatedLedgerAdd = (entryKind) => {
+        const defaultYrForNew = isAllYears ? String(new Date().getFullYear()) : activeYear;
+        window.appState.editReturnScrollY = window.scrollY || 0;
+        window.appState.addWindowOpen = false;
+        window.appState.editWindowOpen = true;
+        window.appState.editContext = {
+          type: "ledger_add",
+          entryType: entryKind,
+          defaultDate: `${defaultYrForNew}-${todayISO().slice(5)}`,
+          defaultYear: defaultYrForNew
+        };
+        syncAddWindowVisibility(window.appState.activeSection);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+      el("openLedgerIncomeFormBtn").addEventListener("click", () => openDedicatedLedgerAdd("income"));
+      el("openLedgerExpenseFormBtn").addEventListener("click", () => openDedicatedLedgerAdd("expense"));
       area.querySelectorAll("[data-ledger-edit]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const found = allEntries.find((x) => x.id === btn.dataset.ledgerEdit);
@@ -3230,6 +3293,16 @@
     window.appState.handlers.saveMediaRecordEdit = async (colName, docId, updatedFields) => {
       if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
       await updateDoc(doc(db, colName, docId), updatedFields);
+    };
+    window.appState.handlers.addLedgerRecord = async (payload) => {
+      if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
+      await addDoc(collection(db, "accounts_ledger"), {
+        ...payload,
+        createdAt: serverTimestamp()
+      });
+      if (payload.type === "expense") {
+        await syncYearExpenseTableToExpenses(payload.year);
+      }
     };
     window.appState.handlers.saveLedgerRecordEdit = async (oldItem, updatedFields) => {
       if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));

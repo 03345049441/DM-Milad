@@ -363,10 +363,10 @@
         regName: "پورا نام", regPhone: "فون نمبر", regPass: "پاس ورڈ", regConfirmPass: "پاس ورڈ کی تصدیق (دوبارہ لکھیں)", regRole: "اکاؤنٹ کی قسم", regPhoto: "پروفائل تصویر (اختیاری)",
         roleSelect: "منتخب کریں", rolePublic: "عام عوام", roleMgmt: "انتظامیہ (ایڈمن منظوری درکار)", roleAbroad: "بیرونِ ملک (ایڈمن منظوری درکار)", registerBtn: "اکاؤنٹ بنائیں", logoutBtn: "لاگ آؤٹ", loading: "لوڈ ہو رہا ہے...",
         secPhotos: "تصاویر", secVideos: "ویڈیوز", secFunds: "فنڈز کی تفصیل", secExpenses: "اخراجات کی تفصیل", secAccountsLedger: "آمدن و اخراجات کا حساب", accountsLedgerTitle: "آمدن و اخراجات کا سالانہ حساب",
-        currentBalanceLabel: "موجودہ بقایا رقم", totalIncomeLabel: "کل آمدن", totalExpenseLabel: "کل اخراجات", selectLedgerYear: "سال منتخب کریں:", addIncomeEntryBtn: "+ آمدن لکھیں", addExpenseEntryBtn: "+ اخراجات لکھیں",
+        currentBalanceLabel: "موجودہ بقایا رقم", allYearsOption: "تمام سال (مجموعی)", totalIncomeLabel: "کل آمدن", totalExpenseLabel: "کل اخراجات", selectLedgerYear: "سال منتخب کریں:", addIncomeEntryBtn: "+ آمدن لکھیں", addExpenseEntryBtn: "+ اخراجات لکھیں",
         tabIncomeOnlyTable: "آمدن کا ٹیبل (سالانہ)", tabClassicExpenseSheet: "اخراجات کا ٹیبل (سالانہ)", colShortDate: "تاریخ", colExpDetail: "اخراجات کی تفصیل", colIncDetail: "آمدن کی تفصیل", colAmountShort: "رقم",
         totalExpSheetLabel: "مجموعی اخراجات", totalIncSheetLabel: "مجموعی آمدن", yearSheetHeading: "سال {year}ء کے اخراجات", yearIncomeHeading: "سال {year}ء کی آمدن", incomeHeaderCol: "آمدن کا ٹیبل", expenseHeaderCol: "اخراجات کا ٹیبل",
-        shareExpTableBtn: "اخراجات کی تفصیل میں شیئر کریں",
+        shareExpTableBtn: "شیئر",
         sharedToExpensesMsg: "اخراجات اخراجات کی تفصیل والے حصے میں شیئر ہو گئے!", noLedgerEntries: "اس سال میں ابھی کوئی اندراج موجود نہیں ہے۔", entryTypeLabel: "اندراج کی قسم", typeIncomeOpt: "آمدن", typeExpenseOpt: "اخراجات",
         detailDescLabel: "تفصیل (مثلاً 4 عدد سرہانے خریدے / چندہ وصول)", saveLedgerEntryBtn: "اندراج محفوظ کریں", editLedgerEntryTitle: "اندراج میں ترمیم کریں", secLangar: "لنگر کی تفصیل", secFundsMembers: "ممبران کی تفصیل",
         secApprovals: "زیرِ التوا درخواستیں", secMahafil: "محافل", secInformation: "معلومات", secComplaints: "شکایات", secProfile: "پروفائل", roleAdminLabel: "ایڈمن", rolePublicLabel: "عام عوام", roleMgmtLabel: "انتظامیہ", roleAbroadLabel: "بیرونِ ملک",
@@ -399,10 +399,10 @@
         regName: "Full Name", regPhone: "Phone Number", regPass: "Password", regConfirmPass: "Confirm Password", regRole: "Account Type", regPhoto: "Profile Photo (Optional)",
         roleSelect: "Select Type", rolePublic: "Public", roleMgmt: "Management (Admin approval required)", roleAbroad: "Abroad (Admin approval required)", registerBtn: "Create Account", logoutBtn: "Logout", loading: "Loading...",
         secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Income & Expense Accounts", accountsLedgerTitle: "Annual Income & Expense Accounts",
-        currentBalanceLabel: "Current Available Balance", totalIncomeLabel: "Total Income", totalExpenseLabel: "Total Expenses", selectLedgerYear: "Select Year:", addIncomeEntryBtn: "+ Add Income", addExpenseEntryBtn: "+ Add Expense",
+        currentBalanceLabel: "Current Available Balance", allYearsOption: "All Years (Overall)", totalIncomeLabel: "Total Income", totalExpenseLabel: "Total Expenses", selectLedgerYear: "Select Year:", addIncomeEntryBtn: "+ Add Income", addExpenseEntryBtn: "+ Add Expense",
         tabIncomeOnlyTable: "Income Table (Yearly)", tabClassicExpenseSheet: "Expense Table (Yearly)", colShortDate: "Date", colExpDetail: "Expense Detail", colIncDetail: "Income Detail", colAmountShort: "Amount",
         totalExpSheetLabel: "Total Expenses", totalIncSheetLabel: "Total Income", yearSheetHeading: "Expenses of Year {year}", yearIncomeHeading: "Income of Year {year}", incomeHeaderCol: "Income Table", expenseHeaderCol: "Expense Table",
-        shareExpTableBtn: "Share to Expenses Detail",
+        shareExpTableBtn: "Share",
         sharedToExpensesMsg: "Expenses shared to Expenses Detail section successfully!", noLedgerEntries: "No entries recorded for this year yet.", entryTypeLabel: "Entry Type", typeIncomeOpt: "Income", typeExpenseOpt: "Expense",
         detailDescLabel: "Description / Detail", saveLedgerEntryBtn: "Save Entry", editLedgerEntryTitle: "Edit Entry", secLangar: "Langar Details", secFundsMembers: "Members Detail",
         secApprovals: "Pending Approvals", secMahafil: "Mahafil", secInformation: "Information", secComplaints: "Complaints", secProfile: "Profile", roleAdminLabel: "Admin", rolePublicLabel: "Public", roleMgmtLabel: "Management", roleAbroadLabel: "Abroad",
@@ -1179,7 +1179,7 @@
     window.appState = {
       currentUser: null, activeSection: null, addWindowOpen: false, editWindowOpen: false,
       editReturnScrollY: 0, editContext: null, activeFundsMembersTab: null, activeMemberGroup: "management",
-      selectedFundMemberPhone: "__ALL__", ledgerYear: String(new Date().getFullYear()), ledgerViewTab: "both_separate",
+      selectedFundMemberPhone: "__ALL__", ledgerYear: "__ALL__", ledgerViewTab: "both_separate",
       fundMemberSearchQuery: "", memberDirectorySearchQuery: "", unreadSections: {}, latestSignatures: {},
       lang: readSavedLang(), dbReady: false, handlers: {}
     };
@@ -1613,6 +1613,7 @@
       if (isNewSection) {
         window.appState.addWindowOpen = false;
         if (matched.key === "funds_members") window.appState.activeFundsMembersTab = null;
+        if (matched.key === "accounts_ledger") window.appState.ledgerYear = "__ALL__";
       }
       window.appState.activeSection = matched.key;
       el("roleMenu").style.display = "none";
@@ -1811,13 +1812,21 @@
       }
       return false;
     }
+    function hasOpenInlineForm() {
+      const ledgerForm = el("ledgerFormHost");
+      if (ledgerForm && ledgerForm.style.display !== "none" && ledgerForm.innerHTML.trim() !== "") return true;
+      const expInline = el("expensesInlineEditHost");
+      if (expInline && expInline.innerHTML.trim() !== "") return true;
+      if (document.querySelector(".confirm-inline-box")) return true;
+      return false;
+    }
     async function runBackgroundRefresh() {
       if (!window.appState.currentUser) return;
       if (document.visibilityState && document.visibilityState !== "visible") return;
-      if (isUserActivelyTyping()) return;
+      if (isUserActivelyTyping() || hasOpenInlineForm() || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
       if (window.appState.currentUser.role === "admin" && window.appState.handlers.syncAdminProfile) window.appState.handlers.syncAdminProfile().catch(() => {});
       if (window.appState.handlers.checkAlerts) window.appState.handlers.checkAlerts({ notifyNewOnly: true }).catch(() => {});
-      if (window.appState.activeSection && !window.appState.addWindowOpen && window.appState.handlers.selectSection) {
+      if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen && !hasOpenInlineForm() && window.appState.handlers.selectSection) {
         await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true });
       }
     }
@@ -2248,6 +2257,7 @@
       );
     }
     async function renderAccountsLedgerSection(area, { silent = false } = {}) {
+      if (silent && typeof hasOpenInlineForm === "function" && hasOpenInlineForm()) return;
       const prevScrollY = window.scrollY || 0;
       const snap = await getDocs(collection(db, "accounts_ledger"));
       const allEntries = [];
@@ -2271,27 +2281,33 @@
         });
       });
       const sortedYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
-      if (!window.appState.ledgerYear || !yearsSet.has(window.appState.ledgerYear)) {
-        const curYrStr = String(new Date().getFullYear());
-        window.appState.ledgerYear = yearsSet.has(curYrStr) ? curYrStr : sortedYears[0];
+      if (!window.appState.ledgerYear || (window.appState.ledgerYear !== "__ALL__" && !yearsSet.has(window.appState.ledgerYear))) {
+        window.appState.ledgerYear = "__ALL__";
       }
       const activeYear = window.appState.ledgerYear;
+      const isAllYears = activeYear === "__ALL__";
       const activeTab = window.appState.ledgerViewTab || "both_separate";
-      const yearEntries = allEntries.filter((e) => e.year === activeYear);
-      const incomeItems = yearEntries.filter((e) => e.type === "income").sort((a, b) => a._ts - b._ts);
-      const expenseItems = yearEntries.filter((e) => e.type === "expense").sort((a, b) => a._ts - b._ts);
+      const scopedEntries = isAllYears ? allEntries : allEntries.filter((e) => e.year === activeYear);
+      const incomeItems = scopedEntries.filter((e) => e.type === "income").sort((a, b) => a._ts - b._ts);
+      const expenseItems = scopedEntries.filter((e) => e.type === "expense").sort((a, b) => a._ts - b._ts);
       const totalIncome = incomeItems.reduce((sum, x) => sum + x.amount, 0);
       const totalExpense = expenseItems.reduce((sum, x) => sum + x.amount, 0);
       const currentBalance = totalIncome - totalExpense;
       const isNegative = currentBalance < 0;
       const l = window.appState.lang || "ur";
-      const yearOptionsHtml = sortedYears.map((y) => `<option value="${y}" ${y === activeYear ? "selected" : ""}>${y}</option>`).join("");
+      const scopeLabel = isAllYears ? (l === "en" ? "All Years" : "تمام سال") : activeYear;
+      const yearOptionsHtml = `<option value="__ALL__" ${isAllYears ? "selected" : ""}>${window.t("allYearsOption")}</option>` +
+        sortedYears.map((y) => `<option value="${y}" ${y === activeYear ? "selected" : ""}>${y}</option>`).join("");
 
       const buildSeparateTableHtml = (kind, items, totalVal) => {
         const isIncome = kind === "income";
-        const headingText = isIncome
-          ? window.t("yearIncomeHeading", { year: activeYear })
-          : window.t("yearSheetHeading", { year: activeYear });
+        const headingText = isAllYears
+          ? (isIncome
+              ? (l === "en" ? "Income Details (All Years)" : "تمام سالوں کی آمدن کی تفصیل")
+              : (l === "en" ? "Expense Details (All Years)" : "تمام سالوں کے اخراجات کی تفصیل"))
+          : (isIncome
+              ? window.t("yearIncomeHeading", { year: activeYear })
+              : window.t("yearSheetHeading", { year: activeYear }));
         const detailColLabel = isIncome ? window.t("colIncDetail") : window.t("colExpDetail");
         const totalRowLabel = isIncome ? window.t("totalIncSheetLabel") : window.t("totalExpSheetLabel");
         const totalRowBg = isIncome ? "#dcfce7" : "#fee2e2";
@@ -2313,7 +2329,7 @@
           <div class="card" style="margin-top:10px; border-top:4px solid ${isIncome ? "#15803d" : "#dc2626"};">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
               <h4 style="margin:0; border:none; background:none; padding:0; color:${totalRowColor};">${headingText}</h4>
-              <span class="badge">${activeYear}</span>
+              <span class="badge">${scopeLabel}</span>
             </div>
             <div class="table-wrap">
               <table>
@@ -2328,7 +2344,7 @@
                 <tbody>
                   ${rowsHtml}
                   <tr style="background:${totalRowBg}; font-weight:900; color:${totalRowColor};">
-                    <td colspan="2" style="text-align:center;">${totalRowLabel} (${activeYear})</td>
+                    <td colspan="2" style="text-align:center;">${totalRowLabel} (${scopeLabel})</td>
                     <td style="text-align:center;" dir="ltr">${formatAmountComma(totalVal)}</td>
                     <td></td>
                   </tr>
@@ -2348,7 +2364,7 @@
 
       area.innerHTML = `
         <div class="ledger-balance-card ${isNegative ? "negative" : ""}">
-          <div class="ledger-balance-title">${window.t("currentBalanceLabel")} (${activeYear})</div>
+          <div class="ledger-balance-title">${window.t("currentBalanceLabel")} (${scopeLabel})</div>
           <div class="ledger-balance-amount">${formatAmountComma(currentBalance)}</div>
           <div class="ledger-summary-pills">
             <span class="ledger-pill-in">${window.t("totalIncomeLabel")}: <span dir="ltr">${formatAmountComma(totalIncome)}</span></span>
@@ -2389,7 +2405,8 @@
       const openLedgerEntryForm = (defaultType = "expense", editItem = null) => {
         const host = el("ledgerFormHost");
         if (!host) return;
-        const initDate = editItem ? editItem.date : `${activeYear}-${todayISO().slice(5)}`;
+        const defaultYrForNew = isAllYears ? String(new Date().getFullYear()) : activeYear;
+        const initDate = editItem ? editItem.date : `${defaultYrForNew}-${todayISO().slice(5)}`;
         const initType = editItem ? editItem.type : defaultType;
         const initDetail = editItem ? getLedgerItemDetail(editItem) : "";
         const initAmount = editItem ? editItem.amount : "";
@@ -2433,7 +2450,7 @@
             return window.showAdminMsg(langNow === "en" ? "Please enter date, detail, and amount." : "براہِ کرم تاریخ، تفصیل اور رقم درج کریں۔", "error");
           }
           const p = parseDateParts(eDate);
-          const eYear = p ? p.yyyy : activeYear;
+          const eYear = p ? p.yyyy : defaultYrForNew;
           el("saveLedgerEntryBtn").disabled = true;
           try {
             const payload = {
@@ -2463,7 +2480,8 @@
               }
               window.showAdminMsg(langNow === "en" ? "Entry saved." : "اندراج محفوظ ہو گیا۔", "success");
             }
-            window.appState.ledgerYear = eYear;
+            host.style.display = "none";
+            host.innerHTML = "";
             await renderAccountsLedgerSection(area);
           } catch (err) {
             el("saveLedgerEntryBtn").disabled = false;
@@ -3002,7 +3020,7 @@
         } catch (e) {}
       }
       window.appState.handlers.checkAlerts({ notifyNewOnly: true }).catch(() => {});
-      if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen) {
+      if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen && !hasOpenInlineForm() && !isUserActivelyTyping()) {
         await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true });
       }
     };

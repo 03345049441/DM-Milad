@@ -712,13 +712,18 @@
       }
     });
     window.attachYearRangeScrollHelper = (selectEl) => {
-      if (!selectEl || selectEl.dataset.yearScrollHelper === "1") return;
-      selectEl.dataset.yearScrollHelper = "1";
-      // Ensure native select also contains full 2000..2050 for programmatic value sync
+      if (!selectEl) return;
       const initialVal = String(selectEl.value || new Date().getFullYear());
+      if (selectEl.dataset.yearScrollHelper === "1" && selectEl.nextElementSibling && selectEl.nextElementSibling.classList.contains("custom-year-picker-wrap")) {
+        const trig = selectEl.nextElementSibling.querySelector(".custom-year-trigger");
+        if (trig) trig.textContent = initialVal;
+        return;
+      }
+      selectEl.dataset.yearScrollHelper = "1";
       selectEl.innerHTML = window.getOrderedYears2000To2050().map((y) => {
         return `<option value="${y}" ${String(y) === initialVal ? "selected" : ""}>${y}</option>`;
       }).join("");
+      selectEl.value = initialVal;
       selectEl.style.display = "none";
 
       const wrap = document.createElement("div");
@@ -734,12 +739,14 @@
       const years = window.getOrderedYears2000To2050();
 
       const syncSelectedHighlight = () => {
-        const cur = String(selectEl.value);
+        const cur = String(selectEl.value || initialVal);
         trigger.textContent = cur;
         dropdown.querySelectorAll(".custom-year-option").forEach((optEl) => {
           optEl.classList.toggle("selected", optEl.dataset.yearVal === cur);
         });
       };
+
+      selectEl.addEventListener("change", syncSelectedHighlight);
 
       years.forEach((y) => {
         const optEl = document.createElement("div");
@@ -756,16 +763,6 @@
         dropdown.appendChild(optEl);
       });
 
-      // Keep trigger label updated if selectEl.value is changed programmatically
-      const origDescriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
-      Object.defineProperty(selectEl, "value", {
-        get() { return origDescriptor.get.call(this); },
-        set(v) {
-          origDescriptor.set.call(this, v);
-          syncSelectedHighlight();
-        }
-      });
-
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
         const willOpen = !dropdown.classList.contains("open");
@@ -776,8 +773,6 @@
         }
         syncSelectedHighlight();
         dropdown.classList.add("open");
-        // Position viewport so (nowYr - 10) is at top and nowYr is at the bottom of the 11-row window!
-        // If user selected a year outside [nowYr - 10, nowYr], center that selected year instead.
         const nowYr = new Date().getFullYear();
         const startDefault = Math.max(2000, nowYr - 10);
         const selYr = Number(selectEl.value) || nowYr;

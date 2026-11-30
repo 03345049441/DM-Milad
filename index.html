@@ -1725,6 +1725,7 @@
             <div class="field">
               <label>${window.t("lblDate")}</label>
               <input id="sepAddLedgerDate" type="date" class="date-ltr" value="${initDate}" />
+              <div id="sepAddLedgerDatePreview" class="date-preview"></div>
             </div>
             <div class="field">
               <label>${window.t("detailDescLabel")}</label>
@@ -1740,6 +1741,7 @@
             </div>
           </div>`;
         if (typeof window.upgradeDateInputs === "function") window.upgradeDateInputs(entryArea);
+        bindDatePreview("sepAddLedgerDate", "sepAddLedgerDatePreview");
         el("sepCancelLedgerAddBtn").addEventListener("click", async () => { await window.closeEditWindowAndRestoreScroll(); });
         el("sepSaveLedgerAddBtn").addEventListener("click", async () => {
           const eType = el("sepAddLedgerType").value;

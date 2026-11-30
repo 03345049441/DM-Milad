@@ -685,15 +685,31 @@
       }
       return `<span dir="auto">${baseLabel}</span>`;
     };
+    window.getOrderedYears2000To2050 = () => {
+      const nowYr = new Date().getFullYear();
+      const defStart = nowYr - 10;
+      const defEnd = nowYr;
+      const list = [];
+      for (let y = defStart; y <= defEnd; y += 1) {
+        if (y >= 2000 && y <= 2050) list.push(y);
+      }
+      for (let y = 2000; y <= 2050; y += 1) {
+        if (y < defStart || y > defEnd) list.push(y);
+      }
+      return list;
+    };
+    window.buildYearOptionsRange = (selectedYear) => {
+      const nowYr = new Date().getFullYear();
+      const targetYr = Number(selectedYear) || nowYr;
+      return window.getOrderedYears2000To2050().map((y) => {
+        const isSelected = y === targetYr;
+        return `<option value="${y}" ${isSelected ? "selected" : ""}>${y}</option>`;
+      }).join("");
+    };
     window.buildMonthlyPeriodPickerHtml = (prefix, selectedMonths = [], selectedYear = "") => {
       const lang = window.appState.lang || "en";
-      const targetYr = Number(selectedYear) || 2026;
-      const startYr = Math.min(2016, targetYr);
-      const endYr = Math.max(2026, targetYr);
-      const yearOptions = [];
-      for (let y = startYr; y <= endYr; y += 1) {
-        yearOptions.push(`<option value="${y}" ${y === targetYr ? "selected" : ""}>${y}</option>`);
-      }
+      const targetYr = Number(selectedYear) || new Date().getFullYear();
+      const yearOptionsHtml = window.buildYearOptionsRange(targetYr);
       const selectedSet = new Set(Array.isArray(selectedMonths) ? selectedMonths.map((m) => Number(m)) : []);
       const monthsHtml = FUND_MONTHS.map((m) => {
         const checked = selectedSet.has(m.num);
@@ -707,7 +723,7 @@
         <div class="monthly-picker-box">
           <div class="field" style="margin-bottom:8px;">
             <label for="${prefix}YearSelect">${window.t("lblFundYear")}</label>
-            <select id="${prefix}YearSelect" class="date-ltr">${yearOptions.join("")}</select>
+            <select id="${prefix}YearSelect" class="date-ltr">${yearOptionsHtml}</select>
           </div>
           <div>
             <label>${window.t("lblFundMonths")}</label>
@@ -904,15 +920,24 @@
           if (mVal === curM) opt.selected = true;
           monthSel.appendChild(opt);
         });
-        const minYear = Math.min(2000, curY);
-        const maxYear = Math.max(2050, curY);
+        const defStartYr = nowYear - 10;
+        const defEndYr = nowYear;
+        const minYear = 2000;
+        const maxYear = 2050;
+        const orderedYears = [];
+        for (let y = defStartYr; y <= defEndYr; y += 1) {
+          if (y >= minYear && y <= maxYear) orderedYears.push(y);
+        }
         for (let y = minYear; y <= maxYear; y += 1) {
+          if (y < defStartYr || y > defEndYr) orderedYears.push(y);
+        }
+        orderedYears.forEach((y) => {
           const opt = document.createElement("option");
           opt.value = String(y);
           opt.textContent = String(y);
           if (y === curY) opt.selected = true;
           yearSel.appendChild(opt);
-        }
+        });
         const calBox = document.createElement("div");
         calBox.className = "month-calendar-box";
         const weekdaysRow = document.createElement("div");
@@ -1593,6 +1618,105 @@
             window.showAdminMsg(err && err.message ? err.message : "Update failed", "error");
           }
         });
+        return;
+      }
+      if (ctx.type === "ledger") {
+        const item = ctx.item;
+        const l = window.appState.lang || "ur";
+        const initType = item.type === "income" ? "income" : "expense";
+        const initDate = item.date || todayISO();
+        const initDetail = String(item.detail || item.detailUr || item.detailEn || "").trim();
+        const initAmount = Number(item.amount || 0);
+        entryArea.innerHTML = `
+          <div class="entry-box edit-box" style="margin-top:0;">
+            <h4>${window.t("editLedgerEntryTitle")}</h4>
+            <div class="field">
+              <label>${window.t("entryTypeLabel")}</label>
+              <select id="sepEditLedgerType">
+                <option value="income" ${initType === "income" ? "selected" : ""}>${window.t("typeIncomeOpt")}</option>
+                <option value="expense" ${initType === "expense" ? "selected" : ""}>${window.t("typeExpenseOpt")}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>${window.t("lblDate")}</label>
+              <input id="sepEditLedgerDate" type="date" class="date-ltr" value="${initDate}" />
+            </div>
+            <div class="field">
+              <label>${window.t("detailDescLabel")}</label>
+              <input id="sepEditLedgerDetail" type="text" dir="auto" value="${initDetail.replace(/"/g, "&quot;")}" placeholder="${window.t("detailDescLabel")}" />
+            </div>
+            <div class="field">
+              <label>${window.t("colAmountShort")}</label>
+              <input id="sepEditLedgerAmount" type="number" value="${initAmount}" placeholder="1500" />
+            </div>
+            <div class="row-actions">
+              <button type="button" id="sepSaveLedgerEditBtn" class="btn btn-sm btn-approve">${window.t("saveEditBtn")}</button>
+              <button type="button" id="sepCancelLedgerEditBtn" class="btn btn-sm btn-secondary">${window.t("cancelEditBtn")}</button>
+            </div>
+          </div>`;
+        if (typeof window.upgradeDateInputs === "function") window.upgradeDateInputs(entryArea);
+        el("sepCancelLedgerEditBtn").addEventListener("click", async () => { await window.closeEditWindowAndRestoreScroll(); });
+        el("sepSaveLedgerEditBtn").addEventListener("click", async () => {
+          const eType = el("sepEditLedgerType").value;
+          const eDate = el("sepEditLedgerDate").value;
+          const eDetail = el("sepEditLedgerDetail").value.trim();
+          const eAmount = Number(el("sepEditLedgerAmount").value);
+          if (!eDate || !eDetail || !eAmount) {
+            return window.showAdminMsg(l === "en" ? "Please enter date, detail, and amount." : "براہِ کرم تاریخ، تفصیل اور رقم درج کریں۔", "error");
+          }
+          const p = parseDateParts(eDate);
+          const eYear = p ? p.yyyy : String(item.year || new Date().getFullYear());
+          el("sepSaveLedgerEditBtn").disabled = true;
+          try {
+            if (window.appState.handlers.saveLedgerRecordEdit) {
+              await window.appState.handlers.saveLedgerRecordEdit(item, {
+                type: eType,
+                date: eDate,
+                year: eYear,
+                detail: eDetail,
+                detailUr: eDetail,
+                detailEn: eDetail,
+                amount: eAmount
+              });
+            }
+            window.showAdminMsg(window.t("updatedMsg"), "success");
+            await window.closeEditWindowAndRestoreScroll();
+          } catch (err) {
+            if (el("sepSaveLedgerEditBtn")) el("sepSaveLedgerEditBtn").disabled = false;
+            window.showAdminMsg(err && err.message ? err.message : "Update failed", "error");
+          }
+        });
+        return;
+      }
+      if (ctx.type === "complaint_reply") {
+        const item = ctx.item;
+        entryArea.innerHTML = `
+          <div class="entry-box edit-box" style="margin-top:0;">
+            <h4>${window.t("editBtn")} - ${item.subject || ""}</h4>
+            <div class="field">
+              <label>${window.t("lblAdminReply")}</label>
+              <textarea id="sepEditReplyText" rows="3" placeholder="${window.t("lblAdminReply")}">${item.adminReply || ""}</textarea>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="sepSaveReplyEditBtn" class="btn btn-sm btn-approve">${window.t("saveEditBtn")}</button>
+              <button type="button" id="sepCancelReplyEditBtn" class="btn btn-sm btn-secondary">${window.t("cancelEditBtn")}</button>
+            </div>
+          </div>`;
+        el("sepCancelReplyEditBtn").addEventListener("click", async () => { await window.closeEditWindowAndRestoreScroll(); });
+        el("sepSaveReplyEditBtn").addEventListener("click", async () => {
+          const replyText = el("sepEditReplyText").value.trim();
+          el("sepSaveReplyEditBtn").disabled = true;
+          try {
+            if (window.appState.handlers.saveComplaintReplyEdit) {
+              await window.appState.handlers.saveComplaintReplyEdit(item.id, replyText);
+            }
+            window.showAdminMsg(window.t("replySavedMsg"), "success");
+            await window.closeEditWindowAndRestoreScroll();
+          } catch (err) {
+            if (el("sepSaveReplyEditBtn")) el("sepSaveReplyEditBtn").disabled = false;
+            window.showAdminMsg(err && err.message ? err.message : "Update failed", "error");
+          }
+        });
       }
     };
     async function waitForSectionHandler(maxMs = 6000) {
@@ -2235,27 +2359,80 @@
     function getLedgerItemDetail(item) {
       return String(item.detail || item.detailUr || item.detailEn || "").trim();
     }
-    async function syncExpenseToExpensesSection(expenseId, entryData) {
-      const l = window.appState.lang || "ur";
-      const detailText = getLedgerItemDetail(entryData);
-      const amtText = formatAmountComma(Number(entryData.amount || 0));
-      const titleText = l === "en"
-        ? `${detailText} (${amtText}) [${entryData.year || ""}]`
-        : `${detailText} (${amtText}) [سال ${entryData.year || ""}]`;
-      await setDoc(
-        doc(db, "expenses", `ledger_${expenseId}`),
-        {
-          date: entryData.date,
-          year: String(entryData.year || ""),
-          title: titleText,
-          detail: detailText,
-          amount: Number(entryData.amount || 0),
-          source: "accounts_ledger",
-          ledgerId: expenseId,
-          updatedAt: serverTimestamp()
-        },
-        { merge: true }
-      );
+    async function syncYearExpenseTableToExpenses(targetYear) {
+      const yr = String(targetYear || "").trim();
+      if (!yr || yr === "__ALL__" || !db) return;
+      const snap = await getDocs(collection(db, "accounts_ledger"));
+      const yearExpenses = [];
+      snap.forEach((d) => {
+        const data = d.data();
+        if (data.type !== "expense") return;
+        const parsed = parseDateParts(data.date);
+        const itemYr = data.year ? String(data.year) : (parsed ? parsed.yyyy : "");
+        if (itemYr === yr) {
+          yearExpenses.push({
+            id: d.id,
+            date: parsed ? parsed.iso : (data.date || ""),
+            detail: String(data.detail || data.detailUr || data.detailEn || "").trim(),
+            amount: Number(data.amount || 0),
+            _ts: parsed ? parsed.ts : 0
+          });
+        }
+      });
+      const expSnap = await getDocs(collection(db, "expenses"));
+      const cleanupPromises = [];
+      expSnap.forEach((d) => {
+        const ed = d.data();
+        if (ed && ed.source === "accounts_ledger" && !ed.isFullTable && String(ed.year || "") === yr) {
+          cleanupPromises.push(deleteDoc(doc(db, "expenses", d.id)).catch(() => {}));
+        }
+      });
+      await Promise.all(cleanupPromises);
+
+      const tableDocRef = doc(db, "expenses", `ledger_table_${yr}`);
+      if (!yearExpenses.length) {
+        await deleteDoc(tableDocRef).catch(() => {});
+        return;
+      }
+      yearExpenses.sort((a, b) => a._ts - b._ts);
+      const totalAmt = yearExpenses.reduce((sum, x) => sum + Number(x.amount || 0), 0);
+      const latestDate = yearExpenses[yearExpenses.length - 1].date || `${yr}-12-31`;
+      await setDoc(tableDocRef, {
+        date: latestDate,
+        year: yr,
+        title: `سال ${yr}ء کے اخراجات کی مکمل تفصیل`,
+        titleEn: `Expenses of Year ${yr}`,
+        isFullTable: true,
+        source: "accounts_ledger",
+        rows: yearExpenses.map(({ id, date, detail, amount }) => ({ id, date, detail, amount })),
+        totalAmount: totalAmt,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
+    async function syncAllLedgerYearsToExpenses() {
+      if (!db) return;
+      const snap = await getDocs(collection(db, "accounts_ledger"));
+      const years = new Set();
+      snap.forEach((d) => {
+        const data = d.data();
+        if (data.type === "expense") {
+          const parsed = parseDateParts(data.date);
+          const yr = data.year ? String(data.year) : (parsed ? parsed.yyyy : "");
+          if (yr) years.add(yr);
+        }
+      });
+      const expSnap = await getDocs(collection(db, "expenses"));
+      const delOrphans = [];
+      expSnap.forEach((d) => {
+        const ed = d.data();
+        if (ed && ed.source === "accounts_ledger" && !ed.isFullTable) {
+          delOrphans.push(deleteDoc(doc(db, "expenses", d.id)).catch(() => {}));
+        }
+      });
+      await Promise.all(delOrphans);
+      for (const yr of years) {
+        await syncYearExpenseTableToExpenses(yr);
+      }
     }
     async function renderAccountsLedgerSection(area, { silent = false } = {}) {
       if ((silent || (window.appState && window.appState.ledgerFormOpen)) && typeof hasOpenInlineForm === "function" && hasOpenInlineForm()) return;
@@ -2281,7 +2458,9 @@
           _ts: parsed ? parsed.ts : 0
         });
       });
-      const sortedYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
+      const baseOrdered = window.getOrderedYears2000To2050().map(String);
+      const extraYears = Array.from(yearsSet).filter((y) => !baseOrdered.includes(y)).sort((a, b) => Number(b) - Number(a));
+      const sortedYears = [...baseOrdered, ...extraYears];
       if (!window.appState.ledgerYear || (window.appState.ledgerYear !== "__ALL__" && !yearsSet.has(window.appState.ledgerYear))) {
         window.appState.ledgerYear = "__ALL__";
       }
@@ -2466,19 +2645,20 @@
             };
             if (editItem) {
               await updateDoc(doc(db, "accounts_ledger", editItem.id), payload);
-              if (eType === "expense") {
-                await syncExpenseToExpensesSection(editItem.id, payload);
-              } else if (editItem.type === "expense") {
-                await deleteDoc(doc(db, "expenses", `ledger_${editItem.id}`)).catch(() => {});
+              if (editItem.year && editItem.year !== eYear) {
+                await syncYearExpenseTableToExpenses(editItem.year);
+              }
+              if (eType === "expense" || editItem.type === "expense") {
+                await syncYearExpenseTableToExpenses(eYear);
               }
               window.showAdminMsg(window.t("updatedMsg"), "success");
             } else {
-              const createdRef = await addDoc(collection(db, "accounts_ledger"), {
+              await addDoc(collection(db, "accounts_ledger"), {
                 ...payload,
                 createdAt: serverTimestamp()
               });
               if (eType === "expense") {
-                await syncExpenseToExpensesSection(createdRef.id, payload);
+                await syncYearExpenseTableToExpenses(eYear);
               }
               window.showAdminMsg(langNow === "en" ? "Entry saved." : "اندراج محفوظ ہو گیا۔", "success");
             }
@@ -2497,16 +2677,26 @@
       area.querySelectorAll("[data-ledger-edit]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const found = allEntries.find((x) => x.id === btn.dataset.ledgerEdit);
-          if (found) { openLedgerEntryForm(found.type, found); window.scrollTo({ top: 0, behavior: "smooth" }); }
+          if (!found) return;
+          window.appState.editReturnScrollY = window.scrollY || 0;
+          window.appState.addWindowOpen = false;
+          window.appState.editWindowOpen = true;
+          window.appState.editContext = { type: "ledger", item: found };
+          syncAddWindowVisibility(window.appState.activeSection);
+          window.scrollTo({ top: 0, behavior: "instant" });
         });
       });
       area.querySelectorAll("[data-ledger-del]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const targetId = btn.dataset.ledgerDel;
+          const foundEntry = allEntries.find((x) => x.id === targetId);
           const host = btn.closest("td") || btn.parentElement;
           window.showInlineConfirm(host, window.t("confirmDelete"), async () => {
             await deleteDoc(doc(db, "accounts_ledger", targetId));
             await deleteDoc(doc(db, "expenses", `ledger_${targetId}`)).catch(() => {});
+            if (foundEntry && foundEntry.year) {
+              await syncYearExpenseTableToExpenses(foundEntry.year);
+            }
             window.showAdminMsg(window.t("deletedMsg"), "success");
             await renderAccountsLedgerSection(area);
           });
@@ -2516,8 +2706,10 @@
         const btn = el("shareClassicExpTableBtn");
         btn.disabled = true;
         try {
-          for (const expIt of expenseItems) {
-            await syncExpenseToExpensesSection(expIt.id, expIt);
+          if (isAllYears) {
+            await syncAllLedgerYearsToExpenses();
+          } else {
+            await syncYearExpenseTableToExpenses(activeYear);
           }
           window.showAdminMsg(window.t("sharedToExpensesMsg"), "success");
         } catch (err) {
@@ -2529,18 +2721,66 @@
       if (silent && prevScrollY > 0) requestAnimationFrame(() => window.scrollTo({ top: prevScrollY, behavior: "instant" }));
     }
     async function renderImageList(area, colName, title) {
+      if (colName === "expenses" && isAdminUser()) {
+        await syncAllLedgerYearsToExpenses().catch(() => {});
+      }
       const snap = await getDocs(collection(db, colName));
       if (snap.empty) { area.innerHTML = `<div class='item-box'>${window.t("noImages", { title })}</div>`; return; }
       const items = []; snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
       items.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));
+      const l = window.appState.lang || "ur";
       let html = `<h4>${title}</h4>`;
       items.forEach((item) => {
+        if (colName === "expenses" && item.isFullTable && Array.isArray(item.rows)) {
+          const yrLabel = item.year || "";
+          const tableTitle = l === "en" ? (item.titleEn || `Expenses of Year ${yrLabel}`) : (item.title || `سال ${yrLabel}ء کے اخراجات`);
+          const rowsHtml = item.rows.map((r) => `
+            <tr>
+              <td style="text-align:center; white-space:nowrap;" dir="ltr">${window.formatDDMMYYYY(r.date)}</td>
+              <td dir="auto" style="white-space:pre-wrap; word-break:break-word;">${r.detail || ""}</td>
+              <td style="text-align:center; font-weight:800; white-space:nowrap;" dir="ltr">${formatAmountComma(r.amount)}</td>
+              ${isAdminUser() ? `<td><button type="button" class="btn btn-sm btn-edit" data-edit-ledger-exp-id="${r.id}">${window.t("editBtn")}</button></td>` : ""}
+            </tr>`).join("");
+          const totalVal = Number(item.totalAmount || item.rows.reduce((s, r) => s + Number(r.amount || 0), 0));
+          const cardActions = isAdminUser() ? `<div class="card-action-btns"><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>` : "";
+          html += `
+            <div class="record-card">
+              <div class="record-card-top">
+                <span class="date-badge">${yrLabel || window.formatDDMMYYYY(item.date)}</span>
+                ${cardActions}
+              </div>
+              <div class="classic-exp-sheet" style="margin-bottom:0;">
+                <div class="classic-exp-banner" style="font-size:16px;">${tableTitle}</div>
+                <div class="table-wrap">
+                  <table class="classic-exp-table" style="margin:0;">
+                    <thead>
+                      <tr>
+                        <th style="width:92px;">${window.t("colShortDate")}</th>
+                        <th>${window.t("colExpDetail")}</th>
+                        <th style="width:95px;">${window.t("colAmountShort")}</th>
+                        ${isAdminUser() ? `<th style="width:74px;">${window.t("editBtn")}</th>` : ""}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${rowsHtml}
+                      <tr class="total-row">
+                        <td colspan="2" style="text-align:center;">${window.t("totalExpSheetLabel")} (${yrLabel})</td>
+                        <td style="text-align:center;" dir="ltr">${formatAmountComma(totalVal)}</td>
+                        ${isAdminUser() ? `<td></td>` : ""}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>`;
+          return;
+        }
         const isLedgerExp = colName === "expenses" && item.source === "accounts_ledger" && item.ledgerId;
         const editAttr = isLedgerExp ? `data-edit-ledger-exp-id="${item.ledgerId}"` : `data-edit-media-id="${item.id}"`;
         const actionBtns = isAdminUser() ? `<div class="card-action-btns"><button type="button" class="btn btn-sm btn-edit" ${editAttr}>${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>` : "";
         html += `<div class="record-card"><div class="record-card-top"><span class="date-badge">${window.formatDDMMYYYY(item.date)}</span>${actionBtns}</div><div class="record-title" dir="auto">${item.title || ""}</div>${renderMediaBlock(item, false)}</div>`;
       });
-      area.innerHTML = `<div id="expensesInlineEditHost"></div>${html}`;
+      area.innerHTML = html;
       bindImageFallbacks(area);
       bindMediaEditButtons(area, colName, items, false, () => renderImageList(area, colName, title));
       if (colName === "expenses" && isAdminUser()) {
@@ -2550,57 +2790,22 @@
             const snapDoc = await getDoc(doc(db, "accounts_ledger", ledgerId));
             if (!snapDoc.exists()) return;
             const dData = snapDoc.data();
-            const host = area.querySelector("#expensesInlineEditHost");
-            if (!host) return;
-            const curDetail = String(dData.detail || dData.detailUr || dData.detailEn || "").trim();
-            const curAmount = Number(dData.amount || 0);
-            const curDate = dData.date || todayISO();
-            host.innerHTML = `
-              <div class="entry-box edit-box" style="margin-bottom:12px;">
-                <h4>${window.t("editLedgerEntryTitle")}</h4>
-                <div class="field">
-                  <label>${window.t("lblDate")}</label>
-                  <input id="expDetailEditDate" type="date" class="date-ltr" value="${curDate}" />
-                </div>
-                <div class="field">
-                  <label>${window.t("detailDescLabel")}</label>
-                  <input id="expDetailEditText" type="text" dir="auto" value="${curDetail.replace(/"/g, "&quot;")}" />
-                </div>
-                <div class="field">
-                  <label>${window.t("colAmountShort")}</label>
-                  <input id="expDetailEditAmt" type="number" value="${curAmount}" />
-                </div>
-                <div class="row-actions">
-                  <button type="button" id="expDetailSaveBtn" class="btn btn-sm btn-approve">${window.t("saveEditBtn")}</button>
-                  <button type="button" id="expDetailCancelBtn" class="btn btn-sm btn-secondary">${window.t("cancelEditBtn")}</button>
-                </div>
-              </div>`;
-            if (typeof window.upgradeDateInputs === "function") window.upgradeDateInputs(host);
-            host.querySelector("#expDetailCancelBtn").addEventListener("click", () => { host.innerHTML = ""; });
-            host.querySelector("#expDetailSaveBtn").addEventListener("click", async () => {
-              const nDate = host.querySelector("#expDetailEditDate").value;
-              const nDetail = host.querySelector("#expDetailEditText").value.trim();
-              const nAmt = Number(host.querySelector("#expDetailEditAmt").value);
-              const langNow = window.appState.lang || "ur";
-              if (!nDate || !nDetail || !nAmt) {
-                return window.showAdminMsg(langNow === "en" ? "Please enter date, detail, and amount." : "براہِ کرم تاریخ، تفصیل اور رقم درج کریں۔", "error");
+            window.appState.editReturnScrollY = window.scrollY || 0;
+            window.appState.addWindowOpen = false;
+            window.appState.editWindowOpen = true;
+            window.appState.editContext = {
+              type: "ledger",
+              item: {
+                id: ledgerId,
+                type: dData.type || "expense",
+                date: dData.date || todayISO(),
+                year: dData.year || "",
+                detail: String(dData.detail || dData.detailUr || dData.detailEn || "").trim(),
+                amount: Number(dData.amount || 0)
               }
-              const parsed = parseDateParts(nDate);
-              const nYear = parsed ? parsed.yyyy : String(dData.year || new Date().getFullYear());
-              const updatedPayload = {
-                type: "expense",
-                date: nDate,
-                year: nYear,
-                detail: nDetail,
-                detailUr: nDetail,
-                detailEn: nDetail,
-                amount: nAmt
-              };
-              await updateDoc(doc(db, "accounts_ledger", ledgerId), updatedPayload);
-              await syncExpenseToExpensesSection(ledgerId, updatedPayload);
-              window.showAdminMsg(window.t("updatedMsg"), "success");
-              await renderImageList(area, colName, title);
-            });
+            };
+            syncAddWindowVisibility(window.appState.activeSection);
+            window.scrollTo({ top: 0, behavior: "instant" });
           });
         });
       }
@@ -2849,13 +3054,31 @@
       area.innerHTML = `<h4>${window.t("allComplaintsTitle")}</h4>` + complaints.map((c) => {
         const mName = memberNamesMap[c.memberPhone] || c.memberName || c.memberPhone || "-", mPhoto = memberPhotosMap[c.memberPhone] || c.memberPhotoUrl || "";
         const avatarHtml = mPhoto ? `<img class="avatar-sm" src="${mPhoto}" alt="${mName.replace(/"/g, "&quot;")}" />` : "";
-        return `<div class="item-box"><div class="item-top"><div class="user-header-wrap">${avatarHtml}<div><div><strong>${mName}</strong> <span style="font-size:12px; color:#475569;">(${c.memberPhone || ""})</span></div><div style="font-size:12px;"><strong>${c.subject || ""}</strong></div></div></div><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:6px;">${c.message || ""}</div><div class="field" style="margin-top:8px;"><label>${window.t("lblAdminReply")}</label><textarea rows="2" data-reply-input="${c.id}" placeholder="${window.t("lblAdminReply")}">${c.adminReply || ""}</textarea></div><div class="row-actions"><button type="button" class="btn btn-sm btn-approve" data-save-reply="${c.id}">${window.t("saveReplyBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="complaints" data-del-id="${c.id}">${window.t("deleteBtn")}</button></div></div>`;
+        const hasReply = Boolean(c.adminReply && String(c.adminReply).trim());
+        const replyBlock = hasReply
+          ? `<div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div>${c.adminReply}</div></div>
+             <div class="row-actions"><button type="button" class="btn btn-sm btn-edit" data-edit-reply-id="${c.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="complaints" data-del-id="${c.id}">${window.t("deleteBtn")}</button></div>`
+          : `<div class="field" style="margin-top:8px;"><label>${window.t("lblAdminReply")}</label><textarea rows="2" data-reply-input="${c.id}" placeholder="${window.t("lblAdminReply")}"></textarea></div>
+             <div class="row-actions"><button type="button" class="btn btn-sm btn-approve" data-save-reply="${c.id}">${window.t("saveReplyBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="complaints" data-del-id="${c.id}">${window.t("deleteBtn")}</button></div>`;
+        return `<div class="item-box"><div class="item-top"><div class="user-header-wrap">${avatarHtml}<div><div><strong>${mName}</strong> <span style="font-size:12px; color:#475569;">(${c.memberPhone || ""})</span></div><div style="font-size:12px;"><strong>${c.subject || ""}</strong></div></div></div><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:6px;">${c.message || ""}</div>${replyBlock}</div>`;
       }).join("");
+      area.querySelectorAll("[data-edit-reply-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = complaints.find((x) => x.id === btn.dataset.editReplyId);
+          if (!found) return;
+          window.appState.editReturnScrollY = window.scrollY || 0;
+          window.appState.addWindowOpen = false;
+          window.appState.editWindowOpen = true;
+          window.appState.editContext = { type: "complaint_reply", item: found };
+          syncAddWindowVisibility(window.appState.activeSection);
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+      });
       area.querySelectorAll("[data-save-reply]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const cid = btn.dataset.saveReply, ta = area.querySelector(`[data-reply-input="${cid}"]`), replyText = ta ? ta.value.trim() : "";
           btn.disabled = true;
-          try { await updateDoc(doc(db, "complaints", cid), { adminReply: replyText, repliedAt: serverTimestamp() }); window.showAdminMsg(window.t("replySavedMsg"), "success"); }
+          try { await updateDoc(doc(db, "complaints", cid), { adminReply: replyText, repliedAt: serverTimestamp() }); window.showAdminMsg(window.t("replySavedMsg"), "success"); await renderComplaintsSection(area); }
           catch (err) { window.showAdminMsg(err && err.message ? err.message : "Failed to save reply", "error"); }
           finally { btn.disabled = false; }
         });
@@ -3007,6 +3230,22 @@
     window.appState.handlers.saveMediaRecordEdit = async (colName, docId, updatedFields) => {
       if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
       await updateDoc(doc(db, colName, docId), updatedFields);
+    };
+    window.appState.handlers.saveLedgerRecordEdit = async (oldItem, updatedFields) => {
+      if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
+      await updateDoc(doc(db, "accounts_ledger", oldItem.id), updatedFields);
+      const oldYr = oldItem.year ? String(oldItem.year) : "";
+      const newYr = updatedFields.year ? String(updatedFields.year) : "";
+      if (oldYr && oldYr !== newYr) {
+        await syncYearExpenseTableToExpenses(oldYr);
+      }
+      if (updatedFields.type === "expense" || oldItem.type === "expense") {
+        await syncYearExpenseTableToExpenses(newYr || oldYr);
+      }
+    };
+    window.appState.handlers.saveComplaintReplyEdit = async (cid, replyText) => {
+      if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
+      await updateDoc(doc(db, "complaints", cid), { adminReply: replyText, repliedAt: serverTimestamp() });
     };
     window.appState.handlers.fileToDataUrl = fileToDataUrl;
     window.appState.handlers.refreshOnReopen = async () => {

@@ -686,17 +686,24 @@
       return `<span dir="auto">${baseLabel}</span>`;
     };
     window.getOrderedYears2000To2050 = () => {
-      const nowYr = new Date().getFullYear();
-      const defStart = 2016;
-      const defEnd = nowYr;
       const list = [];
-      for (let y = defStart; y <= defEnd; y += 1) {
-        if (y >= 2000 && y <= 2050) list.push(y);
-      }
       for (let y = 2000; y <= 2050; y += 1) {
-        if (y < defStart || y > defEnd) list.push(y);
+        list.push(y);
       }
       return list;
+    };
+    window.attachYearRangeScrollHelper = (selectEl) => {
+      if (!selectEl || selectEl.dataset.yearScrollHelper === "1") return;
+      selectEl.dataset.yearScrollHelper = "1";
+      const focusDefaultWindow = () => {
+        const opts = Array.from(selectEl.options || []);
+        const targetOpt = opts.find((o) => String(o.value) === "2021") || opts.find((o) => Number(o.value) >= 2016 && Number(o.value) <= 2026);
+        if (targetOpt && typeof targetOpt.scrollIntoView === "function") {
+          try { targetOpt.scrollIntoView({ block: "center" }); } catch (e) {}
+        }
+      };
+      selectEl.addEventListener("focus", focusDefaultWindow);
+      selectEl.addEventListener("pointerdown", focusDefaultWindow);
     };
     window.buildYearOptionsRange = (selectedYear) => {
       const nowYr = new Date().getFullYear();
@@ -929,6 +936,9 @@
           if (y === curY) opt.selected = true;
           yearSel.appendChild(opt);
         });
+        if (typeof window.attachYearRangeScrollHelper === "function") {
+          window.attachYearRangeScrollHelper(yearSel);
+        }
         const calBox = document.createElement("div");
         calBox.className = "month-calendar-box";
         const weekdaysRow = document.createElement("div");
@@ -2515,9 +2525,7 @@
           _ts: parsed ? parsed.ts : 0
         });
       });
-      const baseOrdered = window.getOrderedYears2000To2050().map(String);
-      const extraYears = Array.from(yearsSet).filter((y) => !baseOrdered.includes(y)).sort((a, b) => Number(b) - Number(a));
-      const sortedYears = [...baseOrdered, ...extraYears];
+      const sortedYears = Array.from(yearsSet).sort((a, b) => Number(a) - Number(b));
       if (!window.appState.ledgerYear || (window.appState.ledgerYear !== "__ALL__" && !yearsSet.has(window.appState.ledgerYear))) {
         window.appState.ledgerYear = "__ALL__";
       }

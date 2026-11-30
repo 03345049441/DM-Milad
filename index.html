@@ -181,6 +181,14 @@
     .ledger-share-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .ledger-share-bar .btn { flex: 1; min-width: 170px; text-align: center; }
     .cell-edit-btn { background: none; border: none; color: #0369a1; cursor: pointer; padding: 2px 5px; font-size: 11px; font-weight: 800; }
+        .year-picker-popover { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(300px, 86vw); max-height: 62vh; background: #ffffff; border: 2px solid #15803d; border-radius: 14px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.35); z-index: 10050; display: flex; flex-direction: column; overflow: hidden; direction: ltr; }
+    .year-picker-header { background: #14532d; color: #ffffff; padding: 10px 12px; font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .year-picker-close { background: rgba(255,255,255,0.18); color: #ffffff; border: none; border-radius: 7px; padding: 3px 9px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .year-picker-list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .year-picker-item { padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; font-size: 15px; font-weight: 800; text-align: center; cursor: pointer; }
+    .year-picker-item.in-window { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+    .year-picker-item.selected { background: #15803d; border-color: #14532d; color: #ffffff; }
+    .year-picker-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 10040; }
     .cell-del-btn { background: none; border: none; color: #b91c1c; cursor: pointer; padding: 2px 5px; font-size: 11px; font-weight: 800; }
   </style>
 </head>
@@ -692,18 +700,68 @@
       }
       return list;
     };
+    window.openYearRangePicker = (selectEl) => {
+      if (!selectEl) return;
+      document.querySelectorAll(".year-picker-backdrop, .year-picker-popover").forEach((n) => n.remove());
+      const backdrop = document.createElement("div");
+      backdrop.className = "year-picker-backdrop";
+      const popover = document.createElement("div");
+      popover.className = "year-picker-popover";
+      const isUr = (window.appState && window.appState.lang) === "ur";
+      popover.innerHTML = `
+        <div class="year-picker-header">
+          <span>${isUr ? "سال منتخب کریں (2016–2026)" : "Select Year (2016–2026)"}</span>
+          <button type="button" class="year-picker-close">✕</button>
+        </div>
+        <div class="year-picker-list"></div>`;
+      const listEl = popover.querySelector(".year-picker-list");
+      const curVal = String(selectEl.value || "");
+      let focusTargetEl = null;
+      window.getOrderedYears2000To2050().forEach((yr) => {
+        const yStr = String(yr);
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        const isWin = yr >= 2016 && yr <= 2026;
+        const isSel = yStr === curVal;
+        itemBtn.className = "year-picker-item" + (isWin ? " in-window" : "") + (isSel ? " selected" : "");
+        itemBtn.textContent = yStr;
+        if (yr === 2021 || (isWin && !focusTargetEl)) {
+          if (yr === 2021) focusTargetEl = itemBtn;
+          else if (!focusTargetEl) focusTargetEl = itemBtn;
+        }
+        itemBtn.addEventListener("click", () => {
+          selectEl.value = yStr;
+          selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+          selectEl.dispatchEvent(new Event("input", { bubbles: true }));
+          backdrop.remove();
+          popover.remove();
+        });
+        listEl.appendChild(itemBtn);
+      });
+      const closePicker = () => { backdrop.remove(); popover.remove(); };
+      popover.querySelector(".year-picker-close").addEventListener("click", closePicker);
+      backdrop.addEventListener("click", closePicker);
+      document.body.appendChild(backdrop);
+      document.body.appendChild(popover);
+      requestAnimationFrame(() => {
+        if (focusTargetEl && typeof focusTargetEl.scrollIntoView === "function") {
+          focusTargetEl.scrollIntoView({ block: "center" });
+        }
+      });
+    };
     window.attachYearRangeScrollHelper = (selectEl) => {
       if (!selectEl || selectEl.dataset.yearScrollHelper === "1") return;
       selectEl.dataset.yearScrollHelper = "1";
-      const focusDefaultWindow = () => {
-        const opts = Array.from(selectEl.options || []);
-        const targetOpt = opts.find((o) => String(o.value) === "2021") || opts.find((o) => Number(o.value) >= 2016 && Number(o.value) <= 2026);
-        if (targetOpt && typeof targetOpt.scrollIntoView === "function") {
-          try { targetOpt.scrollIntoView({ block: "center" }); } catch (e) {}
-        }
-      };
-      selectEl.addEventListener("focus", focusDefaultWindow);
-      selectEl.addEventListener("pointerdown", focusDefaultWindow);
+      selectEl.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        selectEl.blur();
+        window.openYearRangePicker(selectEl);
+      });
+      selectEl.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        selectEl.blur();
+        window.openYearRangePicker(selectEl);
+      }, { passive: false });
     };
     window.buildYearOptionsRange = (selectedYear) => {
       const nowYr = new Date().getFullYear();

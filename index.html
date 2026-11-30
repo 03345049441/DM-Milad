@@ -685,30 +685,51 @@
       }
       return `<span dir="auto">${baseLabel}</span>`;
     };
-    window.getOrderedYears2000To2050 = () => {
+    window.getOrderedYears2000To2050 = (includeExtended = false) => {
+      const nowYr = new Date().getFullYear();
+      const startDefault = nowYr - 10;
       const list = [];
-      for (let y = 2000; y <= 2050; y += 1) {
-        list.push(y);
+      if (includeExtended) {
+        for (let y = 2000; y <= 2050; y += 1) {
+          list.push(y);
+        }
+      } else {
+        for (let y = startDefault; y <= nowYr; y += 1) {
+          list.push(y);
+        }
       }
       return list;
     };
     window.attachYearRangeScrollHelper = (selectEl) => {
       if (!selectEl || selectEl.dataset.yearScrollHelper === "1") return;
       selectEl.dataset.yearScrollHelper = "1";
-      const focusDefaultWindow = () => {
-        const opts = Array.from(selectEl.options || []);
-        const targetOpt = opts.find((o) => String(o.value) === "2021") || opts.find((o) => Number(o.value) >= 2016 && Number(o.value) <= 2026);
-        if (targetOpt && typeof targetOpt.scrollIntoView === "function") {
-          try { targetOpt.scrollIntoView({ block: "center" }); } catch (e) {}
-        }
+      const expandToFullRange = () => {
+        if (selectEl.dataset.expandedYears === "1") return;
+        selectEl.dataset.expandedYears = "1";
+        const curVal = selectEl.value;
+        selectEl.innerHTML = "";
+        window.getOrderedYears2000To2050(true).forEach((y) => {
+          const opt = document.createElement("option");
+          opt.value = String(y);
+          opt.textContent = String(y);
+          if (String(y) === String(curVal)) opt.selected = true;
+          selectEl.appendChild(opt);
+        });
       };
-      selectEl.addEventListener("focus", focusDefaultWindow);
-      selectEl.addEventListener("pointerdown", focusDefaultWindow);
+      selectEl.addEventListener("wheel", expandToFullRange, { passive: true });
+      selectEl.addEventListener("touchmove", expandToFullRange, { passive: true });
+      selectEl.addEventListener("scroll", expandToFullRange, { passive: true });
+      selectEl.addEventListener("keydown", (e) => {
+        if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key)) {
+          expandToFullRange();
+        }
+      });
     };
     window.buildYearOptionsRange = (selectedYear) => {
       const nowYr = new Date().getFullYear();
       const targetYr = Number(selectedYear) || nowYr;
-      return window.getOrderedYears2000To2050().map((y) => {
+      const includeExt = targetYr < (nowYr - 10) || targetYr > nowYr;
+      return window.getOrderedYears2000To2050(includeExt).map((y) => {
         const isSelected = y === targetYr;
         return `<option value="${y}" ${isSelected ? "selected" : ""}>${y}</option>`;
       }).join("");
@@ -764,7 +785,10 @@
         boxEl.style.display = "block";
         boxEl.innerHTML = window.buildMonthlyPeriodPickerHtml(prefix, savedMonths, savedYear);
         const yrEl = el(`${prefix}YearSelect`);
-        if (yrEl) yrEl.addEventListener("change", () => { savedYear = yrEl.value; });
+        if (yrEl) {
+          window.attachYearRangeScrollHelper(yrEl);
+          yrEl.addEventListener("change", () => { savedYear = yrEl.value; });
+        }
         boxEl.querySelectorAll(`[data-${prefix}-month]`).forEach((cb) => {
           cb.addEventListener("change", () => {
             const chip = cb.closest(".month-chip");

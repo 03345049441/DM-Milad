@@ -1035,9 +1035,6 @@
           if (y === curY) opt.selected = true;
           yearSel.appendChild(opt);
         });
-        if (typeof window.attachYearRangeScrollHelper === "function") {
-          window.attachYearRangeScrollHelper(yearSel);
-        }
         const calBox = document.createElement("div");
         calBox.className = "month-calendar-box";
         const weekdaysRow = document.createElement("div");
@@ -1090,11 +1087,17 @@
         rebuildCalendar();
         monthSel.addEventListener("change", () => { rebuildCalendar(); syncHiddenInput(); });
         yearSel.addEventListener("change", () => { rebuildCalendar(); syncHiddenInput(); });
+        outerBox.style.display = "block";
+        outerBox.style.width = "100%";
+        outerBox.style.marginTop = "4px";
         wrap.appendChild(monthSel);
         wrap.appendChild(yearSel);
         outerBox.appendChild(wrap);
         outerBox.appendChild(calBox);
         inp.parentNode.insertBefore(outerBox, inp.nextSibling);
+        if (typeof window.attachYearRangeScrollHelper === "function") {
+          window.attachYearRangeScrollHelper(yearSel);
+        }
       });
     };
     let isUpgradingDates = false;
@@ -1760,7 +1763,10 @@
               <button type="button" id="sepCancelLedgerAddBtn" class="btn btn-sm btn-secondary">${window.t("cancelEditBtn")}</button>
             </div>
           </div>`;
-        if (typeof window.upgradeDateInputs === "function") window.upgradeDateInputs(entryArea);
+        if (typeof window.upgradeDateInputs === "function") {
+          window.upgradeDateInputs(entryArea);
+          requestAnimationFrame(() => window.upgradeDateInputs(entryArea));
+        }
         bindDatePreview("sepAddLedgerDate", "sepAddLedgerDatePreview");
         el("sepCancelLedgerAddBtn").addEventListener("click", async () => { await window.closeEditWindowAndRestoreScroll(); });
         el("sepSaveLedgerAddBtn").addEventListener("click", async () => {

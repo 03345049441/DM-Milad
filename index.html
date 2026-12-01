@@ -1037,6 +1037,37 @@
     function daysInMonth(year, month1to12) {
       return new Date(Number(year), Number(month1to12), 0).getDate();
     }
+
+    window.getStickyEntryYear = function () {
+      if (window.appState && /^\d{4}$/.test(String(window.appState.stickyEntryYear || ""))) {
+        return String(window.appState.stickyEntryYear);
+      }
+      if (window.appState && /^\d{4}$/.test(String(window.appState.stickyFundYear || ""))) {
+        return String(window.appState.stickyFundYear);
+      }
+      const nowParsed = typeof parseDateParts === "function" ? parseDateParts(todayISO()) : null;
+      return nowParsed && nowParsed.yyyy ? String(nowParsed.yyyy) : String(Math.max(2026, new Date().getFullYear()));
+    };
+    window.setStickyEntryYear = function (yr) {
+      const cleanYr = String(yr || "").trim();
+      if (/^\d{4}$/.test(cleanYr)) {
+        window.appState = window.appState || {};
+        window.appState.stickyEntryYear = cleanYr;
+        window.appState.stickyFundYear = cleanYr;
+      }
+    };
+    window.applyStickyYearToIsoDate = function (rawIsoDate) {
+      const stickyYr = window.getStickyEntryYear();
+      const parsed = typeof parseDateParts === "function" ? parseDateParts(rawIsoDate) : null;
+      const mm = parsed ? parsed.mm : String(new Date().getMonth() + 1).padStart(2, "0");
+      const rawDay = parsed ? Number(parsed.dd) : new Date().getDate();
+      const maxDay = typeof daysInMonth === "function"
+        ? daysInMonth(Number(stickyYr), Number(mm))
+        : new Date(Number(stickyYr), Number(mm), 0).getDate();
+      const clampedDay = String(Math.min(Math.max(1, rawDay), maxDay)).padStart(2, "0");
+      return `${stickyYr}-${mm}-${clampedDay}`;
+    };
+
     window.upgradeDateInputs = (root = document) => {
       if (!root || !root.querySelectorAll) return;
       const dateInputs = root.querySelectorAll('input[type="date"]');
@@ -1117,6 +1148,7 @@
             dayBtn.textContent = String(d);
             dayBtn.addEventListener("click", () => {
               curD = d;
+              if (typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(yearSel.value);
               rebuildCalendar();
               syncHiddenInput();
             });
@@ -1125,7 +1157,7 @@
         };
         rebuildCalendar();
         monthSel.addEventListener("change", () => { rebuildCalendar(); syncHiddenInput(); });
-        yearSel.addEventListener("change", () => { rebuildCalendar(); syncHiddenInput(); });
+        yearSel.addEventListener("change", () => { if (typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(yearSel.value); rebuildCalendar(); syncHiddenInput(); });
         outerBox.style.display = "block";
         outerBox.style.width = "100%";
         outerBox.style.marginTop = "4px";
@@ -1536,7 +1568,7 @@
             <h4>${window.t("admMediaEntryTitle")}</h4>
             <div class="field">
               <label>${window.t("lblDate")}</label>
-              <input id="secMediaDate" type="date" class="date-ltr" value="${todayISO()}" />
+              <input id="secMediaDate" type="date" class="date-ltr" value="${typeof window.applyStickyYearToIsoDate === 'function' ? window.applyStickyYearToIsoDate(todayISO()) : todayISO()}" />
               <div id="secMediaDatePreview" class="date-preview"></div>
             </div>
             <div class="field">
@@ -1560,7 +1592,7 @@
             <h4>${window.t("admExpEntryTitle")}</h4>
             <div class="field">
               <label>${window.t("lblDate")}</label>
-              <input id="secExpDate" type="date" class="date-ltr" value="${todayISO()}" />
+              <input id="secExpDate" type="date" class="date-ltr" value="${typeof window.applyStickyYearToIsoDate === 'function' ? window.applyStickyYearToIsoDate(todayISO()) : todayISO()}" />
               <div id="secExpDatePreview" class="date-preview"></div>
             </div>
             <div class="field">
@@ -1587,7 +1619,7 @@
         }
         const memberName = window.appState.handlers.getMemberDisplayName ? window.appState.handlers.getMemberDisplayName(selPhone) : selPhone;
         const nowParsed = parseDateParts(todayISO()) || { dd: "01", mm: "01", yyyy: String(Math.max(2026, new Date().getFullYear())) };
-        const activeFundYear = window.appState.stickyFundYear || nowParsed.yyyy;
+        const activeFundYear = (typeof window.getStickyEntryYear === 'function' ? window.getStickyEntryYear() : (window.appState.stickyFundYear || nowParsed.yyyy));
         const clampedDay = String(Math.min(Number(nowParsed.dd), daysInMonth(Number(activeFundYear), Number(nowParsed.mm)))).padStart(2, "0");
         const initialFundDateIso = `${activeFundYear}-${nowParsed.mm}-${clampedDay}`;
         entryArea.innerHTML = `
@@ -1772,8 +1804,8 @@
       if (ctx.type === "ledger_add") {
         const l = window.appState.lang || "ur";
         const initType = ctx.entryType === "income" ? "income" : "expense";
-        const initDate = ctx.defaultDate || todayISO();
-        const fallbackYear = ctx.defaultYear || String(Math.max(2026, new Date().getFullYear()));
+        const initDate = ctx.defaultDate || (typeof window.applyStickyYearToIsoDate === 'function' ? window.applyStickyYearToIsoDate(todayISO()) : todayISO());
+        const fallbackYear = ctx.defaultYear || (typeof window.getStickyEntryYear === 'function' ? window.getStickyEntryYear() : String(Math.max(2026, new Date().getFullYear())));
         entryArea.innerHTML = `
           <div class="entry-box" style="margin-top:0;">
             <h4>${initType === "income" ? window.t("addIncomeEntryBtn") : window.t("addExpenseEntryBtn")}</h4>
@@ -1818,6 +1850,7 @@
           }
           const p = parseDateParts(eDate);
           const eYear = p ? p.yyyy : fallbackYear;
+          if (typeof window.setStickyEntryYear === 'function') window.setStickyEntryYear(eYear);
           el("sepSaveLedgerAddBtn").disabled = true;
           try {
             if (window.appState.handlers.addLedgerRecord) {
@@ -2784,7 +2817,7 @@
         });
       });
       const openDedicatedLedgerAdd = (entryKind) => {
-        const defaultYrForNew = isAllYears ? String(Math.max(2026, new Date().getFullYear())) : activeYear;
+        const defaultYrForNew = isAllYears ? (typeof window.getStickyEntryYear === 'function' ? window.getStickyEntryYear() : String(Math.max(2026, new Date().getFullYear()))) : activeYear;
         window.appState.editReturnScrollY = window.scrollY || 0;
         window.appState.addWindowOpen = false;
         window.appState.editWindowOpen = true;

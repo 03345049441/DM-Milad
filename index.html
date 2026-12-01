@@ -359,12 +359,56 @@
       });
     })();
     const BUILT_IN_ADMIN = { phone: "03345049441", password: "Qn@104876", name: "Admin" };
+    const SECTION_CACHE_PREFIX = "dm_milad_sec_cache_v1_";
+    const sectionMemoryCache = new Map();
+    function readSectionCache(cacheKey, maxAgeMs = 300000) {
+      const mem = sectionMemoryCache.get(cacheKey);
+      if (mem && (Date.now() - mem.ts) <= maxAgeMs) return mem.data;
+      try {
+        const raw = sessionStorage.getItem(SECTION_CACHE_PREFIX + cacheKey);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.ts !== "number" || (Date.now() - parsed.ts) > maxAgeMs) return null;
+        sectionMemoryCache.set(cacheKey, parsed);
+        return parsed.data;
+      } catch (e) { return null; }
+    }
+    function writeSectionCache(cacheKey, data) {
+      const entry = { ts: Date.now(), data };
+      sectionMemoryCache.set(cacheKey, entry);
+      try {
+        const serialized = JSON.stringify(entry);
+        if (serialized.length < 1800000) {
+          sessionStorage.setItem(SECTION_CACHE_PREFIX + cacheKey, serialized);
+        }
+      } catch (e) {}
+    }
+    function invalidateSectionCache(prefixOrKey = "") {
+      if (!prefixOrKey) {
+        sectionMemoryCache.clear();
+        try {
+          Object.keys(sessionStorage).forEach((k) => {
+            if (k.startsWith(SECTION_CACHE_PREFIX)) sessionStorage.removeItem(k);
+          });
+        } catch (e) {}
+        return;
+      }
+      for (const k of Array.from(sectionMemoryCache.keys())) {
+        if (k.startsWith(prefixOrKey)) sectionMemoryCache.delete(k);
+      }
+      try {
+        Object.keys(sessionStorage).forEach((k) => {
+          const clean = k.replace(SECTION_CACHE_PREFIX, "");
+          if (clean.startsWith(prefixOrKey)) sessionStorage.removeItem(k);
+        });
+      } catch (e) {}
+    }
     const SESSION_STORAGE_KEY = "dm_milad_session_v1";
     const LANG_STORAGE_KEY = "dm_milad_lang_v1";
     const ADMIN_PASS_OVERRIDE_KEY = "dm_milad_admin_pass_v1";
     const ADMIN_PHOTO_CACHE_KEY = "dm_milad_admin_photo_v1";
     const SEEN_ALERTS_PREFIX = "dm_milad_seen_alerts_v1_";
-    const AUTO_REFRESH_MS = 20000;
+    const AUTO_REFRESH_MS = 60000;
     const ADD_CAPABLE_SECTIONS = ["expenses", "langar", "photos", "videos", "mahafil", "information"];
     const FUND_PURPOSES = [
       { id: "monthly", ur: "ماہانہ فنڈ", en: "Monthly Fund" },
@@ -1996,7 +2040,7 @@
     async function waitForSectionHandler(maxMs = 6000) {
       const start = Date.now();
       while (!window.appState.handlers.selectSection && Date.now() - start < maxMs) {
-        await new Promise((r) => setTimeout(r, 80));
+        await new Promise((r) => setTimeout(r, 15));
       }
       return window.appState.handlers.selectSection;
     }
@@ -2637,7 +2681,8 @@
     async function syncYearExpenseTableToExpenses(targetYear) {
       const yr = String(targetYear || "").trim();
       if (!yr || yr === "__ALL__" || !db) return;
-      const snap = await getDocs(collection(db, "accounts_ledger"));
+      const qYr = query(collection(db, "accounts_ledger"), where("year", "==", yr));
+      const snap = await getDocs(qYr);
       const yearExpenses = [];
       snap.forEach((d) => {
         const data = d.data();
@@ -2654,19 +2699,10 @@
           });
         }
       });
-      const expSnap = await getDocs(collection(db, "expenses"));
-      const cleanupPromises = [];
-      expSnap.forEach((d) => {
-        const ed = d.data();
-        if (ed && ed.source === "accounts_ledger" && !ed.isFullTable && String(ed.year || "") === yr) {
-          cleanupPromises.push(deleteDoc(doc(db, "expenses", d.id)).catch(() => {}));
-        }
-      });
-      await Promise.all(cleanupPromises);
-
       const tableDocRef = doc(db, "expenses", `ledger_table_${yr}`);
       if (!yearExpenses.length) {
         await deleteDoc(tableDocRef).catch(() => {});
+        invalidateSectionCache("expenses");
         return;
       }
       yearExpenses.sort((a, b) => a._ts - b._ts);
@@ -2683,31 +2719,19 @@
         totalAmount: totalAmt,
         updatedAt: serverTimestamp()
       }, { merge: true });
+      invalidateSectionCache("expenses");
     }
     async function syncAllLedgerYearsToExpenses() {
       if (!db) return;
-      const snap = await getDocs(collection(db, "accounts_ledger"));
+      const snap = await getDocs(query(collection(db, "accounts_ledger"), where("type", "==", "expense")));
       const years = new Set();
       snap.forEach((d) => {
         const data = d.data();
-        if (data.type === "expense") {
-          const parsed = parseDateParts(data.date);
-          const yr = data.year ? String(data.year) : (parsed ? parsed.yyyy : "");
-          if (yr) years.add(yr);
-        }
+        const parsed = parseDateParts(data.date);
+        const yr = data.year ? String(data.year) : (parsed ? parsed.yyyy : "");
+        if (yr) years.add(yr);
       });
-      const expSnap = await getDocs(collection(db, "expenses"));
-      const delOrphans = [];
-      expSnap.forEach((d) => {
-        const ed = d.data();
-        if (ed && ed.source === "accounts_ledger" && !ed.isFullTable) {
-          delOrphans.push(deleteDoc(doc(db, "expenses", d.id)).catch(() => {}));
-        }
-      });
-      await Promise.all(delOrphans);
-      for (const yr of years) {
-        await syncYearExpenseTableToExpenses(yr);
-      }
+      await Promise.all(Array.from(years).map((yr) => syncYearExpenseTableToExpenses(yr)));
     }
     async function renderAccountsLedgerSection(area, { silent = false } = {}) {
       if ((silent || (window.appState && window.appState.ledgerFormOpen)) && typeof hasOpenInlineForm === "function" && hasOpenInlineForm()) return;
@@ -3101,13 +3125,11 @@
 
       return canvas.toDataURL("image/png");
     }
-    async function renderImageList(area, colName, title) {
-      if (colName === "expenses" && isAdminUser()) {
-        await syncAllLedgerYearsToExpenses().catch(() => {});
-      }
-      const snap = await getDocs(collection(db, colName));
-      const allItems = [];
-      snap.forEach((d) => allItems.push({ id: d.id, ...d.data() }));
+    async function renderImageList(area, colName, title, { background = false } = {}) {
+      const cacheKey = `col_${colName}`;
+      const cachedDocs = readSectionCache(cacheKey, 600000);
+      const renderFromDocs = async (docsArray) => {
+        const allItems = docsArray.slice();
       const items = isAdminUser() ? allItems : allItems.filter((it) => it.hidden !== true);
       if (!items.length) {
         area.innerHTML = `<div class='item-box'>${window.t("noImages", { title })}</div>`;
@@ -3199,7 +3221,21 @@
           });
         });
       }
-      bindDeleteButtons(area, () => renderImageList(area, colName, title));
+      bindDeleteButtons(area, async () => {
+        invalidateSectionCache(`col_${colName}`);
+        await renderImageList(area, colName, title);
+      });
+      };
+      if (cachedDocs && !background) {
+        await renderFromDocs(cachedDocs);
+      }
+      const snap = await getDocs(collection(db, colName));
+      const freshDocs = [];
+      snap.forEach((d) => freshDocs.push({ id: d.id, ...d.data() }));
+      writeSectionCache(cacheKey, freshDocs);
+      if (!cachedDocs || JSON.stringify(cachedDocs.map((x) => x.id)) !== JSON.stringify(freshDocs.map((x) => x.id)) || background) {
+        await renderFromDocs(freshDocs);
+      }
     }
     async function renderMediaSorted(area, category, title) {
       const q = query(collection(db, "media"), where("category", "==", category));
@@ -3490,6 +3526,7 @@
           if (file && category !== "videos") src = await fileToDataUrl(file);
           if (!date || !title || !src) return window.showAdminMsg(l === "en" ? "Select date and enter title and link/photo." : "تاریخ منتخب کریں اور عنوان و لنک/تصویر درج کریں۔", "error");
           await addDoc(collection(db, "media"), { category, date, title, src, createdAt: serverTimestamp() });
+          invalidateSectionCache("col_media");
           el("secMediaTitle").value = ""; el("secMediaUrl").value = ""; if (fileInp) fileInp.value = "";
           window.appState.addWindowOpen = false; syncAddWindowVisibility(category);
           window.showAdminMsg(l === "en" ? "Saved successfully." : "کامیابی سے محفوظ ہو گیا۔", "success");
@@ -3513,6 +3550,7 @@
           if (file) src = await fileToDataUrl(file);
           if (!date || !title || !src) return window.showAdminMsg(l === "en" ? "Select date and enter title and photo URL or file." : "تاریخ منتخب کریں اور عنوان و تصویر درج کریں۔", "error");
           await addDoc(collection(db, "expenses"), { date, title, src, createdAt: serverTimestamp() });
+          invalidateSectionCache("col_expenses");
           el("secExpTitle").value = ""; el("secExpUrl").value = ""; if (fileInp) fileInp.value = "";
           window.appState.addWindowOpen = false; syncAddWindowVisibility("expenses");
           window.showAdminMsg(l === "en" ? "Expense photo saved." : "اخراجات کی تصویر محفوظ ہو گئی۔", "success");
@@ -3550,6 +3588,7 @@
           }
           window.appState.selectedFundMemberPhone = memberPhone;
           await addDoc(collection(db, "funds"), { memberPhone, date, amount, purpose, purposeUr, purposeEn, fundMonths: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundMonths : [], fundYear: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundYear : "", createdAt: serverTimestamp() });
+          invalidateSectionCache("funds_members");
           el("fundAmount").value = ""; el("fundPurpose").value = ""; addMonthlyCtrl.reset(); addOtherCtrl.reset();
           window.appState.addWindowOpen = false; syncAddWindowVisibility("funds_members");
           window.showAdminMsg(l === "en" ? "Fund record saved." : "فنڈ کی تفصیل محفوظ ہو گئی۔", "success");
@@ -3650,19 +3689,18 @@
     window.appState.handlers.addLedgerRecord = async (payload) => {
       if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
       const docRef = await addDoc(collection(db, "accounts_ledger"), { ...payload, createdAt: serverTimestamp() });
+      invalidateSectionCache("accounts_ledger");
       if (payload.type === "expense" && payload.year) {
-        await syncYearExpenseTableToExpenses(payload.year).catch(() => {});
+        syncYearExpenseTableToExpenses(payload.year).catch(() => {});
       }
       return docRef.id;
     };
     window.appState.handlers.saveLedgerRecordEdit = async (oldItem, payload) => {
       if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
       await updateDoc(doc(db, "accounts_ledger", oldItem.id), { ...payload, updatedAt: serverTimestamp() });
-      await deleteDoc(doc(db, "expenses", `ledger_${oldItem.id}`)).catch(() => {});
+      invalidateSectionCache("accounts_ledger");
       const affectedYears = new Set([oldItem.year, payload.year].filter(Boolean));
-      for (const yr of affectedYears) {
-        await syncYearExpenseTableToExpenses(yr).catch(() => {});
-      }
+      Promise.all(Array.from(affectedYears).map((yr) => syncYearExpenseTableToExpenses(yr))).catch(() => {});
     };
     window.appState.handlers.saveComplaintReplyEdit = async (complaintId, replyText) => {
       if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));

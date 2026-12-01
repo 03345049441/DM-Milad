@@ -2672,6 +2672,22 @@
           </table>
         </div>`;
     }
+    function getEntrySequence(docData) {
+      if (!docData) return 0;
+      if (typeof docData.seq === "number" && docData.seq > 0) return docData.seq;
+      if (docData.createdAt && typeof docData.createdAt.toMillis === "function") return docData.createdAt.toMillis();
+      if (docData.createdAt && typeof docData.createdAt.seconds === "number") {
+        return (docData.createdAt.seconds * 1000) + Math.floor((docData.createdAt.nanoseconds || 0) / 1000000);
+      }
+      return 0;
+    }
+    function compareLedgerSameDate(a, b) {
+      if (a._ts !== b._ts) return a._ts - b._ts;
+      const sa = Number(a._seq || 0);
+      const sb = Number(b._seq || 0);
+      if (sa !== sb) return sa - sb;
+      return String(a.id || "").localeCompare(String(b.id || ""));
+    }
     function formatAmountComma(num) {
       return Math.round(Number(num || 0)).toLocaleString("en-IN");
     }
@@ -2695,7 +2711,8 @@
             date: parsed ? parsed.iso : (data.date || ""),
             detail: String(data.detail || data.detailUr || data.detailEn || "").trim(),
             amount: Number(data.amount || 0),
-            _ts: parsed ? parsed.ts : 0
+            _ts: parsed ? parsed.ts : 0,
+            _seq: getEntrySequence(data)
           });
         }
       });
@@ -2705,7 +2722,7 @@
         invalidateSectionCache("expenses");
         return;
       }
-      yearExpenses.sort((a, b) => a._ts - b._ts);
+      yearExpenses.sort((a, b) => a._ts !== b._ts ? a._ts - b._ts : ((a._seq || 0) - (b._seq || 0)));
       const totalAmt = yearExpenses.reduce((sum, x) => sum + Number(x.amount || 0), 0);
       const latestDate = yearExpenses[yearExpenses.length - 1].date || `${yr}-12-31`;
       await setDoc(tableDocRef, {
@@ -2754,7 +2771,8 @@
           detailUr: rawDetail,
           detailEn: rawDetail,
           amount: Number(data.amount || 0),
-          _ts: parsed ? parsed.ts : 0
+          _ts: parsed ? parsed.ts : 0,
+          _seq: getEntrySequence(data)
         });
       });
       const sortedYears = Array.from(yearsSet).sort((a, b) => Number(a) - Number(b));
@@ -2765,8 +2783,8 @@
       const isAllYears = activeYear === "__ALL__";
       const activeTab = window.appState.ledgerViewTab || "both_separate";
       const scopedEntries = isAllYears ? allEntries : allEntries.filter((e) => e.year === activeYear);
-      const incomeItems = scopedEntries.filter((e) => e.type === "income").sort((a, b) => a._ts - b._ts);
-      const expenseItems = scopedEntries.filter((e) => e.type === "expense").sort((a, b) => a._ts - b._ts);
+      const incomeItems = scopedEntries.filter((e) => e.type === "income").sort(compareLedgerSameDate);
+      const expenseItems = scopedEntries.filter((e) => e.type === "expense").sort(compareLedgerSameDate);
       const totalIncome = incomeItems.reduce((sum, x) => sum + x.amount, 0);
       const totalExpense = expenseItems.reduce((sum, x) => sum + x.amount, 0);
       const currentBalance = totalIncome - totalExpense;
@@ -3688,7 +3706,8 @@
     };
     window.appState.handlers.addLedgerRecord = async (payload) => {
       if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
-      const docRef = await addDoc(collection(db, "accounts_ledger"), { ...payload, createdAt: serverTimestamp() });
+      const seqNum = Date.now();
+      const docRef = await addDoc(collection(db, "accounts_ledger"), { ...payload, seq: seqNum, createdAt: serverTimestamp() });
       invalidateSectionCache("accounts_ledger");
       if (payload.type === "expense" && payload.year) {
         syncYearExpenseTableToExpenses(payload.year).catch(() => {});

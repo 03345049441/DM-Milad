@@ -2180,11 +2180,20 @@
     }
     el("langBtn").addEventListener("click", toggleLanguage);
     el("portalLangBtn").addEventListener("click", toggleLanguage);
-    function reloadAppBypassCache(isPortal = false) {
-      if (isPortal && window.appState.currentUser) window.saveUserSession(window.appState.currentUser);
-      const url = new URL(window.location.href);
-      url.hash = ""; url.searchParams.set("v", String(Date.now()));
-      try { window.location.replace(url.toString()); } catch (e) { window.location.href = url.toString(); }
+    async function reloadAppBypassCache(isPortal = false) {
+      try {
+        if (isPortal && window.appState.currentUser) window.saveUserSession(window.appState.currentUser);
+        invalidateSectionCache();
+        if (window.appState.currentUser) {
+          if (window.appState.handlers.checkAlerts) await window.appState.handlers.checkAlerts({ notifyNewOnly: true }).catch(() => {});
+          if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen && window.appState.handlers.selectSection) {
+            await window.appState.handlers.selectSection(window.appState.activeSection, { silent: false }).catch(() => {});
+          }
+          window.showAdminMsg(window.t("refreshedMsg"), "success");
+        } else {
+          window.showAuthMsg(window.t("refreshedMsg"), "success");
+        }
+      } catch (e) {}
     }
     async function handleManualRefresh(isPortal = false) {
       const btn = el(isPortal ? "portalRefreshBtn" : "authRefreshBtn");
@@ -2273,15 +2282,35 @@
         await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true });
       }
     }
-    setInterval(() => { runBackgroundRefresh().catch(() => {}); }, AUTO_REFRESH_MS);
+    let lastResumeSyncAt = 0;
+    let resumeSyncTimer = null;
+    function scheduleSafeResumeSync() {
+      if (resumeSyncTimer) clearTimeout(resumeSyncTimer);
+      resumeSyncTimer = setTimeout(() => {
+        if (document.visibilityState && document.visibilityState !== "visible") return;
+        if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+        const now = Date.now();
+        if (now - lastResumeSyncAt < 8000) return;
+        lastResumeSyncAt = now;
+        if (window.appState.handlers.refreshOnReopen) {
+          window.appState.handlers.refreshOnReopen().catch(() => {});
+        } else {
+          runBackgroundRefresh().catch(() => {});
+        }
+      }, 900);
+    }
+    setInterval(() => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      runBackgroundRefresh().catch(() => {});
+    }, AUTO_REFRESH_MS);
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        if (window.appState.handlers.refreshOnReopen) window.appState.handlers.refreshOnReopen().catch(() => {});
-        else runBackgroundRefresh().catch(() => {});
-      }
+      if (document.visibilityState === "visible") scheduleSafeResumeSync();
     });
-    window.addEventListener("pageshow", () => {
-      if (window.appState.handlers.refreshOnReopen) window.appState.handlers.refreshOnReopen().catch(() => {});
+    window.addEventListener("pageshow", (e) => {
+      if (e && e.persisted) scheduleSafeResumeSync();
+    });
+    window.addEventListener("online", () => {
+      scheduleSafeResumeSync();
     });
     const imgModal = el("imgPreviewModal");
     const imgModalViewport = el("imgModalViewport");
@@ -3725,21 +3754,33 @@
       if (!isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
       await updateDoc(doc(db, "complaints", complaintId), { adminReply: replyText, repliedAt: serverTimestamp() });
     };
+    let isRefreshingOnReopen = false;
     window.appState.handlers.refreshOnReopen = async () => {
-      if (!db || !window.appState.currentUser) return;
-      if (window.appState.currentUser.role === "admin") await window.appState.handlers.syncAdminProfile().catch(() => {});
-      else {
-        try {
-          const snap = await getDoc(doc(db, "users", window.appState.currentUser.id || window.appState.currentUser.phone));
-          if (snap.exists()) {
-            const latest = snap.data();
-            window.appState.currentUser = { ...window.appState.currentUser, name: latest.name || window.appState.currentUser.name, role: latest.role || window.appState.currentUser.role, status: latest.status || window.appState.currentUser.status, photoUrl: latest.photoUrl || window.appState.currentUser.photoUrl };
-            window.saveUserSession(window.appState.currentUser); window.updatePortalHeader();
-          }
-        } catch (e) {}
+      if (isRefreshingOnReopen || !db || !window.appState.currentUser) return;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      isRefreshingOnReopen = true;
+      try {
+        if (window.appState.currentUser.role === "admin") {
+          await window.appState.handlers.syncAdminProfile().catch(() => {});
+        } else {
+          try {
+            const snap = await getDoc(doc(db, "users", window.appState.currentUser.id || window.appState.currentUser.phone));
+            if (snap.exists()) {
+              const latest = snap.data();
+              window.appState.currentUser = { ...window.appState.currentUser, name: latest.name || window.appState.currentUser.name, role: latest.role || window.appState.currentUser.role, status: latest.status || window.appState.currentUser.status, photoUrl: latest.photoUrl || window.appState.currentUser.photoUrl };
+              window.saveUserSession(window.appState.currentUser);
+              window.updatePortalHeader();
+            }
+          } catch (e) {}
+        }
+        await window.appState.handlers.checkAlerts({ notifyNewOnly: true }).catch(() => {});
+        if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen && !hasOpenInlineForm()) {
+          await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true }).catch(() => {});
+        }
+      } catch (e) {
+      } finally {
+        isRefreshingOnReopen = false;
       }
-      await window.appState.handlers.checkAlerts({ notifyNewOnly: true }).catch(() => {});
-      if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen && !hasOpenInlineForm()) await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true });
     };
     if (window.appState.currentUser) {
       if (window.appState.currentUser.role === "admin") window.appState.handlers.syncAdminProfile().catch(() => {});

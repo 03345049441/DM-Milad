@@ -335,6 +335,9 @@
       <div id="imgPreviewTitle" style="color:#fff; font-size:13px; margin-top:8px;"></div>
       <div id="imgModalStatusMsg" style="color:#fde047; font-size:12px; font-weight:700; margin-top:6px; min-height:18px;"></div>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+        <button type="button" id="modalZoomInBtn" class="btn btn-sm btn-secondary">Zoom +</button>
+        <button type="button" id="modalZoomOutBtn" class="btn btn-sm btn-secondary">Zoom -</button>
+        <button type="button" id="modalZoomResetBtn" class="btn btn-sm btn-secondary">100%</button>
         <button type="button" id="modalDirectSaveBtn" class="btn btn-sm btn-approve" style="display:none;">Save / Share</button>
         <button type="button" id="modalOpenBlobBtn" class="btn btn-sm btn-edit" style="display:none;">Open Image</button>
         <button type="button" id="closeImgModalBtn" class="btn btn-sm btn-danger">Close</button>
@@ -2344,6 +2347,19 @@
         }
       });
     }
+    const modalZoomInBtn = el("modalZoomInBtn");
+    const modalZoomOutBtn = el("modalZoomOutBtn");
+    const modalZoomResetBtn = el("modalZoomResetBtn");
+    if (modalZoomInBtn) modalZoomInBtn.addEventListener("click", () => setZoomAtPoint(zoomScale + 0.5));
+    if (modalZoomOutBtn) modalZoomOutBtn.addEventListener("click", () => setZoomAtPoint(zoomScale - 0.5));
+    if (modalZoomResetBtn) modalZoomResetBtn.addEventListener("click", () => resetImageViewerState());
+    if (imgModalViewport) {
+      imgModalViewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.35 : -0.35;
+        setZoomAtPoint(zoomScale + delta, e.clientX, e.clientY);
+      }, { passive: false });
+    }
     if (closeImgModalBtn) closeImgModalBtn.addEventListener("click", closeImageModal);
     if (imgModal) imgModal.addEventListener("click", (e) => { if (e.target === imgModal) closeImageModal(); });
     document.addEventListener("click", (e) => {
@@ -2906,6 +2922,151 @@
       });
       if (silent && prevScrollY > 0) requestAnimationFrame(() => window.scrollTo({ top: prevScrollY, behavior: "instant" }));
     }
+    function generateExpenseTableImageDataUrl(item, lang) {
+      const yrLabel = item.year || "";
+      const tableTitle = lang === "en"
+        ? (item.titleEn || `Expenses of Year ${yrLabel}`)
+        : (item.title || `سال ${yrLabel}ء کے اخراجات کی مکمل تفصیل`);
+      const rows = Array.isArray(item.rows) ? item.rows : [];
+      const totalVal = Number(item.totalAmount || rows.reduce((s, r) => s + Number(r.amount || 0), 0));
+
+      const scale = 2;
+      const width = 760;
+      const padding = 20;
+      const bannerH = 54;
+      const headerH = 44;
+      const lineH = 24;
+      const colDateW = 130;
+      const colAmtW = 140;
+      const colDetailW = width - (padding * 2) - colDateW - colAmtW;
+
+      const measureCanvas = document.createElement("canvas");
+      const mCtx = measureCanvas.getContext("2d");
+      mCtx.font = "700 16px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+
+      function wrapText(text, maxW) {
+        const rawLines = String(text || "").split(/\r?\n/);
+        const lines = [];
+        rawLines.forEach((rawLine) => {
+          const words = rawLine.split(/\s+/);
+          let current = "";
+          words.forEach((w) => {
+            const test = current ? `${current} ${w}` : w;
+            if (mCtx.measureText(test).width > maxW && current) {
+              lines.push(current);
+              current = w;
+            } else {
+              current = test;
+            }
+          });
+          if (current || !rawLine) lines.push(current);
+        });
+        return lines.length ? lines : [""];
+      }
+
+      const preparedRows = rows.map((r) => {
+        const lines = wrapText(r.detail || "", colDetailW - 24);
+        const rowH = Math.max(42, lines.length * lineH + 18);
+        return {
+          date: window.formatDDMMYYYY(r.date),
+          lines,
+          amount: formatAmountComma(r.amount),
+          rowH
+        };
+      });
+
+      const totalRowH = 48;
+      const bodyH = preparedRows.reduce((sum, r) => sum + r.rowH, 0);
+      const height = padding * 2 + bannerH + headerH + bodyH + totalRowH;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      const x0 = padding;
+      const y0 = padding;
+      const tableW = width - padding * 2;
+      const tableH = bannerH + headerH + bodyH + totalRowH;
+
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(x0, y0, tableW, tableH);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(x0, y0, tableW, bannerH);
+      ctx.strokeRect(x0, y0, tableW, bannerH);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 20px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(tableTitle, x0 + tableW / 2, y0 + bannerH / 2);
+
+      const isUr = lang !== "en";
+      const xDate = isUr ? (x0 + tableW - colDateW) : x0;
+      const xDetail = isUr ? (x0 + colAmtW) : (x0 + colDateW);
+      const xAmt = isUr ? x0 : (x0 + tableW - colAmtW);
+
+      let curY = y0 + bannerH;
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(x0, curY, tableW, headerH);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 15px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText(window.t("colShortDate"), xDate + colDateW / 2, curY + headerH / 2);
+      ctx.fillText(window.t("colExpDetail"), xDetail + colDetailW / 2, curY + headerH / 2);
+      ctx.fillText(window.t("colAmountShort"), xAmt + colAmtW / 2, curY + headerH / 2);
+
+      curY += headerH;
+      preparedRows.forEach((r, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+        ctx.fillRect(x0, curY, tableW, r.rowH);
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(x0, curY, tableW, r.rowH);
+        ctx.strokeRect(xDate, curY, colDateW, r.rowH);
+        ctx.strokeRect(xDetail, curY, colDetailW, r.rowH);
+        ctx.strokeRect(xAmt, curY, colAmtW, r.rowH);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 14px 'Segoe UI', Tahoma, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(r.date, xDate + colDateW / 2, curY + r.rowH / 2);
+
+        ctx.font = "800 15px 'Segoe UI', Tahoma, sans-serif";
+        ctx.fillText(r.amount, xAmt + colAmtW / 2, curY + r.rowH / 2);
+
+        ctx.font = "700 15px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+        ctx.textAlign = isUr ? "right" : "left";
+        const startTextY = curY + (r.rowH - (r.lines.length - 1) * lineH) / 2;
+        r.lines.forEach((ln, li) => {
+          const tx = isUr ? (xDetail + colDetailW - 12) : (xDetail + 12);
+          ctx.fillText(ln, tx, startTextY + li * lineH);
+        });
+        curY += r.rowH;
+      });
+
+      ctx.fillStyle = "#fef9c3";
+      ctx.fillRect(x0, curY, tableW, totalRowH);
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x0, curY, tableW, totalRowH);
+      ctx.strokeRect(xAmt, curY, colAmtW, totalRowH);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 16px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+      ctx.textAlign = "center";
+      const labelSpanW = tableW - colAmtW;
+      const labelCenterX = isUr ? (x0 + colAmtW + labelSpanW / 2) : (x0 + labelSpanW / 2);
+      ctx.fillText(`${window.t("totalExpSheetLabel")} (${yrLabel})`, labelCenterX, curY + totalRowH / 2);
+      ctx.font = "900 16px 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText(formatAmountComma(totalVal), xAmt + colAmtW / 2, curY + totalRowH / 2);
+
+      return canvas.toDataURL("image/png");
+    }
     async function renderImageList(area, colName, title) {
       if (colName === "expenses" && isAdminUser()) {
         await syncAllLedgerYearsToExpenses().catch(() => {});
@@ -2935,14 +3096,7 @@
         if (isExpCol && item.isFullTable && Array.isArray(item.rows)) {
           const yrLabel = item.year || "";
           const tableTitle = l === "en" ? (item.titleEn || `Expenses of Year ${yrLabel}`) : (item.title || `سال ${yrLabel}ء کے اخراجات`);
-          const rowsHtml = item.rows.map((r) => `
-            <tr>
-              <td style="text-align:center; white-space:nowrap;" dir="ltr">${window.formatDDMMYYYY(r.date)}</td>
-              <td dir="auto" style="white-space:pre-wrap; word-break:break-word;">${r.detail || ""}</td>
-              <td style="text-align:center; font-weight:800; white-space:nowrap;" dir="ltr">${formatAmountComma(r.amount)}</td>
-              ${isAdminUser() ? `<td><button type="button" class="btn btn-sm btn-edit" data-edit-ledger-exp-id="${r.id}">${window.t("editBtn")}</button></td>` : ""}
-            </tr>`).join("");
-          const totalVal = Number(item.totalAmount || item.rows.reduce((s, r) => s + Number(r.amount || 0), 0));
+          const tableImgSrc = generateExpenseTableImageDataUrl(item, l);
           const cardActions = isAdminUser()
             ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
             : "";
@@ -2955,29 +3109,8 @@
                 </div>
                 ${cardActions}
               </div>
-              <div class="classic-exp-sheet" style="margin-bottom:0;">
-                <div class="classic-exp-banner" style="font-size:16px;">${tableTitle}</div>
-                <div class="table-wrap">
-                  <table class="classic-exp-table" style="margin:0;">
-                    <thead>
-                      <tr>
-                        <th style="width:92px;">${window.t("colShortDate")}</th>
-                        <th>${window.t("colExpDetail")}</th>
-                        <th style="width:95px;">${window.t("colAmountShort")}</th>
-                        ${isAdminUser() ? `<th style="width:74px;">${window.t("editBtn")}</th>` : ""}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${rowsHtml}
-                      <tr class="total-row">
-                        <td colspan="2" style="text-align:center;">${window.t("totalExpSheetLabel")} (${yrLabel})</td>
-                        <td style="text-align:center;" dir="ltr">${formatAmountComma(totalVal)}</td>
-                        ${isAdminUser() ? `<td></td>` : ""}
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <div class="record-title" dir="auto">${tableTitle}</div>
+              <img class="content-img" data-img-item src="${tableImgSrc}" alt="${tableTitle.replace(/"/g, "&quot;")}" style="border:2px solid #0f172a; border-radius:6px; max-height:none; width:100%; cursor:zoom-in;" />
             </div>`;
           return;
         }

@@ -62,7 +62,7 @@
     .custom-year-picker-wrap { position: relative; width: 100%; direction: ltr; }
     .custom-year-trigger { width: 100%; padding: 8px 26px 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; text-align: center; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 8px center; color: #0f172a; cursor: pointer; display: block; line-height: 1.4; }
     .custom-year-trigger:focus { outline: none; border-color: #15803d; }
-    .custom-year-dropdown { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 2500; background: #ffffff; border: 1.5px solid #15803d; border-radius: 10px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); max-height: 384px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: none; }
+    .custom-year-dropdown { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 2500; background: #ffffff; border: 1.5px solid #15803d; border-radius: 10px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); max-height: 352px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: none; }
     .custom-year-dropdown.open { display: block; }
     .custom-year-sticky-all { position: sticky; top: 0; z-index: 5; background: #ecfdf5; border-bottom: 2px solid #86efac; color: #14532d; font-weight: 800; }
     .custom-year-sticky-all:hover { background: #dcfce7 !important; }
@@ -704,10 +704,8 @@
       return `<span dir="auto">${baseLabel}</span>`;
     };
     window.getOrderedYears2000To2050 = () => {
-      const startYr = 2016;
-      const endYr = Math.max(2026, new Date().getFullYear());
       const list = [];
-      for (let y = startYr; y <= endYr; y += 1) {
+      for (let y = 2000; y <= 2050; y += 1) {
         list.push(y);
       }
       return list;
@@ -827,7 +825,15 @@
         rebuildDropdownItems();
         syncSelectedHighlight();
         dropdown.classList.add("open");
-        dropdown.scrollTop = 0;
+        const rowH = 34;
+        const selYr = Number(selectEl.value);
+        const startDefault = 2016;
+        const endDefault = 2027;
+        let topYr = startDefault;
+        if (selYr && (selYr < startDefault || selYr > endDefault)) {
+          topYr = Math.max(2000, Math.min(2050 - 11, selYr - 5));
+        }
+        dropdown.scrollTop = Math.max(0, (topYr - 2000) * rowH);
       });
 
       wrap.appendChild(trigger);

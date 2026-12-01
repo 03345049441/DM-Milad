@@ -2922,27 +2922,35 @@
       });
       if (silent && prevScrollY > 0) requestAnimationFrame(() => window.scrollTo({ top: prevScrollY, behavior: "instant" }));
     }
+    function formatPlainShortDate(rawDate) {
+      const p = parseDateParts(rawDate);
+      if (p) return `${p.dd}/${p.mm}`;
+      return String(rawDate || "-").replace(/<[^>]*>/g, "").trim() || "-";
+    }
     function generateExpenseTableImageDataUrl(item, lang) {
       const yrLabel = item.year || "";
-      const tableTitle = lang === "en"
-        ? (item.titleEn || `Expenses of Year ${yrLabel}`)
-        : (item.title || `سال ${yrLabel}ء کے اخراجات کی مکمل تفصیل`);
+      const isUr = lang !== "en";
+      const tableTitle = isUr
+        ? `سال ${yrLabel}ء کی تفصیلات`
+        : (item.titleEn || `Details of Year ${yrLabel}`);
       const rows = Array.isArray(item.rows) ? item.rows : [];
       const totalVal = Number(item.totalAmount || rows.reduce((s, r) => s + Number(r.amount || 0), 0));
 
       const scale = 2;
-      const width = 760;
-      const padding = 20;
-      const bannerH = 54;
-      const headerH = 44;
-      const lineH = 24;
-      const colDateW = 130;
-      const colAmtW = 140;
-      const colDetailW = width - (padding * 2) - colDateW - colAmtW;
+      const width = 1040;
+      const padding = 16;
+      const bannerH = 56;
+      const headerH = 42;
+      const lineH = 22;
+      const colGap = 6;
+      const halfW = (width - padding * 2 - colGap) / 2;
+      const colDateW = 72;
+      const colAmtW = 88;
+      const colDetailW = halfW - colDateW - colAmtW;
 
       const measureCanvas = document.createElement("canvas");
       const mCtx = measureCanvas.getContext("2d");
-      mCtx.font = "700 16px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+      mCtx.font = "700 14.5px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
 
       function wrapText(text, maxW) {
         const rawLines = String(text || "").split(/\r?\n/);
@@ -2965,19 +2973,26 @@
       }
 
       const preparedRows = rows.map((r) => {
-        const lines = wrapText(r.detail || "", colDetailW - 24);
-        const rowH = Math.max(42, lines.length * lineH + 18);
+        const lines = wrapText(r.detail || "", colDetailW - 18);
+        const rowH = Math.max(36, lines.length * lineH + 14);
         return {
-          date: window.formatDDMMYYYY(r.date),
+          date: formatPlainShortDate(r.date),
           lines,
           amount: formatAmountComma(r.amount),
           rowH
         };
       });
 
-      const totalRowH = 48;
-      const bodyH = preparedRows.reduce((sum, r) => sum + r.rowH, 0);
-      const height = padding * 2 + bannerH + headerH + bodyH + totalRowH;
+      const totalRowH = 44;
+      const totalCount = preparedRows.length;
+      const splitIndex = Math.ceil((totalCount + 1) / 2);
+      const firstHalf = preparedRows.slice(0, splitIndex);
+      const secondHalf = preparedRows.slice(splitIndex);
+
+      const firstHalfH = firstHalf.reduce((sum, r) => sum + r.rowH, 0);
+      const secondHalfH = secondHalf.reduce((sum, r) => sum + r.rowH, 0) + totalRowH;
+      const bodyH = Math.max(firstHalfH, secondHalfH, 44);
+      const height = padding * 2 + bannerH + headerH + bodyH;
 
       const canvas = document.createElement("canvas");
       canvas.width = width * scale;
@@ -2990,80 +3005,99 @@
 
       const x0 = padding;
       const y0 = padding;
-      const tableW = width - padding * 2;
-      const tableH = bannerH + headerH + bodyH + totalRowH;
+      const fullW = width - padding * 2;
+      const fullH = bannerH + headerH + bodyH;
 
-      ctx.strokeStyle = "#0f172a";
+      ctx.strokeStyle = "#000000";
       ctx.lineWidth = 2.5;
-      ctx.strokeRect(x0, y0, tableW, tableH);
+      ctx.strokeRect(x0, y0, fullW, fullH);
 
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillRect(x0, y0, tableW, bannerH);
-      ctx.strokeRect(x0, y0, tableW, bannerH);
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "900 20px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x0, y0, fullW, bannerH);
+      ctx.strokeRect(x0, y0, fullW, bannerH);
+      ctx.fillStyle = "#000000";
+      ctx.font = "900 22px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(tableTitle, x0 + tableW / 2, y0 + bannerH / 2);
+      ctx.fillText(tableTitle, x0 + fullW / 2, y0 + bannerH / 2);
 
-      const isUr = lang !== "en";
-      const xDate = isUr ? (x0 + tableW - colDateW) : x0;
-      const xDetail = isUr ? (x0 + colAmtW) : (x0 + colDateW);
-      const xAmt = isUr ? x0 : (x0 + tableW - colAmtW);
+      const xRightHalf = isUr ? (x0 + halfW + colGap) : x0;
+      const xLeftHalf = isUr ? x0 : (x0 + halfW + colGap);
 
-      let curY = y0 + bannerH;
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(x0, curY, tableW, headerH);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "800 15px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
-      ctx.fillText(window.t("colShortDate"), xDate + colDateW / 2, curY + headerH / 2);
-      ctx.fillText(window.t("colExpDetail"), xDetail + colDetailW / 2, curY + headerH / 2);
-      ctx.fillText(window.t("colAmountShort"), xAmt + colAmtW / 2, curY + headerH / 2);
+      function drawHalfTable(hx, halfRows, includeTotal) {
+        const xDate = isUr ? (hx + halfW - colDateW) : hx;
+        const xDetail = isUr ? (hx + colAmtW) : (hx + colDateW);
+        const xAmt = isUr ? hx : (hx + halfW - colAmtW);
 
-      curY += headerH;
-      preparedRows.forEach((r, idx) => {
-        ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
-        ctx.fillRect(x0, curY, tableW, r.rowH);
-        ctx.strokeStyle = "#0f172a";
+        let curY = y0 + bannerH;
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(hx, curY, halfW, headerH);
+        ctx.strokeStyle = "#000000";
         ctx.lineWidth = 1.2;
-        ctx.strokeRect(x0, curY, tableW, r.rowH);
-        ctx.strokeRect(xDate, curY, colDateW, r.rowH);
-        ctx.strokeRect(xDetail, curY, colDetailW, r.rowH);
-        ctx.strokeRect(xAmt, curY, colAmtW, r.rowH);
+        ctx.strokeRect(hx, curY, halfW, headerH);
+        ctx.strokeStyle = "#475569";
+        ctx.strokeRect(xDate, curY, colDateW, headerH);
+        ctx.strokeRect(xDetail, curY, colDetailW, headerH);
+        ctx.strokeRect(xAmt, curY, colAmtW, headerH);
 
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "700 14px 'Segoe UI', Tahoma, sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 14.5px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(r.date, xDate + colDateW / 2, curY + r.rowH / 2);
+        ctx.textBaseline = "middle";
+        ctx.fillText(window.t("colShortDate"), xDate + colDateW / 2, curY + headerH / 2);
+        ctx.fillText(window.t("colExpDetail"), xDetail + colDetailW / 2, curY + headerH / 2);
+        ctx.fillText(window.t("colAmountShort"), xAmt + colAmtW / 2, curY + headerH / 2);
 
-        ctx.font = "800 15px 'Segoe UI', Tahoma, sans-serif";
-        ctx.fillText(r.amount, xAmt + colAmtW / 2, curY + r.rowH / 2);
+        curY += headerH;
+        halfRows.forEach((r) => {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(hx, curY, halfW, r.rowH);
+          ctx.strokeStyle = "#000000";
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(hx, curY, halfW, r.rowH);
+          ctx.strokeRect(xDate, curY, colDateW, r.rowH);
+          ctx.strokeRect(xDetail, curY, colDetailW, r.rowH);
+          ctx.strokeRect(xAmt, curY, colAmtW, r.rowH);
 
-        ctx.font = "700 15px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
-        ctx.textAlign = isUr ? "right" : "left";
-        const startTextY = curY + (r.rowH - (r.lines.length - 1) * lineH) / 2;
-        r.lines.forEach((ln, li) => {
-          const tx = isUr ? (xDetail + colDetailW - 12) : (xDetail + 12);
-          ctx.fillText(ln, tx, startTextY + li * lineH);
+          ctx.fillStyle = "#000000";
+          ctx.font = "700 13px 'Segoe UI', Tahoma, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(r.date, xDate + colDateW / 2, curY + r.rowH / 2);
+
+          ctx.font = "800 14px 'Segoe UI', Tahoma, sans-serif";
+          ctx.fillText(r.amount, xAmt + colAmtW / 2, curY + r.rowH / 2);
+
+          ctx.font = "700 14.5px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+          ctx.textAlign = "center";
+          const startTextY = curY + (r.rowH - (r.lines.length - 1) * lineH) / 2;
+          r.lines.forEach((ln, li) => {
+            ctx.fillText(ln, xDetail + colDetailW / 2, startTextY + li * lineH);
+          });
+          curY += r.rowH;
         });
-        curY += r.rowH;
-      });
 
-      ctx.fillStyle = "#fef9c3";
-      ctx.fillRect(x0, curY, tableW, totalRowH);
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x0, curY, tableW, totalRowH);
-      ctx.strokeRect(xAmt, curY, colAmtW, totalRowH);
+        if (includeTotal) {
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillRect(hx, curY, halfW, totalRowH);
+          ctx.strokeStyle = "#000000";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(hx, curY, halfW, totalRowH);
+          ctx.strokeRect(xAmt, curY, colAmtW, totalRowH);
 
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "900 16px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
-      ctx.textAlign = "center";
-      const labelSpanW = tableW - colAmtW;
-      const labelCenterX = isUr ? (x0 + colAmtW + labelSpanW / 2) : (x0 + labelSpanW / 2);
-      ctx.fillText(`${window.t("totalExpSheetLabel")} (${yrLabel})`, labelCenterX, curY + totalRowH / 2);
-      ctx.font = "900 16px 'Segoe UI', Tahoma, sans-serif";
-      ctx.fillText(formatAmountComma(totalVal), xAmt + colAmtW / 2, curY + totalRowH / 2);
+          ctx.fillStyle = "#000000";
+          ctx.font = "900 16px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
+          ctx.textAlign = "center";
+          const labelSpanW = halfW - colAmtW;
+          const labelCenterX = isUr ? (hx + colAmtW + labelSpanW / 2) : (hx + labelSpanW / 2);
+          ctx.fillText(isUr ? "کل رقم" : "Total Amount", labelCenterX, curY + totalRowH / 2);
+
+          ctx.font = "900 16px 'Segoe UI', Tahoma, sans-serif";
+          ctx.fillText(formatAmountComma(totalVal), xAmt + colAmtW / 2, curY + totalRowH / 2);
+        }
+      }
+
+      drawHalfTable(xRightHalf, firstHalf, false);
+      drawHalfTable(xLeftHalf, secondHalf, true);
 
       return canvas.toDataURL("image/png");
     }

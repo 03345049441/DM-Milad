@@ -122,7 +122,13 @@
     .record-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #ffffff; box-shadow: 0 1px 4px rgba(15,23,42,0.04); }
     .record-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .date-badge { display: inline-block; background: #dcfce7; color: #15803d; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; }
-    .card-action-btns { display: flex; gap: 6px; align-items: center; }
+    .card-action-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .vis-status-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .vis-status-pill.shown { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .vis-status-pill.hidden { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .record-card.is-hidden-from-members { border: 1.5px dashed #f59e0b; background: #fffbeb; }
+    .btn-vis-hide { background: #d97706; color: #ffffff; }
+    .btn-vis-show { background: #059669; color: #ffffff; }
     .record-title { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
     .record-card img.content-img { max-width: 100%; max-height: 300px; border-radius: 8px; display: block; margin-top: 6px; cursor: pointer; }
     .item-box { border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px; margin-bottom: 8px; background: #f8fafc; }
@@ -391,7 +397,13 @@
         tabIncomeOnlyTable: "آمدن کا ٹیبل (سالانہ)", tabClassicExpenseSheet: "اخراجات کا ٹیبل (سالانہ)", colShortDate: "تاریخ", colExpDetail: "اخراجات کی تفصیل", colIncDetail: "آمدن کی تفصیل", colAmountShort: "رقم",
         totalExpSheetLabel: "مجموعی اخراجات", totalIncSheetLabel: "مجموعی آمدن", yearSheetHeading: "سال {year}ء کے اخراجات", yearIncomeHeading: "سال {year}ء کی آمدن", incomeHeaderCol: "آمدن کا ٹیبل", expenseHeaderCol: "اخراجات کا ٹیبل",
         shareExpTableBtn: "شیئر",
-        sharedToExpensesMsg: "اخراجات اخراجات کی تفصیل والے حصے میں شیئر ہو گئے!", noLedgerEntries: "اس سال میں ابھی کوئی اندراج موجود نہیں ہے۔", entryTypeLabel: "اندراج کی قسم", typeIncomeOpt: "آمدن", typeExpenseOpt: "اخراجات",
+        sharedToExpensesMsg: "اخراجات اخراجات کی تفصیل والے حصے میں شیئر ہو گئے!",
+        hideFromMembersBtn: "ہائیڈ کریں",
+        showToMembersBtn: "شو کریں",
+        statusShownToMembers: "ممبران کو شو ہو رہا ہے",
+        statusHiddenFromMembers: "ممبران سے ہائیڈ ہے",
+        hiddenFromMembersSuccess: "یہ ریکارڈ ممبران سے ہائیڈ کر دیا گیا ہے۔",
+        shownToMembersSuccess: "یہ ریکارڈ اب ممبران کو شو ہو رہا ہے۔", noLedgerEntries: "اس سال میں ابھی کوئی اندراج موجود نہیں ہے۔", entryTypeLabel: "اندراج کی قسم", typeIncomeOpt: "آمدن", typeExpenseOpt: "اخراجات",
         detailDescLabel: "تفصیل (مثلاً 4 عدد سرہانے خریدے / چندہ وصول)", saveLedgerEntryBtn: "اندراج محفوظ کریں", editLedgerEntryTitle: "اندراج میں ترمیم کریں", secLangar: "لنگر کی تفصیل", secFundsMembers: "ممبران کی تفصیل",
         secApprovals: "زیرِ التوا درخواستیں", secMahafil: "محافل", secInformation: "معلومات", secComplaints: "شکایات", secProfile: "پروفائل", roleAdminLabel: "ایڈمن", rolePublicLabel: "عام عوام", roleMgmtLabel: "انتظامیہ", roleAbroadLabel: "بیرونِ ملک",
         adminNewComplaintAlert: "نئی شکایت موصول ہوئی ہے! متعلقہ خانے پر سرخ ڈاٹ موجود ہے۔", adminNewApprovalAlert: "نئی اپروول ریکوئسٹ آئی ہے! متعلقہ خانے پر سرخ ڈاٹ موجود ہے۔", adminBothAlerts: "نئی شکایت اور اپروول ریکوئسٹ موصول ہوئی ہیں!",
@@ -427,7 +439,13 @@
         tabIncomeOnlyTable: "Income Table (Yearly)", tabClassicExpenseSheet: "Expense Table (Yearly)", colShortDate: "Date", colExpDetail: "Expense Detail", colIncDetail: "Income Detail", colAmountShort: "Amount",
         totalExpSheetLabel: "Total Expenses", totalIncSheetLabel: "Total Income", yearSheetHeading: "Expenses of Year {year}", yearIncomeHeading: "Income of Year {year}", incomeHeaderCol: "Income Table", expenseHeaderCol: "Expense Table",
         shareExpTableBtn: "Share",
-        sharedToExpensesMsg: "Expenses shared to Expenses Detail section successfully!", noLedgerEntries: "No entries recorded for this year yet.", entryTypeLabel: "Entry Type", typeIncomeOpt: "Income", typeExpenseOpt: "Expense",
+        sharedToExpensesMsg: "Expenses shared to Expenses Detail section successfully!",
+        hideFromMembersBtn: "Hide",
+        showToMembersBtn: "Show",
+        statusShownToMembers: "Shown to Members",
+        statusHiddenFromMembers: "Hidden from Members",
+        hiddenFromMembersSuccess: "Hidden from members.",
+        shownToMembersSuccess: "Now shown to members.", noLedgerEntries: "No entries recorded for this year yet.", entryTypeLabel: "Entry Type", typeIncomeOpt: "Income", typeExpenseOpt: "Expense",
         detailDescLabel: "Description / Detail", saveLedgerEntryBtn: "Save Entry", editLedgerEntryTitle: "Edit Entry", secLangar: "Langar Details", secFundsMembers: "Members Detail",
         secApprovals: "Pending Approvals", secMahafil: "Mahafil", secInformation: "Information", secComplaints: "Complaints", secProfile: "Profile", roleAdminLabel: "Admin", rolePublicLabel: "Public", roleMgmtLabel: "Management", roleAbroadLabel: "Abroad",
         adminNewComplaintAlert: "New complaint received! Red dot shown on Complaints.", adminNewApprovalAlert: "New approval request received! Red dot shown on Pending Approvals.", adminBothAlerts: "New complaint and approval request received!",
@@ -2444,8 +2462,18 @@
             if (arr.length > 0) registerSignature(cat, `${arr.length}_${Math.max(...arr.map((x) => x.t))}`);
           });
           if (!expensesSnap.empty) {
-            let maxExpT = 0; expensesSnap.forEach((d) => { const t = tsVal(d.data()); if (t > maxExpT) maxExpT = t; });
-            registerSignature("expenses", `${expensesSnap.size}_${maxExpT}`);
+            let maxExpT = 0;
+            let visibleExpCount = 0;
+            expensesSnap.forEach((d) => {
+              const ed = d.data();
+              if (ed && ed.hidden === true) return;
+              visibleExpCount += 1;
+              const t = tsVal(ed);
+              if (t > maxExpT) maxExpT = t;
+            });
+            if (visibleExpCount > 0) {
+              registerSignature("expenses", `${visibleExpCount}_${maxExpT}`);
+            }
           }
           if (fundsSnap && !fundsSnap.empty) {
             let maxFundT = 0; fundsSnap.forEach((d) => { const t = tsVal(d.data()); if (t > maxFundT) maxFundT = t; });
@@ -2883,13 +2911,28 @@
         await syncAllLedgerYearsToExpenses().catch(() => {});
       }
       const snap = await getDocs(collection(db, colName));
-      if (snap.empty) { area.innerHTML = `<div class='item-box'>${window.t("noImages", { title })}</div>`; return; }
-      const items = []; snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+      const allItems = [];
+      snap.forEach((d) => allItems.push({ id: d.id, ...d.data() }));
+      const items = isAdminUser() ? allItems : allItems.filter((it) => it.hidden !== true);
+      if (!items.length) {
+        area.innerHTML = `<div class='item-box'>${window.t("noImages", { title })}</div>`;
+        return;
+      }
       items.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));
       const l = window.appState.lang || "ur";
       let html = `<h4>${title}</h4>`;
       items.forEach((item) => {
-        if (colName === "expenses" && item.isFullTable && Array.isArray(item.rows)) {
+        const isExpCol = colName === "expenses";
+        const isHidden = Boolean(item.hidden === true);
+        const visBadgeHtml = (isExpCol && isAdminUser())
+          ? `<span class="vis-status-pill ${isHidden ? "hidden" : "shown"}">${isHidden ? window.t("statusHiddenFromMembers") : window.t("statusShownToMembers")}</span>`
+          : "";
+        const visToggleBtnHtml = (isExpCol && isAdminUser())
+          ? `<button type="button" class="btn btn-sm ${isHidden ? "btn-vis-show" : "btn-vis-hide"}" data-toggle-vis-id="${item.id}" data-next-hidden="${isHidden ? "0" : "1"}">${isHidden ? window.t("showToMembersBtn") : window.t("hideFromMembersBtn")}</button>`
+          : "";
+        const hiddenCardClass = (isExpCol && isAdminUser() && isHidden) ? " is-hidden-from-members" : "";
+
+        if (isExpCol && item.isFullTable && Array.isArray(item.rows)) {
           const yrLabel = item.year || "";
           const tableTitle = l === "en" ? (item.titleEn || `Expenses of Year ${yrLabel}`) : (item.title || `سال ${yrLabel}ء کے اخراجات`);
           const rowsHtml = item.rows.map((r) => `
@@ -2900,11 +2943,16 @@
               ${isAdminUser() ? `<td><button type="button" class="btn btn-sm btn-edit" data-edit-ledger-exp-id="${r.id}">${window.t("editBtn")}</button></td>` : ""}
             </tr>`).join("");
           const totalVal = Number(item.totalAmount || item.rows.reduce((s, r) => s + Number(r.amount || 0), 0));
-          const cardActions = isAdminUser() ? `<div class="card-action-btns"><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>` : "";
+          const cardActions = isAdminUser()
+            ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
+            : "";
           html += `
-            <div class="record-card">
+            <div class="record-card${hiddenCardClass}">
               <div class="record-card-top">
-                <span class="date-badge">${yrLabel || window.formatDDMMYYYY(item.date)}</span>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="date-badge">${yrLabel || window.formatDDMMYYYY(item.date)}</span>
+                  ${visBadgeHtml}
+                </div>
                 ${cardActions}
               </div>
               <div class="classic-exp-sheet" style="margin-bottom:0;">
@@ -2933,15 +2981,32 @@
             </div>`;
           return;
         }
-        const isLedgerExp = colName === "expenses" && item.source === "accounts_ledger" && item.ledgerId;
+        const isLedgerExp = isExpCol && item.source === "accounts_ledger" && item.ledgerId;
         const editAttr = isLedgerExp ? `data-edit-ledger-exp-id="${item.ledgerId}"` : `data-edit-media-id="${item.id}"`;
-        const actionBtns = isAdminUser() ? `<div class="card-action-btns"><button type="button" class="btn btn-sm btn-edit" ${editAttr}>${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>` : "";
-        html += `<div class="record-card"><div class="record-card-top"><span class="date-badge">${window.formatDDMMYYYY(item.date)}</span>${actionBtns}</div><div class="record-title" dir="auto">${item.title || ""}</div>${renderMediaBlock(item, false)}</div>`;
+        const actionBtns = isAdminUser()
+          ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-edit" ${editAttr}>${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
+          : "";
+        html += `<div class="record-card${hiddenCardClass}"><div class="record-card-top"><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span class="date-badge">${window.formatDDMMYYYY(item.date)}</span>${visBadgeHtml}</div>${actionBtns}</div><div class="record-title" dir="auto">${item.title || ""}</div>${renderMediaBlock(item, false)}</div>`;
       });
       area.innerHTML = html;
       bindImageFallbacks(area);
       bindMediaEditButtons(area, colName, items, false, () => renderImageList(area, colName, title));
       if (colName === "expenses" && isAdminUser()) {
+        area.querySelectorAll("[data-toggle-vis-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const docId = btn.dataset.toggleVisId;
+            const nextHidden = btn.dataset.nextHidden === "1";
+            btn.disabled = true;
+            try {
+              await updateDoc(doc(db, "expenses", docId), { hidden: nextHidden });
+              window.showAdminMsg(nextHidden ? window.t("hiddenFromMembersSuccess") : window.t("shownToMembersSuccess"), "success");
+              await renderImageList(area, colName, title);
+            } catch (err) {
+              btn.disabled = false;
+              window.showAdminMsg(err && err.message ? err.message : "Update failed", "error");
+            }
+          });
+        });
         area.querySelectorAll("[data-edit-ledger-exp-id]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const ledgerId = btn.dataset.editLedgerExpId;

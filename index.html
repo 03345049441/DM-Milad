@@ -2065,14 +2065,17 @@
       if (!silent) window.scrollTo({ top: 0, behavior: "instant" });
       syncAddWindowVisibility(matched.key);
       if (window.appState.addWindowOpen) return;
-      const runLoad = (fn) => {
-        if (fn && window.appState.activeSection === matched.key && !window.appState.addWindowOpen) fn(matched.key, { silent });
+      const runLoad = (fn, isDelayed = false) => {
+        if (fn && window.appState.activeSection === matched.key && !window.appState.addWindowOpen) {
+          const userHasScrolled = isDelayed && (window.scrollY || 0) > 15;
+          fn(matched.key, { silent: silent || userHasScrolled });
+        }
       };
-      if (window.appState.handlers.selectSection) runLoad(window.appState.handlers.selectSection);
+      if (window.appState.handlers.selectSection) runLoad(window.appState.handlers.selectSection, false);
       else {
         if (!silent) el("contentArea").innerHTML = `<div class='item-box'>${window.t("loading")}</div>`;
         waitForSectionHandler().then((fn) => {
-          if (fn) runLoad(fn);
+          if (fn) runLoad(fn, true);
           else if (window.appState.activeSection === matched.key && !window.appState.addWindowOpen && !silent) {
             el("contentArea").innerHTML = `<div class='item-box'>${window.appState.lang === "en" ? "Please refresh or check connection." : "براہِ کرم صفحہ ریفریش کریں یا انٹرنیٹ چیک کریں۔"}</div>`;
           }
@@ -2272,10 +2275,16 @@
       if (document.querySelector(".confirm-inline-box")) return true;
       return false;
     }
+    let lastUserScrollAt = 0;
+    window.addEventListener("scroll", () => { lastUserScrollAt = Date.now(); }, { passive: true });
+    window.addEventListener("touchmove", () => { lastUserScrollAt = Date.now(); }, { passive: true });
+    function isUserActivelyScrolling() {
+      return (Date.now() - lastUserScrollAt) < 3000;
+    }
     async function runBackgroundRefresh() {
       if (!window.appState.currentUser) return;
       if (document.visibilityState && document.visibilityState !== "visible") return;
-      if (isUserActivelyTyping() || hasOpenInlineForm() || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
+      if (isUserActivelyTyping() || isUserActivelyScrolling() || hasOpenInlineForm() || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
       if (window.appState.currentUser.role === "admin" && window.appState.handlers.syncAdminProfile) window.appState.handlers.syncAdminProfile().catch(() => {});
       if (window.appState.handlers.checkAlerts) window.appState.handlers.checkAlerts({ notifyNewOnly: true }).catch(() => {});
       if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen && !hasOpenInlineForm() && window.appState.handlers.selectSection) {
@@ -2289,6 +2298,7 @@
       resumeSyncTimer = setTimeout(() => {
         if (document.visibilityState && document.visibilityState !== "visible") return;
         if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+        if (isUserActivelyScrolling()) return;
         const now = Date.now();
         if (now - lastResumeSyncAt < 8000) return;
         lastResumeSyncAt = now;
@@ -3092,13 +3102,13 @@
       ctx.textBaseline = "middle";
       ctx.fillText(tableTitle, x0 + fullW / 2, y0 + bannerH / 2);
 
-      const xRightHalf = isUr ? (x0 + halfW + colGap) : x0;
-      const xLeftHalf = isUr ? x0 : (x0 + halfW + colGap);
+      const xRightHalf = x0 + halfW + colGap;
+      const xLeftHalf = x0;
 
       function drawHalfTable(hx, halfRows, includeTotal) {
-        const xDate = isUr ? (hx + halfW - colDateW) : hx;
-        const xDetail = isUr ? (hx + colAmtW) : (hx + colDateW);
-        const xAmt = isUr ? hx : (hx + halfW - colAmtW);
+        const xDate = hx + halfW - colDateW;
+        const xDetail = hx + colAmtW;
+        const xAmt = hx;
 
         let curY = y0 + bannerH;
         ctx.fillStyle = "#000000";
@@ -3159,7 +3169,7 @@
           ctx.font = "900 16px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
           ctx.textAlign = "center";
           const labelSpanW = halfW - colAmtW;
-          const labelCenterX = isUr ? (hx + colAmtW + labelSpanW / 2) : (hx + labelSpanW / 2);
+          const labelCenterX = hx + colAmtW + labelSpanW / 2;
           ctx.fillText(isUr ? "کل رقم" : "Total Amount", labelCenterX, curY + totalRowH / 2);
 
           ctx.font = "900 16px 'Segoe UI', Tahoma, sans-serif";
@@ -3172,10 +3182,24 @@
 
       return canvas.toDataURL("image/png");
     }
-    async function renderImageList(area, colName, title, { background = false } = {}) {
+    function getDocsSignature(arr) {
+      return JSON.stringify((arr || []).map((x) => ({
+        id: x.id,
+        title: x.title || "",
+        titleEn: x.titleEn || "",
+        date: x.date || "",
+        hidden: Boolean(x.hidden),
+        src: x.src ? String(x.src).slice(0, 64) : "",
+        totalAmount: x.totalAmount || 0,
+        rowsLen: Array.isArray(x.rows) ? x.rows.length : 0
+      })));
+    }
+    async function renderImageList(area, colName, title, { background = false, silent = false } = {}) {
       const cacheKey = `col_${colName}`;
       const cachedDocs = readSectionCache(cacheKey, 600000);
-      const renderFromDocs = async (docsArray) => {
+      const renderFromDocs = async (docsArray, preserveScroll = false) => {
+        const savedScrollX = window.scrollX || 0;
+        const savedScrollY = window.scrollY || 0;
         const allItems = docsArray.slice();
       const items = isAdminUser() ? allItems : allItems.filter((it) => it.hidden !== true);
       if (!items.length) {
@@ -3272,19 +3296,25 @@
         invalidateSectionCache(`col_${colName}`);
         await renderImageList(area, colName, title);
       });
+      if (preserveScroll && (savedScrollY > 0 || savedScrollX > 0)) {
+        requestAnimationFrame(() => window.scrollTo({ top: savedScrollY, left: savedScrollX, behavior: "instant" }));
+      }
       };
       if (cachedDocs && !background) {
-        await renderFromDocs(cachedDocs);
+        await renderFromDocs(cachedDocs, silent);
       }
       const snap = await getDocs(collection(db, colName));
       const freshDocs = [];
       snap.forEach((d) => freshDocs.push({ id: d.id, ...d.data() }));
       writeSectionCache(cacheKey, freshDocs);
-      if (!cachedDocs || JSON.stringify(cachedDocs.map((x) => x.id)) !== JSON.stringify(freshDocs.map((x) => x.id)) || background) {
-        await renderFromDocs(freshDocs);
+      const hasChanges = !cachedDocs || getDocsSignature(cachedDocs) !== getDocsSignature(freshDocs);
+      if (hasChanges || background) {
+        await renderFromDocs(freshDocs, Boolean(cachedDocs) || silent || background);
       }
     }
-    async function renderMediaSorted(area, category, title) {
+    async function renderMediaSorted(area, category, title, { silent = false } = {}) {
+      const savedScrollX = window.scrollX || 0;
+      const savedScrollY = window.scrollY || 0;
       const q = query(collection(db, "media"), where("category", "==", category));
       const snap = await getDocs(q);
       if (snap.empty) { area.innerHTML = `<div class='item-box'>${window.t("noFolders", { title })}</div>`; return; }
@@ -3299,6 +3329,9 @@
       bindImageFallbacks(area);
       bindMediaEditButtons(area, "media", items, category === "videos", () => renderMediaSorted(area, category, title));
       bindDeleteButtons(area, () => renderMediaSorted(area, category, title));
+      if (silent && (savedScrollY > 0 || savedScrollX > 0)) {
+        requestAnimationFrame(() => window.scrollTo({ top: savedScrollY, left: savedScrollX, behavior: "instant" }));
+      }
     }
     async function renderApprovalsSection(area) {
       const snap = await getDocs(query(collection(db, "users"), where("status", "==", "pending_approval")));
@@ -3655,19 +3688,24 @@
         return;
       }
       try {
+        const prevY = window.scrollY || 0;
+        const prevX = window.scrollX || 0;
         if (sectionKey === "funds") await renderMemberFunds(area);
         else if (sectionKey === "accounts_ledger") await renderAccountsLedgerSection(area, { silent });
-        else if (sectionKey === "expenses") await renderImageList(area, "expenses", window.t("expensesTitle"));
-        else if (sectionKey === "langar") await renderMediaSorted(area, "langar", window.t("langarTitle"));
-        else if (sectionKey === "photos") await renderMediaSorted(area, "photos", window.t("photosTitle"));
-        else if (sectionKey === "videos") await renderMediaSorted(area, "videos", window.t("videosTitle"));
-        else if (sectionKey === "mahafil") await renderMediaSorted(area, "mahafil", window.t("mahafilTitle"));
-        else if (sectionKey === "information") await renderMediaSorted(area, "information", window.t("informationTitle"));
+        else if (sectionKey === "expenses") await renderImageList(area, "expenses", window.t("expensesTitle"), { silent });
+        else if (sectionKey === "langar") await renderMediaSorted(area, "langar", window.t("langarTitle"), { silent });
+        else if (sectionKey === "photos") await renderMediaSorted(area, "photos", window.t("photosTitle"), { silent });
+        else if (sectionKey === "videos") await renderMediaSorted(area, "videos", window.t("videosTitle"), { silent });
+        else if (sectionKey === "mahafil") await renderMediaSorted(area, "mahafil", window.t("mahafilTitle"), { silent });
+        else if (sectionKey === "information") await renderMediaSorted(area, "information", window.t("informationTitle"), { silent });
         else if (sectionKey === "funds_members") await renderFundsAndMembersDetails(area, { silent });
         else if (sectionKey === "approvals") await renderApprovalsSection(area);
         else if (sectionKey === "profile") { if (!silent) await renderProfileSection(area); }
         else if (sectionKey === "complaints") await renderComplaintsSection(area);
         else if (!silent) area.innerHTML = "";
+        if (silent && (prevY > 0 || prevX > 0)) {
+          requestAnimationFrame(() => window.scrollTo({ top: prevY, left: prevX, behavior: "instant" }));
+        }
       } catch (err) {
         if (!silent) area.innerHTML = `<div class='item-box'>${err && err.message ? err.message : "Error loading section."}</div>`;
       }

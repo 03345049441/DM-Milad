@@ -542,6 +542,359 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
   </style>
 
+
+  <style id="milad-screenshot-reference-ui">
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap');
+
+    :root {
+      --ref-emerald-top: #0b3b27;
+      --ref-emerald-mid: #145e3c;
+      --ref-emerald-bot: #1f7a4c;
+      --ref-gold-border: #dcc38a;
+      --ref-gold-badge: #f5ecd6;
+      --ref-card-bg: #fffdf8;
+      --ref-profile-bg: #f4f7f2;
+      --ref-page-bg: #f6f7f3;
+      --ref-ink: #132a1f;
+      --ref-green-text: #0f442d;
+    }
+
+    html, body {
+      background: var(--ref-page-bg) !important;
+      color: var(--ref-ink) !important;
+      font-weight: 700 !important;
+    }
+
+    * {
+      font-weight: 700;
+    }
+
+    html[lang="en"] *, [dir="ltr"] {
+      font-family: "Poppins", Arial, sans-serif !important;
+    }
+
+    html[lang="ur"] * {
+      font-family: "Noto Nastaliq Urdu", "Poppins", Arial, sans-serif !important;
+      font-weight: 700 !important;
+    }
+
+    .container {
+      max-width: 560px !important;
+    }
+
+    #authCard, #portalCard {
+      background: #ffffff !important;
+      border: 1px solid #e7e4d8 !important;
+      border-radius: 24px !important;
+      padding: 14px !important;
+      box-shadow: 0 10px 28px rgba(11, 59, 39, 0.07) !important;
+    }
+
+    .sticky-header-zone {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 900 !important;
+      background: rgba(255, 255, 255, 0.98) !important;
+      margin: -14px -14px 14px !important;
+      padding: 14px 14px 12px !important;
+      border-radius: 24px 24px 18px 18px !important;
+      border-bottom: 1px solid #e8e5d8 !important;
+      box-shadow: 0 4px 16px rgba(11, 59, 39, 0.05) !important;
+    }
+
+    /* Top Emerald Banner matching screenshot */
+    .brand-hero {
+      position: relative !important;
+      overflow: hidden !important;
+      background: linear-gradient(135deg, #0a3824 0%, #135a39 55%, #1e7a4b 100%) !important;
+      border: 1.5px solid rgba(220, 195, 138, 0.45) !important;
+      border-bottom: 2px solid rgba(220, 195, 138, 0.55) !important;
+      border-radius: 20px !important;
+      padding: 18px 16px !important;
+      margin-bottom: 12px !important;
+      box-shadow: 0 8px 20px rgba(10, 56, 36, 0.22) !important;
+    }
+
+    .brand-hero::before {
+      content: "" !important;
+      position: absolute !important;
+      width: 240px !important;
+      height: 240px !important;
+      border-radius: 50% !important;
+      background: rgba(255, 255, 255, 0.045) !important;
+      top: -60px !important;
+      left: -40px !important;
+      border: none !important;
+      pointer-events: none !important;
+    }
+
+    .brand-hero::after {
+      content: "" !important;
+      position: absolute !important;
+      width: 180px !important;
+      height: 180px !important;
+      border-radius: 50% !important;
+      background: rgba(255, 255, 255, 0.035) !important;
+      bottom: -80px !important;
+      right: -30px !important;
+      border: none !important;
+      pointer-events: none !important;
+    }
+
+    .brand-hero h2 {
+      color: #ffffff !important;
+      font-size: clamp(19px, 4.5vw, 23px) !important;
+      font-weight: 800 !important;
+      line-height: 1.45 !important;
+      letter-spacing: 0.2px !important;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+    }
+
+    /* User Info Box matching screenshot */
+    .user-top-row {
+      background: linear-gradient(135deg, #f3f7f2 0%, #f8f7f0 100%) !important;
+      border: 1.5px solid #e1e5da !important;
+      border-radius: 18px !important;
+      padding: 10px 14px !important;
+      margin-bottom: 2px !important;
+      box-shadow: 0 2px 8px rgba(15, 68, 45, 0.04) !important;
+    }
+
+    .user-header-wrap {
+      gap: 13px !important;
+    }
+
+    .avatar-sm {
+      width: 54px !important;
+      height: 54px !important;
+      border-radius: 50% !important;
+      border: 2.5px solid #15603e !important;
+      box-shadow: 0 0 0 3px #ffffff, 0 2px 8px rgba(15, 68, 45, 0.14) !important;
+      background: #ffffff !important;
+      padding: 2px !important;
+    }
+
+    #portalUserName {
+      color: #0e3d28 !important;
+      font-size: 18px !important;
+      font-weight: 800 !important;
+      line-height: 1.3 !important;
+    }
+
+    #portalUserRole {
+      color: #3f5248 !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      margin-top: 2px !important;
+    }
+
+    /* Pill Action Buttons (Refresh, Urdu, Logout) matching screenshot */
+    .header-actions {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 9px !important;
+      margin-top: 4px !important;
+    }
+
+    .header-actions .btn {
+      border-radius: 999px !important;
+      min-height: 44px !important;
+      padding: 8px 10px !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      border: none !important;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
+    }
+
+    #portalRefreshBtn {
+      background: linear-gradient(180deg, #177846 0%, #115d36 100%) !important;
+      color: #ffffff !important;
+    }
+
+    #portalLangBtn, #langBtn {
+      background: linear-gradient(180deg, #33453c 0%, #24332c 100%) !important;
+      color: #ffffff !important;
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+    }
+
+    #logoutBtn {
+      background: linear-gradient(180deg, #c83232 0%, #a62121 100%) !important;
+      color: #ffffff !important;
+    }
+
+    .header-actions .btn svg {
+      width: 17px !important;
+      height: 17px !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* 2-Column Gold-Bordered Menu Cards matching screenshot */
+    #roleMenu.menu-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 11px !important;
+      margin: 12px 0 8px !important;
+    }
+
+    #roleMenu .menu-btn {
+      position: relative !important;
+      min-height: 76px !important;
+      padding: 12px 12px !important;
+      background: linear-gradient(180deg, #fffef9 0%, #fbf9f1 100%) !important;
+      border: 1.5px solid #dcc38a !important;
+      border-bottom: 2px solid #d1b372 !important;
+      border-radius: 18px !important;
+      color: #132a1f !important;
+      font-size: 15px !important;
+      font-weight: 800 !important;
+      line-height: 1.38 !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      text-align: start !important;
+      gap: 11px !important;
+      box-shadow: 0 3px 10px rgba(180, 146, 74, 0.08) !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+    }
+
+    #roleMenu .menu-btn::after {
+      display: none !important;
+    }
+
+    /* Make last item span full width and center its content when total items is odd (like Profile) */
+    #roleMenu .menu-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1 !important;
+      justify-content: center !important;
+      min-height: 68px !important;
+    }
+
+    #roleMenu .menu-btn .menu-icon-badge {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      border-radius: 12px !important;
+      background: #f5ecd6 !important;
+      border: 1px solid #e6d3a7 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      color: #145e3c !important;
+      flex-shrink: 0 !important;
+    }
+
+    #roleMenu .menu-btn .menu-icon-badge svg {
+      width: 20px !important;
+      height: 20px !important;
+      stroke-width: 2.2 !important;
+    }
+
+    #roleMenu .menu-btn .menu-label-text {
+      font-weight: 800 !important;
+      color: #132a1f !important;
+      word-break: break-word !important;
+    }
+
+    #roleMenu .menu-btn:hover {
+      background: #f8f3e4 !important;
+      border-color: #c5a15b !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 6px 14px rgba(180, 146, 74, 0.15) !important;
+    }
+
+    #roleMenu .menu-btn.active {
+      background: linear-gradient(135deg, #145e3c 0%, #0b3b27 100%) !important;
+      border-color: #c5a15b !important;
+      color: #ffffff !important;
+    }
+
+    #roleMenu .menu-btn.active .menu-label-text {
+      color: #ffffff !important;
+    }
+
+    #roleMenu .menu-btn.active .menu-icon-badge {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(220, 195, 138, 0.5) !important;
+      color: #fff8e7 !important;
+    }
+
+    #roleMenu .menu-btn.has-alert:not(.active) {
+      background: #fff8f6 !important;
+      border-color: #e58a78 !important;
+    }
+
+    #roleMenu .menu-btn .red-dot {
+      position: absolute !important;
+      top: 9px !important;
+      inset-inline-end: 10px !important;
+      width: 11px !important;
+      height: 11px !important;
+    }
+
+    /* Extra Bold Typography across all sections, tables, buttons, inputs */
+    h2, h3, h4, strong, th, label, .btn, .tab-btn, .sticky-sub-btn, .sub-tab-btn, .ledger-view-btn, .record-title, .date-badge {
+      font-weight: 800 !important;
+    }
+
+    td, p, div, span, input, select, textarea {
+      font-weight: 700 !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #145e3c 0%, #0b3b27 100%) !important;
+      border: 1.5px solid #dcc38a !important;
+      border-radius: 14px !important;
+      font-weight: 800 !important;
+      font-size: 15px !important;
+    }
+
+    .sub-window-bar {
+      background: #f6f8f3 !important;
+      border: 1.5px solid #dcc38a !important;
+      border-inline-start: 4px solid #145e3c !important;
+      border-radius: 14px !important;
+    }
+
+    .record-card, .entry-box, .edit-box, .filter-panel-box, .item-box {
+      background: #fffdf9 !important;
+      border: 1.5px solid #e5dcc5 !important;
+      border-radius: 16px !important;
+    }
+
+    .app-footer {
+      border-top: 1px solid #e6e2d3 !important;
+      color: #5b6d63 !important;
+      font-weight: 700 !important;
+    }
+
+    .app-footer .footer-name {
+      color: #0e3d28 !important;
+      font-weight: 800 !important;
+    }
+
+    @media (max-width: 390px) {
+      #roleMenu.menu-grid {
+        gap: 8px !important;
+      }
+      #roleMenu .menu-btn {
+        padding: 10px 9px !important;
+        gap: 8px !important;
+        font-size: 13.5px !important;
+        min-height: 70px !important;
+      }
+      #roleMenu .menu-btn .menu-icon-badge {
+        width: 35px !important;
+        height: 35px !important;
+        min-width: 35px !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="no-select">
   <div id="splashScreen" class="splash-screen" dir="rtl">
@@ -640,9 +993,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
             </div>
           </div>
           <div id="mainMenuControls" class="header-actions">
-            <button type="button" id="portalRefreshBtn" class="btn btn-refresh">Refresh</button>
+            <button type="button" id="portalRefreshBtn" class="btn btn-refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg><span>Refresh</span></button>
             <button type="button" id="portalLangBtn" class="btn btn-secondary">اردو</button>
-            <button type="button" id="logoutBtn" class="btn btn-danger">Logout</button>
+            <button type="button" id="logoutBtn" class="btn btn-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Logout</span></button>
           </div>
         </div>
       </div>
@@ -1920,7 +2273,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "menu-btn" + (isActive ? " active" : "") + (hasDot ? " has-alert" : "");
-        btn.innerHTML = `${hasDot ? `<span class="red-dot" aria-hidden="true"></span>` : ""}${window.getSectionSvgIcon(sec.key)}<span>${sec.label}</span>`;
+        btn.innerHTML = `${hasDot ? `<span class="red-dot" aria-hidden="true"></span>` : ""}<span class="menu-icon-badge" aria-hidden="true">${window.getSectionSvgIcon(sec.key)}</span><span class="menu-label-text">${sec.label}</span>`;
         btn.addEventListener("click", () => { openSectionWindow(sec.key); });
         menu.appendChild(btn);
       });
@@ -1934,8 +2287,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       const avatarEl = el("portalUserAvatar");
       const photo = u.photoUrl || (u.role === "admin" ? getCachedAdminPhoto() : "");
       if (avatarEl) {
-        if (photo) { avatarEl.src = photo; avatarEl.alt = u.name || "Profile"; avatarEl.style.display = "block"; }
-        else { avatarEl.src = ""; avatarEl.style.display = "none"; }
+        const fallbackAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%23ffffff'/><circle cx='32' cy='23' r='10.5' fill='%23114b32'/><path d='M13 52c2.5-10.5 11-15.5 19-15.5S48.5 41.5 51 52' fill='%23114b32'/></svg>";
+        avatarEl.src = photo || fallbackAvatar;
+        avatarEl.alt = u.name || "Profile";
+        avatarEl.style.display = "block";
       }
       if (typeof window.updateAvatarNotifBadge === "function") window.updateAvatarNotifBadge();
       const isOnMainMenu = !window.appState.activeSection;
@@ -2511,7 +2866,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       document.documentElement.lang = l; document.documentElement.dir = isUr ? "rtl" : "ltr"; document.body.dir = isUr ? "rtl" : "ltr";
       el("appTitle").textContent = window.t("appHeading");
       if (el("portalAppTitle")) el("portalAppTitle").textContent = window.t("appHeading");
-      el("portalRefreshBtn").textContent = window.t("refreshBtn");
+      el("portalRefreshBtn").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg><span>${window.t("refreshBtn")}</span>`;
       el("openAddWindowBtn").textContent = window.t("addBtn");
       if (el("headerBackBtn")) el("headerBackBtn").textContent = window.t("backNavBtn");
       if (el("notifOpenBtn")) el("notifOpenBtn").textContent = window.t("openAlertBtn");
@@ -2534,7 +2889,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       el("optRoleMgmt").textContent = window.t("roleMgmt");
       el("optRoleAbroad").textContent = window.t("roleAbroad");
       el("registerBtn").textContent = window.t("registerBtn");
-      el("logoutBtn").textContent = window.t("logoutBtn");
+      el("logoutBtn").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>${window.t("logoutBtn")}</span>`;
       if (el("closeImgModalBtn")) el("closeImgModalBtn").textContent = window.t("closeBtn");
       if (window.appState.currentUser) { window.updatePortalHeader(); window.renderRoleMenu(); }
     };
@@ -2893,6 +3248,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
             return;
           }
 
+          // For PNG: re-encode onto a clean canvas at 1:1 to extract raw RGB pixels and compress via canvas/deflate-free or JPEG fallback
           const cnv = document.createElement("canvas");
           cnv.width = natW;
           cnv.height = natH;
@@ -2964,6 +3320,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       const mimeType = isPdf ? "application/pdf" : (blob.type || "image/png");
       const typedBlob = blob.type === mimeType ? blob : new Blob([blob], { type: mimeType });
 
+      // Prefer direct browser/WebView file download first when supported so filename & extension (.pdf) are preserved
       try {
         const blobUrl = URL.createObjectURL(typedBlob);
         const a = document.createElement("a");
@@ -3113,6 +3470,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       const name = memberNamesMap[phone] || (found ? found.name : phone);
       return name && name !== phone ? `${name} (${phone})` : phone;
     };
+    // Compress local photos before writing them into Firestore documents.
+    // Firestore documents have a strict size ceiling; keeping photo payloads small
+    // prevents otherwise-valid image saves from failing on larger phone photos.
     function fileToDataUrl(file, maxW = 900, quality = 0.68) {
       return new Promise((resolve, reject) => {
         if (!file || !String(file.type || "").startsWith("image/")) {
@@ -3443,129 +3803,107 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       await Promise.all(Array.from(years).map((yr) => syncYearExpenseTableToExpenses(yr)));
     }
     async function renderAccountsLedgerSection(area, { silent = false } = {}) {
-      const l = window.appState.lang || "ur";
-      const curYear = String(Math.max(2026, new Date().getFullYear()));
-      if (!window.appState.ledgerYear) window.appState.ledgerYear = "__ALL__";
-      const activeYear = window.appState.ledgerYear;
-      const isAllYears = activeYear === "__ALL__";
-      const activeTab = window.appState.ledgerViewTab || "both_separate";
+      if ((silent || (window.appState && window.appState.ledgerFormOpen)) && typeof hasOpenInlineForm === "function" && hasOpenInlineForm()) return;
       const prevScrollY = window.scrollY || 0;
-
       const snap = await getDocs(collection(db, "accounts_ledger"));
       const allEntries = [];
+      const yearsSet = new Set(window.getOrderedYears2000To2050().map(String));
       snap.forEach((d) => {
         const data = d.data();
         const parsed = parseDateParts(data.date);
-        const yr = data.year ? String(data.year) : (parsed ? parsed.yyyy : curYear);
+        const yr = data.year ? String(data.year) : (parsed ? parsed.yyyy : String(Math.max(2026, new Date().getFullYear())));
+        yearsSet.add(yr);
+        const rawDetail = String(data.detail || data.detailUr || data.detailEn || "").trim();
         allEntries.push({
           id: d.id,
           type: data.type === "income" ? "income" : "expense",
           date: parsed ? parsed.iso : (data.date || todayISO()),
           year: yr,
-          detail: String(data.detail || data.detailUr || data.detailEn || "").trim(),
+          detail: rawDetail,
+          detailUr: rawDetail,
+          detailEn: rawDetail,
           amount: Number(data.amount || 0),
           _ts: parsed ? parsed.ts : 0,
           _seq: getEntrySequence(data)
         });
       });
-
-      const scopedItems = isAllYears ? allEntries : allEntries.filter((x) => x.year === activeYear);
-      const incomeItems = scopedItems.filter((x) => x.type === "income").sort(compareLedgerSameDate);
-      const expenseItems = scopedItems.filter((x) => x.type === "expense").sort(compareLedgerSameDate);
-      const totalIncome = incomeItems.reduce((sum, x) => sum + Number(x.amount || 0), 0);
-      const totalExpense = expenseItems.reduce((sum, x) => sum + Number(x.amount || 0), 0);
+      const sortedYears = Array.from(yearsSet).sort((a, b) => Number(a) - Number(b));
+      if (!window.appState.ledgerYear || (window.appState.ledgerYear !== "__ALL__" && !yearsSet.has(window.appState.ledgerYear))) {
+        window.appState.ledgerYear = "__ALL__";
+      }
+      const activeYear = window.appState.ledgerYear;
+      const isAllYears = activeYear === "__ALL__";
+      const activeTab = window.appState.ledgerViewTab || "both_separate";
+      const scopedEntries = isAllYears ? allEntries : allEntries.filter((e) => e.year === activeYear);
+      const incomeItems = scopedEntries.filter((e) => e.type === "income").sort(compareLedgerSameDate);
+      const expenseItems = scopedEntries.filter((e) => e.type === "expense").sort(compareLedgerSameDate);
+      const totalIncome = incomeItems.reduce((sum, x) => sum + x.amount, 0);
+      const totalExpense = expenseItems.reduce((sum, x) => sum + x.amount, 0);
       const currentBalance = totalIncome - totalExpense;
       const isNegative = currentBalance < 0;
-
-      const scopeLabel = isAllYears
-        ? window.t("allYearsOption")
-        : (l === "en" ? `Year ${activeYear}` : `سال ${activeYear}ء`);
-      const incomeTableHeading = isAllYears
-        ? (l === "en" ? "All Years Income Details" : "تمام سالوں کی آمدن کی تفصیلات")
-        : (l === "en" ? `Income of Year ${activeYear}` : `سال ${activeYear}ء کی آمدن`);
-      const expenseTableHeading = isAllYears
-        ? (l === "en" ? "All Years Expense Details" : "تمام سالوں کے اخراجات کی تفصیلات")
-        : (l === "en" ? `Expenses of Year ${activeYear}` : `سال ${activeYear}ء کے اخراجات`);
-
+      const l = window.appState.lang || "ur";
+      const scopeLabel = isAllYears ? (l === "en" ? "All Years" : "تمام سال") : activeYear;
       const yearOptionsHtml = `<option value="__ALL__" ${isAllYears ? "selected" : ""}>${window.t("allYearsOption")}</option>` +
-        window.buildYearOptionsRange(isAllYears ? curYear : activeYear);
+        sortedYears.map((y) => `<option value="${y}" ${y === activeYear ? "selected" : ""}>${y}</option>`).join("");
 
-      const actionColHeader = isAdminUser() ? `<th style="width:66px; text-align:center;">${window.t("colActions")}</th>` : "";
-      const renderRowActionCells = (entry) => isAdminUser()
-        ? `<td style="text-align:center; white-space:nowrap;">
-            <button type="button" class="cell-edit-btn" data-ledger-edit="${entry.id}" title="Edit">✎</button>
-            <button type="button" class="cell-del-btn" data-ledger-del="${entry.id}" title="Delete">🗑</button>
-          </td>`
-        : "";
-
-      const renderClassicSplitSheet = (headingText, itemsList, detailColLabel, totalLabelText, totalVal) => {
-        const totalCount = itemsList.length;
-        const splitIndex = Math.ceil((totalCount + 1) / 2);
-        const firstHalf = itemsList.slice(0, splitIndex);
-        const secondHalf = itemsList.slice(splitIndex);
-
-        const buildRowsHtml = (list, includeTotalRow) => {
-          let rows = list.map((it) => `
-            <tr>
-              <td style="text-align:center; white-space:nowrap; font-weight:700;">${window.formatDDMMYYYY(it.date)}</td>
-              <td dir="auto" style="font-weight:700;">${getLedgerItemDetail(it)}</td>
-              <td style="text-align:center; font-weight:800; direction:ltr;">${formatAmountComma(it.amount)}</td>
-              ${renderRowActionCells(it)}
-            </tr>`).join("");
-          if (!list.length && !includeTotalRow) {
-            rows = `<tr><td colspan="${isAdminUser() ? 4 : 3}" style="text-align:center; color:#64748b; padding:12px;">-</td></tr>`;
-          }
-          if (includeTotalRow) {
-            rows += `
-              <tr class="total-row">
-                <td colspan="2" style="text-align:center;">${totalLabelText}</td>
-                <td style="text-align:center; direction:ltr;">${formatAmountComma(totalVal)}</td>
-                ${isAdminUser() ? `<td></td>` : ""}
-              </tr>`;
-          }
-          return rows;
-        };
-
-        const tableHead = `
-          <thead>
-            <tr>
-              <th style="width:78px;">${window.t("colShortDate")}</th>
-              <th>${detailColLabel}</th>
-              <th style="width:78px;">${window.t("colAmountShort")}</th>
-              ${actionColHeader}
-            </tr>
-          </thead>`;
+      const buildSeparateTableHtml = (kind, items, totalVal) => {
+        const isIncome = kind === "income";
+        const headingText = isAllYears
+          ? (isIncome
+              ? (l === "en" ? "Income Details (All Years)" : "تمام سالوں کی آمدن کی تفصیل")
+              : (l === "en" ? "Expense Details (All Years)" : "تمام سالوں کے اخراجات کی تفصیل"))
+          : (isIncome
+              ? window.t("yearIncomeHeading", { year: activeYear })
+              : window.t("yearSheetHeading", { year: activeYear }));
+        const detailColLabel = isIncome ? window.t("colIncDetail") : window.t("colExpDetail");
+        const totalRowLabel = isIncome ? window.t("totalIncSheetLabel") : window.t("totalExpSheetLabel");
+        const totalRowBg = isIncome ? "#dcfce7" : "#fee2e2";
+        const totalRowColor = isIncome ? "#14532d" : "#991b1b";
+        const rowsHtml = items.length ? items.map((it) => `
+          <tr>
+            <td style="text-align:center; white-space:nowrap;" dir="ltr">${window.formatDDMMYYYY(it.date)}</td>
+            <td dir="auto" style="white-space:pre-wrap; word-break:break-word;">${getLedgerItemDetail(it)}</td>
+            <td style="text-align:center; font-weight:800; white-space:nowrap;" dir="ltr">${formatAmountComma(it.amount)}</td>
+            <td>
+              <div class="row-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-sm btn-edit" data-ledger-edit="${it.id}">${window.t("editBtn")}</button>
+                <button type="button" class="btn btn-sm btn-danger" data-ledger-del="${it.id}">${window.t("deleteBtn")}</button>
+              </div>
+            </td>
+          </tr>`).join("") : `<tr><td colspan="4" style="text-align:center; color:#64748b;">${window.t("noLedgerEntries")}</td></tr>`;
 
         return `
-          <div class="classic-exp-sheet">
-            <div class="classic-exp-banner">${headingText}</div>
-            ${!totalCount
-              ? `<div style="padding:14px; text-align:center; color:#475569; font-weight:700;">${window.t("noLedgerEntries")}</div>`
-              : `<div class="classic-exp-cols-grid">
-                  <div class="classic-exp-half">
-                    <table class="classic-exp-table">${tableHead}<tbody>${buildRowsHtml(firstHalf, false)}</tbody></table>
-                  </div>
-                  <div class="classic-exp-half">
-                    <table class="classic-exp-table">${tableHead}<tbody>${buildRowsHtml(secondHalf, true)}</tbody></table>
-                  </div>
-                </div>`}
+          <div class="card" style="margin-top:10px; border-top:4px solid ${isIncome ? "#15803d" : "#dc2626"};">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <h4 style="margin:0; border:none; background:none; padding:0; color:${totalRowColor};">${headingText}</h4>
+              <span class="badge">${scopeLabel}</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:95px;">${window.t("colShortDate")}</th>
+                    <th>${detailColLabel}</th>
+                    <th style="width:100px;">${window.t("colAmountShort")}</th>
+                    <th style="width:120px;">${window.t("colActions")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                  <tr style="background:${totalRowBg}; font-weight:900; color:${totalRowColor};">
+                    <td colspan="2" style="text-align:center;">${totalRowLabel} (${scopeLabel})</td>
+                    <td style="text-align:center;" dir="ltr">${formatAmountComma(totalVal)}</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>`;
       };
 
-      const incomeTableHtml = renderClassicSplitSheet(
-        incomeTableHeading,
-        incomeItems,
-        window.t("colIncDetail"),
-        window.t("totalIncSheetLabel"),
-        totalIncome
-      );
-      const expenseTableHtml = renderClassicSplitSheet(
-        expenseTableHeading,
-        expenseItems,
-        window.t("colExpDetail"),
-        window.t("totalExpSheetLabel"),
-        totalExpense
-      );
+      const incomeTableHtml = buildSeparateTableHtml("income", incomeItems, totalIncome);
+      const expenseTableHtml = buildSeparateTableHtml("expense", expenseItems, totalExpense);
+
       let tablesSectionHtml = "";
       if (activeTab === "income_only") tablesSectionHtml = incomeTableHtml;
       else if (activeTab === "classic_exp") tablesSectionHtml = expenseTableHtml;
@@ -4264,7 +4602,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       usersSnap.forEach((d) => { const mu = d.data(); memberNamesMap[mu.phone] = mu.name; if (mu.photoUrl) memberPhotosMap[mu.phone] = mu.photoUrl; });
       const snap = await getDocs(collection(db, "complaints")); const complaints = [];
       snap.forEach((d) => complaints.push({ id: d.id, ...d.data() }));
-      complaints.sort((a, b) => (b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0) - (a.createdAt && typeof b.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0));
+      complaints.sort((a, b) => (b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0) - (a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0));
       if (!complaints.length) { area.innerHTML = `<h4>${window.t("allComplaintsTitle")}</h4><div class="item-box">${window.t("noComplaints")}</div>`; return; }
       area.innerHTML = `<h4>${window.t("allComplaintsTitle")}</h4>` + complaints.map((c) => {
         const mName = memberNamesMap[c.memberPhone] || c.memberName || c.memberPhone || "-", mPhoto = memberPhotosMap[c.memberPhone] || c.memberPhotoUrl || "";

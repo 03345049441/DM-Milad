@@ -2457,9 +2457,172 @@
     }
     if (closeImgModalBtn) closeImgModalBtn.addEventListener("click", closeImageModal);
     if (imgModal) imgModal.addEventListener("click", (e) => { if (e.target === imgModal) closeImageModal(); });
+    function dataUrlToBlob(dataUrl) {
+      const parts = String(dataUrl || "").split(",");
+      if (parts.length < 2) return null;
+      const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
+      const mime = mimeMatch ? mimeMatch[1] : "image/png";
+      const binStr = atob(parts[1]);
+      const len = binStr.length;
+      const arr = new Uint8Array(len);
+      for (let i = 0; i < len; i++) arr[i] = binStr.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    function buildSingleImagePdfBlob(imgDataUrl, pageW = 842, pageH = 595) {
+      const base64Match = String(imgDataUrl || "").match(/^data:image\/(?:png|jpeg|jpg);base64,(.+)$/i);
+      if (!base64Match) return null;
+      const isJpeg = /^data:image\/(?:jpeg|jpg);base64,/i.test(imgDataUrl);
+      const binStr = atob(base64Match[1]);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+      const imgObj = new Image();
+      return new Promise((resolve) => {
+        imgObj.onload = () => {
+          const natW = imgObj.naturalWidth || 1000;
+          const natH = imgObj.naturalHeight || 600;
+          const margin = 24;
+          const availW = pageW - margin * 2;
+          const availH = pageH - margin * 2;
+          const scale = Math.min(availW / natW, availH / natH);
+          const drawW = (natW * scale).toFixed(2);
+          const drawH = (natH * scale).toFixed(2);
+          const drawX = ((pageW - Number(drawW)) / 2).toFixed(2);
+          const drawY = (pageH - margin - Number(drawH)).toFixed(2);
+
+          const filterName = isJpeg ? "/DCTDecode" : "/FlateDecode";
+          const colorSpace = isJpeg ? "/DeviceRGB" : "/DeviceRGB";
+          const contentStream = `q\n${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm\n/Im0 Do\nQ\n`;
+
+          if (isJpeg) {
+            const pdfParts = [];
+            let byteLength = 0;
+            const pushStr = (s) => {
+              const enc = new TextEncoder().encode(s);
+              pdfParts.push(enc);
+              byteLength += enc.length;
+            };
+            const offsets = [0];
+            pushStr("%PDF-1.4\n");
+
+            offsets.push(byteLength);
+            pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+            offsets.push(byteLength);
+            pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+            offsets.push(byteLength);
+            pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+            offsets.push(byteLength);
+            pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${natW} /Height ${natH} /ColorSpace ${colorSpace} /BitsPerComponent 8 /Filter ${filterName} /Length ${imgBytes.length} >>\nstream\n`);
+            pdfParts.push(imgBytes);
+            byteLength += imgBytes.length;
+            pushStr("\nendstream\nendobj\n");
+
+            const contentBytes = new TextEncoder().encode(contentStream);
+            offsets.push(byteLength);
+            pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+            pdfParts.push(contentBytes);
+            byteLength += contentBytes.length;
+            pushStr("endstream\nendobj\n");
+
+            const xrefStart = byteLength;
+            pushStr(`xref\n0 6\n0000000000 65535 f \n`);
+            for (let i = 1; i < offsets.length; i++) {
+              pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+            }
+            pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+            resolve(new Blob(pdfParts, { type: "application/pdf" }));
+            return;
+          }
+
+          // For PNG: re-encode onto a clean canvas at 1:1 to extract raw RGB pixels and compress via canvas/deflate-free or JPEG fallback
+          const cnv = document.createElement("canvas");
+          cnv.width = natW;
+          cnv.height = natH;
+          const c2d = cnv.getContext("2d");
+          c2d.fillStyle = "#ffffff";
+          c2d.fillRect(0, 0, natW, natH);
+          c2d.drawImage(imgObj, 0, 0);
+          const jpgUrl = cnv.toDataURL("image/jpeg", 0.95);
+          const jpgB64 = jpgUrl.split(",")[1];
+          const jpgBin = atob(jpgB64);
+          const jpgBytes = new Uint8Array(jpgBin.length);
+          for (let i = 0; i < jpgBin.length; i++) jpgBytes[i] = jpgBin.charCodeAt(i);
+
+          const pdfParts = [];
+          let pos = 0;
+          const pushStr = (s) => {
+            const enc = new TextEncoder().encode(s);
+            pdfParts.push(enc);
+            pos += enc.length;
+          };
+          const offsets = [0];
+          pushStr("%PDF-1.4\n");
+          offsets.push(pos);
+          pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+          offsets.push(pos);
+          pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+          offsets.push(pos);
+          pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+          offsets.push(pos);
+          pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${natW} /Height ${natH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgBytes.length} >>\nstream\n`);
+          pdfParts.push(jpgBytes);
+          pos += jpgBytes.length;
+          pushStr("\nendstream\nendobj\n");
+          const contentBytes = new TextEncoder().encode(contentStream);
+          offsets.push(pos);
+          pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+          pdfParts.push(contentBytes);
+          pos += contentBytes.length;
+          pushStr("endstream\nendobj\n");
+          const xrefStart = pos;
+          pushStr(`xref\n0 6\n0000000000 65535 f \n`);
+          for (let i = 1; i < offsets.length; i++) {
+            pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+          }
+          pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+          resolve(new Blob(pdfParts, { type: "application/pdf" }));
+        };
+        imgObj.onerror = () => resolve(null);
+        imgObj.src = imgDataUrl;
+      });
+    }
+
+    async function downloadOrShareFile(blob, fileName, titleText) {
+      if (!blob) return false;
+      const fileObj = new File([blob], fileName, { type: blob.type || "application/octet-stream" });
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: [fileObj] })) {
+        try {
+          await navigator.share({ files: [fileObj], title: titleText || fileName });
+          return true;
+        } catch (err) {
+          if (err && err.name === "AbortError") return true;
+        }
+      }
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      }, 1500);
+      return true;
+    }
+
     window.printExpenseSheetImage = (imgSrc, titleText = "") => {
       if (!imgSrc) return;
       const isUr = (window.appState && window.appState.lang) === "ur";
+      const safeBaseName = String(titleText || "expenses_sheet")
+        .replace(/[^\w\u0600-\u06FF\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "_") || "expenses_sheet";
+
       let overlay = document.getElementById("printSheetOverlay");
       if (!overlay) {
         overlay = document.createElement("div");
@@ -2468,15 +2631,18 @@
         document.body.appendChild(overlay);
       }
       overlay.innerHTML = `
-        <div style="width:100%; max-width:1100px; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; padding:8px 12px; background:#f1f5f9; border-radius:8px; border:1px solid #cbd5e1;">
+        <div style="width:100%; max-width:1100px; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; padding:8px 12px; background:#f1f5f9; border-radius:8px; border:1px solid #cbd5e1; flex-wrap:wrap;">
           <strong style="font-size:14px; color:#0f172a;">${titleText || (isUr ? "اخراجات کا پرنٹ" : "Expense Print")}</strong>
-          <div style="display:flex; gap:8px;">
-            <button type="button" id="runSheetPrintNowBtn" class="btn btn-sm btn-approve">${isUr ? "پرنٹ / PDF" : "Print / PDF"}</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="savePdfDirectBtn" class="btn btn-sm btn-approve">${isUr ? "PDF ڈاؤن لوڈ" : "Save PDF"}</button>
+            <button type="button" id="saveImgDirectBtn" class="btn btn-sm btn-edit">${isUr ? "تصویر سیو کریں" : "Save Image"}</button>
+            <button type="button" id="runSheetPrintNowBtn" class="btn btn-sm btn-secondary">${isUr ? "پرنٹ" : "Print"}</button>
             <button type="button" id="closeSheetPrintOverlayBtn" class="btn btn-sm btn-danger">${window.t("closeBtn")}</button>
           </div>
         </div>
         <img src="${imgSrc}" alt="${(titleText || "").replace(/"/g, "&quot;")}" style="width:100%; max-width:1100px; height:auto; border:1px solid #000;" />`;
       overlay.style.display = "flex";
+
       const runPrintAction = () => {
         document.body.classList.add("print-single-image-mode");
         setTimeout(() => {
@@ -2484,16 +2650,34 @@
           setTimeout(() => { document.body.classList.remove("print-single-image-mode"); }, 600);
         }, 120);
       };
+      const savePdfAction = async () => {
+        const pdfBlob = await buildSingleImagePdfBlob(imgSrc);
+        if (pdfBlob) {
+          await downloadOrShareFile(pdfBlob, `${safeBaseName}.pdf`, titleText || "Expenses PDF");
+        } else {
+          runPrintAction();
+        }
+      };
+      const saveImgAction = async () => {
+        const imgBlob = dataUrlToBlob(imgSrc);
+        if (imgBlob) {
+          await downloadOrShareFile(imgBlob, `${safeBaseName}.png`, titleText || "Expenses Image");
+        }
+      };
       const closeOverlayAction = () => {
         document.body.classList.remove("print-single-image-mode");
         overlay.style.display = "none";
         overlay.innerHTML = "";
       };
+
+      const pdfBtn = overlay.querySelector("#savePdfDirectBtn");
+      const imgBtn = overlay.querySelector("#saveImgDirectBtn");
       const runBtn = overlay.querySelector("#runSheetPrintNowBtn");
       const clsBtn = overlay.querySelector("#closeSheetPrintOverlayBtn");
+      if (pdfBtn) pdfBtn.addEventListener("click", savePdfAction);
+      if (imgBtn) imgBtn.addEventListener("click", saveImgAction);
       if (runBtn) runBtn.addEventListener("click", runPrintAction);
       if (clsBtn) clsBtn.addEventListener("click", closeOverlayAction);
-      runPrintAction();
     };
     document.addEventListener("click", (e) => {
       const clickedImg = e.target.closest("img");

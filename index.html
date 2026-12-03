@@ -381,6 +381,105 @@
     }
   </style>
 
+  <style id="milad-premium-emerald-gold">
+/* Premium emerald-and-gold theme: visual-only overrides; no data or app logic changes. */
+:root {
+  --ui-green: #14543d;
+  --ui-green-dark: #0b3428;
+  --ui-green-soft: #edf4ed;
+  --ui-gold: #c5a15b;
+  --ui-ink: #1d2c25;
+  --ui-muted: #718078;
+  --ui-line: #e5e0d2;
+  --ui-surface: #fffefa;
+  --ui-bg: #f2f3ed;
+  --ui-shadow: 0 10px 28px rgba(11, 52, 40, .085);
+}
+html, body { background: var(--ui-bg); color: var(--ui-ink); }
+body { background-image: radial-gradient(ellipse at top, rgba(197,161,91,.09), transparent 42%); }
+#authCard, #portalCard {
+  background: var(--ui-surface);
+  border: 1px solid rgba(197,161,91,.25);
+  box-shadow: 0 14px 36px rgba(11,52,40,.09), 0 2px 7px rgba(11,52,40,.035);
+}
+.brand-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(132deg, #0b3428 0%, #14543d 58%, #1b684b 100%);
+  border: 1px solid rgba(197,161,91,.68);
+  border-bottom: 4px solid var(--ui-gold);
+  border-radius: 17px;
+  padding: 19px 15px;
+  box-shadow: 0 9px 22px rgba(11,52,40,.18);
+}
+.brand-hero::before, .brand-hero::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(222,194,132,.24); border-radius: 50%; }
+.brand-hero::before { width: 150px; height: 150px; top: -92px; right: -36px; }
+.brand-hero::after { width: 105px; height: 105px; bottom: -75px; left: -25px; }
+.brand-hero h2 { position: relative; z-index: 1; color: #fff8e8; text-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.sticky-header-zone {
+  background: rgba(255,254,250,.97);
+  border-bottom: 1px solid rgba(197,161,91,.45);
+  box-shadow: 0 8px 22px rgba(11,52,40,.075);
+}
+#portalUserName, h2, h3, .sub-window-bar h3 { color: var(--ui-green-dark); }
+#portalUserRole { color: #7b786b !important; }
+.avatar-sm, .avatar-md { border: 2px solid var(--ui-gold); box-shadow: 0 0 0 3px rgba(197,161,91,.16); }
+.btn { border-radius: 11px; box-shadow: 0 2px 6px rgba(11,52,40,.055); }
+.btn-primary, .menu-btn.active, .tab-btn.active, .sticky-sub-btn.active,
+.sub-tab-btn.active, .ledger-view-btn.active {
+  background: linear-gradient(135deg, #14543d, #0b3428);
+  border-color: var(--ui-gold);
+  color: #fffdf5;
+  box-shadow: 0 5px 14px rgba(11,52,40,.17), inset 0 0 0 1px rgba(197,161,91,.22);
+}
+.btn-primary { border: 1px solid var(--ui-gold); border-bottom-width: 2px; }
+.btn-primary:hover, .menu-btn.active:hover { filter: brightness(1.08); }
+.btn-secondary { background: #33483e; color: #fffdf5; }
+.btn-refresh { background: #286c5a; color: #fff; }
+.tab-btn, .sticky-sub-btn, .sub-tab-btn, .ledger-view-btn {
+  border-color: #d9cfb5;
+  background: #fbfaf5;
+  color: var(--ui-green-dark);
+  border-radius: 11px;
+}
+.tab-btn.active, .sub-tab-btn.active, .ledger-view-btn.active { color: #fff; }
+.menu-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e3d8bd;
+  border-bottom: 3px solid var(--ui-gold);
+  background: linear-gradient(145deg, #fffefa, #f3f4ec);
+  color: #194532;
+  border-radius: 15px;
+  box-shadow: 0 5px 14px rgba(11,52,40,.055);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.menu-btn::after { content: ""; position: absolute; width: 54px; height: 54px; border: 1px solid rgba(197,161,91,.17); border-radius: 50%; right: -30px; bottom: -34px; pointer-events: none; }
+.menu-btn:hover { background: #f3f4ec; border-color: var(--ui-gold); box-shadow: 0 8px 18px rgba(11,52,40,.09); transform: translateY(-1px); }
+.menu-btn.active { background: linear-gradient(145deg, #176247, #0b3428); border-color: var(--ui-gold); border-bottom-color: var(--ui-gold); color: #fffdf5; }
+.menu-btn.has-alert:not(.active) { background: #fff8f5; border-color: #e7b9a8; border-bottom-color: #d77b65; }
+.sub-window-bar { background: #f7f6ef; border-color: #e5e0d2; border-right-color: var(--ui-gold); }
+html[dir="ltr"] .sub-window-bar { border-left-color: var(--ui-gold); }
+.record-card, .entry-box, .edit-box, .filter-panel-box, .item-box { border-color: #e7e2d5; box-shadow: 0 4px 14px rgba(11,52,40,.045); }
+.date-badge, .folder-tag, .purpose-sub-tag { background: #f2eddf; color: #5c4821; }
+.ledger-balance-card { border: 1px solid var(--ui-gold); background: linear-gradient(135deg,#f8f3e6,#e9f1e9); box-shadow: 0 7px 18px rgba(11,52,40,.075); }
+.ledger-balance-title, .ledger-balance-amount { color: var(--ui-green-dark); }
+.member-total-banner, .ledger-toolbar { background: #f7f6ef; border-color: #e5e0d2; }
+table { border-color: #e5e0d2; }
+th { background: #e9efe8; color: #173f2e; }
+th, td { border-color: #e5e0d2; }
+input, select, textarea { border-color: #ded9ca; background: #fffefa; }
+input:focus, select:focus, textarea:focus { border-color: var(--ui-gold); box-shadow: 0 0 0 3px rgba(197,161,91,.17); }
+label { color: #344b3e; }
+.app-footer { border-top-color: #e5dfd0; }
+.app-footer .footer-name { color: #536b5d; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: rgba(197,161,91,.58); }
+@media (max-width: 700px) {
+  .brand-hero { padding: 16px 12px; }
+  .menu-btn { min-height: 70px; }
+}
+
+  </style>
 </head>
 <body class="no-select">
   <div id="splashScreen" class="splash-screen" dir="rtl">

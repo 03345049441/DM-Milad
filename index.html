@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Milad Organization Dhoke Maken — Admin Dashboard</title>
+<title>Milad Organization Dhoke Maken</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,7 +17,6 @@
     --green-bright: #1f8a4b;
     --green-soft: #e7f5ec;
     --gold-main: #d4b05a;
-    --gold-light: #f3e2b3;
     --gold-soft: #fdf8e7;
     --danger-btn: #c53030;
     --text-primary: #112018;
@@ -66,38 +65,6 @@
     border: 1px solid rgba(212, 176, 90, 0.35);
   }
 
-  .state-banner {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: var(--green-soft);
-    color: var(--green-deep);
-    border: 1px solid rgba(22, 110, 58, 0.25);
-    border-radius: 12px;
-    padding: 7px 12px;
-    font-size: 11.5px;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-
-  .state-banner.visible {
-    display: flex;
-  }
-
-  .state-banner button {
-    background: var(--green-mid);
-    color: #fff;
-    border: none;
-    border-radius: 7px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-  }
-
-  /* Org Title Hero */
   .hero-card {
     background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-dark) 52%, var(--green-bright) 100%);
     color: #ffffff;
@@ -119,6 +86,18 @@
     pointer-events: none;
   }
 
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    bottom: -65px;
+    left: -40px;
+    pointer-events: none;
+  }
+
   .hero-title {
     font-size: 19.5px;
     font-weight: 800;
@@ -128,7 +107,6 @@
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   }
 
-  /* Admin Profile Row */
   .profile-row {
     display: flex;
     align-items: center;
@@ -180,7 +158,6 @@
     text-align: inherit;
   }
 
-  /* Quick Utility Actions */
   .utility-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -235,7 +212,6 @@
     to { transform: rotate(360deg); }
   }
 
-  /* Equal-Size Menu Grid */
   .menu-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -255,18 +231,13 @@
     text-align: start;
     cursor: pointer;
     box-shadow: var(--shadow-card);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
 
   .menu-btn:hover {
     border-color: var(--green-mid);
     box-shadow: var(--shadow-card-hover);
     transform: translateY(-1px);
-  }
-
-  .menu-btn.active-item {
-    border: 2px solid var(--green-mid);
-    background: linear-gradient(145deg, #eefaf2 0%, #ffffff 75%);
   }
 
   .menu-btn:active {
@@ -308,156 +279,6 @@
     line-height: 1.65;
   }
 
-  /* Interactive Section Workspace Box */
-  .section-box {
-    display: none;
-    margin-top: 14px;
-    background: linear-gradient(180deg, #f6fbf7 0%, #ffffff 100%);
-    border: 1.5px solid var(--green-mid);
-    border-radius: 18px;
-    padding: 14px;
-    box-shadow: 0 10px 24px rgba(12, 79, 45, 0.12);
-  }
-
-  .section-box.open {
-    display: block;
-  }
-
-  .section-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid #e2ece6;
-  }
-
-  .section-heading {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--green-deep);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-close-btn {
-    border: none;
-    background: #e7f1eb;
-    color: var(--green-deep);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-
-  .stat-strip {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .stat-tile {
-    background: #ffffff;
-    border: 1px solid rgba(212, 176, 90, 0.45);
-    border-radius: 12px;
-    padding: 9px 10px;
-  }
-
-  .stat-tile .k {
-    font-size: 11.5px;
-    color: var(--text-secondary);
-    font-weight: 600;
-  }
-
-  .stat-tile .v {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--green-dark);
-    margin-top: 2px;
-  }
-
-  .entry-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1.3fr 0.9fr auto;
-    gap: 6px;
-  }
-
-  .entry-input {
-    width: 100%;
-    height: 36px;
-    border: 1px solid #c6d5cc;
-    border-radius: 9px;
-    padding: 0 10px;
-    font-size: 12.5px;
-    font-family: inherit;
-    color: var(--text-primary);
-    background: #fff;
-  }
-
-  .entry-add-btn {
-    height: 36px;
-    border: none;
-    border-radius: 9px;
-    padding: 0 12px;
-    background: var(--green-mid);
-    color: #fff;
-    font-size: 12.5px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .record-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 170px;
-    overflow-y: auto;
-  }
-
-  .record-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: #ffffff;
-    border: 1px solid #e6eee9;
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 12.5px;
-  }
-
-  .record-title {
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .record-badge {
-    background: var(--gold-soft);
-    color: var(--green-deep);
-    border: 1px solid rgba(212, 176, 90, 0.65);
-    border-radius: 8px;
-    padding: 3px 8px;
-    font-size: 11.5px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  /* Footer */
   .footer-note {
     margin-top: 20px;
     padding-top: 14px;
@@ -483,7 +304,6 @@
     color: var(--text-secondary);
   }
 
-  /* Toast */
   .toast {
     position: fixed;
     bottom: 20px;
@@ -506,7 +326,6 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  /* Logout Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -575,11 +394,6 @@
 </head>
 <body class="lang-ur">
   <main class="app-shell" id="appShell">
-    <div class="state-banner" id="restoreBanner" role="status">
-      <span id="restoreText">سیشن محفوظ حالت میں بحال ہو گیا ہے</span>
-      <button type="button" id="dismissBannerBtn" onclick="dismissRestoreBanner()">ٹھیک ہے</button>
-    </div>
-
     <header class="hero-card">
       <h1 class="hero-title" id="orgTitle">Milad Organization Dhoke Maken</h1>
     </header>
@@ -622,26 +436,6 @@
 
     <section class="menu-grid" id="menuGrid" aria-label="Main Menu"></section>
 
-    <!-- Working Interactive Section Drawer/Panel -->
-    <section class="section-box" id="sectionBox" aria-live="polite">
-      <div class="section-top">
-        <h2 class="section-heading" id="sectionHeading"></h2>
-        <button type="button" class="section-close-btn" id="sectionCloseBtn" onclick="closeSection()">بند کریں</button>
-      </div>
-
-      <div class="stat-strip" id="statStrip"></div>
-
-      <form class="entry-form" id="entryForm" onsubmit="addRecord(event)">
-        <div class="form-row">
-          <input type="text" class="entry-input" id="entryTitleInput" required />
-          <input type="text" class="entry-input" id="entryValueInput" required />
-          <button type="submit" class="entry-add-btn" id="entryAddBtn">+</button>
-        </div>
-      </form>
-
-      <ul class="record-list" id="recordList"></ul>
-    </section>
-
     <footer class="footer-note">
       <span id="poweredByLabel">Powered by</span>
       <strong>Qasim Nawaz</strong>
@@ -661,107 +455,67 @@
 
 <script>
 (function () {
-  const STORAGE_KEY = "milad_org_admin_state_v4";
+  const STORAGE_KEY = "milad_org_ui_prefs_v1";
 
   const MENU_ITEMS = [
     {
       id: "members",
       en: "Members Detail",
       ur: "اراکین کی تفصیل",
-      phTitleUr: "رکن کا نام",
-      phValUr: "ماہانہ چندہ",
-      phTitleEn: "Member name",
-      phValEn: "Monthly fee",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
     },
     {
       id: "income_expense",
       en: "Income & Expense",
       ur: "آمدن و اخراجات",
-      phTitleUr: "مد (آمدن/خرچ)",
-      phValUr: "رقم",
-      phTitleEn: "Entry title",
-      phValEn: "Amount",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`
     },
     {
       id: "expenses",
       en: "Expenses Detail",
       ur: "اخراجات کی تفصیل",
-      phTitleUr: "خرچ کی تفصیل",
-      phValUr: "رقم",
-      phTitleEn: "Expense item",
-      phValEn: "Amount",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`
     },
     {
       id: "langar",
       en: "Langar Details",
       ur: "لنگر کی تفصیلات",
-      phTitleUr: "لنگر پروگرام / دیگ",
-      phValUr: "رقم / مقدار",
-      phTitleEn: "Langar event",
-      phValEn: "Cost / Qty",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18a7 7 0 0 1-18 0Z"/><path d="M12 6v3"/><path d="M8 7v1.5"/><path d="M16 7v1.5"/></svg>`
     },
     {
       id: "approvals",
       en: "Pending Approvals",
       ur: "زیر التواء منظوری",
-      phTitleUr: "درخواست کی تفصیل",
-      phValUr: "حالت",
-      phTitleEn: "Approval request",
-      phValEn: "Status",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`
     },
     {
       id: "photos",
       en: "Photos",
       ur: "تصاویر",
-      phTitleUr: "البم / تصویر کا عنوان",
-      phValUr: "تعداد",
-      phTitleEn: "Photo album title",
-      phValEn: "Count",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`
     },
     {
       id: "videos",
       en: "Videos",
       ur: "ویڈیوز",
-      phTitleUr: "ویڈیو کا عنوان",
-      phValUr: "مدت",
-      phTitleEn: "Video title",
-      phValEn: "Duration",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`
     },
     {
       id: "mahafil",
       en: "Mahafil",
       ur: "محافل",
-      phTitleUr: "محفل کا نام / مقام",
-      phValUr: "تاریخ",
-      phTitleEn: "Mahfil / venue",
-      phValEn: "Date",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M5 10v8"/><path d="M9 10v8"/><path d="M15 10v8"/><path d="M19 10v8"/><path d="M2 20h20"/><path d="M12 3 2 10h20L12 3Z"/></svg>`
     },
     {
       id: "information",
       en: "Information",
       ur: "معلومات",
-      phTitleUr: "اعلان / معلومات",
-      phValUr: "زمرہ",
-      phTitleEn: "Notice / info",
-      phValEn: "Category",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`
     },
     {
       id: "complaints",
       en: "Complaints",
       ur: "شکایات",
-      phTitleUr: "شکایت کی تفصیل",
-      phValUr: "حالت",
-      phTitleEn: "Complaint subject",
-      phValEn: "Status",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`
     },
     {
@@ -769,52 +523,9 @@
       en: "Profile",
       ur: "پروفائل",
       fullSpan: true,
-      phTitleUr: "ذمہ داری / نوٹ",
-      phValUr: "حالت",
-      phTitleEn: "Role / note",
-      phValEn: "Status",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
     }
   ];
-
-  const DEFAULT_RECORDS = {
-    members: [
-      { title: "قاسم نواز", value: "Rs. 1,000" },
-      { title: "محمد عرفان", value: "Rs. 500" }
-    ],
-    income_expense: [
-      { title: "ماہانہ چندہ آمدن", value: "+Rs. 15,000" },
-      { title: "محفل انتظامات خرچ", value: "-Rs. 4,500" }
-    ],
-    expenses: [
-      { title: "ساؤنڈ سسٹم و لائٹس", value: "Rs. 3,000" },
-      { title: "پرنٹنگ و دعوت نامے", value: "Rs. 1,500" }
-    ],
-    langar: [
-      { title: "جمعرات لنگر تقسیم", value: "Rs. 6,200" }
-    ],
-    approvals: [
-      { title: "نیا رکن شمولیت درخواست", value: "Pending" }
-    ],
-    photos: [
-      { title: "ربیع الاول محفل البم", value: "24 Photos" }
-    ],
-    videos: [
-      { title: "سالانہ محفل میلاد کلپ", value: "12:40" }
-    ],
-    mahafil: [
-      { title: "ہفتہ وار محفل ذکر و نعت", value: "Thursday" }
-    ],
-    information: [
-      { title: "ماہانہ اجلاس کا وقت", value: "After Maghrib" }
-    ],
-    complaints: [
-      { title: "پارکنگ انتظام بہتری", value: "Reviewed" }
-    ],
-    profile: [
-      { title: "Admin — 03345049441", value: "Active" }
-    ]
-  };
 
   const UI_STRINGS = {
     ur: {
@@ -826,20 +537,12 @@
       langToggle: "English",
       logout: "لاگ آؤٹ",
       poweredBy: "تیار کردہ",
-      restored: "سیشن محفوظ حالت میں بحال ہو گیا ہے",
-      dismiss: "ٹھیک ہے",
-      closeBtn: "بند کریں",
-      addBtn: "شامل کریں",
-      totalItems: "کل اندراجات",
-      statusLabel: "حالت",
-      activeVal: "فعال",
-      addedToast: "نیا اندراج محفوظ ہو گیا",
-      refreshedToast: "ڈیٹا ریفریش ہو گیا",
+      refreshedToast: "ریفریش ہو گیا",
       logoutTitle: "لاگ آؤٹ کی تصدیق",
       logoutBody: "کیا آپ واقعی ایڈمن اکاؤنٹ سے لاگ آؤٹ کرنا چاہتے ہیں؟",
       cancelBtn: "منسوخ",
       confirmLogout: "لاگ آؤٹ کریں",
-      loggedOutToast: "سیشن تازہ کر دیا گیا ہے۔"
+      loggedOutToast: "لاگ آؤٹ ہو گیا"
     },
     en: {
       dir: "ltr",
@@ -850,24 +553,16 @@
       langToggle: "اردو",
       logout: "Logout",
       poweredBy: "Powered by",
-      restored: "Session restored safely in background",
-      dismiss: "OK",
-      closeBtn: "Close",
-      addBtn: "Add",
-      totalItems: "Total Records",
-      statusLabel: "Status",
-      activeVal: "Active",
-      addedToast: "Entry saved successfully",
-      refreshedToast: "Data refreshed successfully",
+      refreshedToast: "Refreshed",
       logoutTitle: "Confirm Logout",
       logoutBody: "Are you sure you want to log out of the Admin account?",
       cancelBtn: "Cancel",
       confirmLogout: "Logout",
-      loggedOutToast: "Session refreshed safely."
+      loggedOutToast: "Logged out"
     }
   };
 
-  function safeReadStorage() {
+  function safeReadPrefs() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
@@ -878,36 +573,26 @@
     }
   }
 
-  function safeWriteStorage(stateObj) {
+  function safeWritePrefs(prefs) {
     try {
-      const payload = JSON.stringify(stateObj);
+      const payload = JSON.stringify(prefs);
       localStorage.setItem(STORAGE_KEY, payload);
       sessionStorage.setItem(STORAGE_KEY, payload);
     } catch (_) {}
   }
 
-  let appState = safeReadStorage() || {
-    lang: "en",
-    activeSection: null,
-    wasBackgrounded: false,
-    records: DEFAULT_RECORDS
-  };
-
-  if (!appState.records || typeof appState.records !== "object") {
-    appState.records = DEFAULT_RECORDS;
-  }
+  let prefs = safeReadPrefs() || { lang: "en" };
 
   function renderMenu() {
     const grid = document.getElementById("menuGrid");
     if (!grid) return;
-    const lang = appState.lang === "ur" ? "ur" : "en";
+    const lang = prefs.lang === "ur" ? "ur" : "en";
 
     grid.innerHTML = MENU_ITEMS.map((item) => {
       const labelText = lang === "ur" ? item.ur : item.en;
       const spanClass = item.fullSpan ? " full-span" : "";
-      const activeClass = appState.activeSection === item.id ? " active-item" : "";
       return `
-        <button type="button" class="menu-btn${spanClass}${activeClass}" data-section="${item.id}" onclick="handleMenuClick('${item.id}')">
+        <button type="button" class="menu-btn${spanClass}" data-section="${item.id}" onclick="handleMenuClick('${item.id}')">
           <span class="icon-badge">${item.icon}</span>
           <span class="menu-label">${labelText}</span>
         </button>
@@ -915,65 +600,8 @@
     }).join("");
   }
 
-  function renderSection() {
-    const box = document.getElementById("sectionBox");
-    if (!box) return;
-    const lang = appState.lang === "ur" ? "ur" : "en";
-    const t = UI_STRINGS[lang];
-
-    document.getElementById("sectionCloseBtn").textContent = t.closeBtn;
-    document.getElementById("entryAddBtn").textContent = t.addBtn;
-
-    if (!appState.activeSection) {
-      box.classList.remove("open");
-      return;
-    }
-
-    const item = MENU_ITEMS.find((m) => m.id === appState.activeSection);
-    if (!item) {
-      box.classList.remove("open");
-      return;
-    }
-
-    const list = Array.isArray(appState.records[item.id]) ? appState.records[item.id] : [];
-    document.getElementById("sectionHeading").innerHTML = `${item.icon}<span>${lang === "ur" ? item.ur : item.en}</span>`;
-    document.getElementById("entryTitleInput").placeholder = lang === "ur" ? item.phTitleUr : item.phTitleEn;
-    document.getElementById("entryValueInput").placeholder = lang === "ur" ? item.phValUr : item.phValEn;
-
-    document.getElementById("statStrip").innerHTML = `
-      <div class="stat-tile">
-        <div class="k">${t.totalItems}</div>
-        <div class="v">${list.length}</div>
-      </div>
-      <div class="stat-tile">
-        <div class="k">${t.statusLabel}</div>
-        <div class="v">${t.activeVal}</div>
-      </div>
-    `;
-
-    const ul = document.getElementById("recordList");
-    ul.innerHTML = list.map((rec) => `
-      <li class="record-item">
-        <div>
-          <div class="record-title">${escapeHtml(rec.title)}</div>
-        </div>
-        <span class="record-badge">${escapeHtml(rec.value)}</span>
-      </li>
-    `).join("");
-
-    box.classList.add("open");
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function applyLanguage() {
-    const lang = appState.lang === "ur" ? "ur" : "en";
+    const lang = prefs.lang === "ur" ? "ur" : "en";
     const t = UI_STRINGS[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = t.dir;
@@ -987,12 +615,9 @@
     document.getElementById("langLabel").textContent = t.langToggle;
     document.getElementById("logoutLabel").textContent = t.logout;
     document.getElementById("poweredByLabel").textContent = t.poweredBy;
-    document.getElementById("restoreText").textContent = t.restored;
-    document.getElementById("dismissBannerBtn").textContent = t.dismiss;
 
     renderMenu();
-    renderSection();
-    safeWriteStorage(appState);
+    safeWritePrefs(prefs);
   }
 
   function showToast(msg) {
@@ -1003,66 +628,32 @@
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => {
       toast.classList.remove("show");
-    }, 2200);
+    }, 1800);
   }
 
   window.toggleLanguage = function () {
-    appState.lang = appState.lang === "en" ? "ur" : "en";
+    prefs.lang = prefs.lang === "en" ? "ur" : "en";
     applyLanguage();
   };
 
   window.handleRefresh = function () {
     const iconEl = document.getElementById("refreshIcon");
-    const t = UI_STRINGS[appState.lang === "ur" ? "ur" : "en"];
+    const t = UI_STRINGS[prefs.lang === "ur" ? "ur" : "en"];
     if (iconEl) iconEl.classList.add("spinning");
-    safeWriteStorage(appState);
+    window.dispatchEvent(new CustomEvent("dashboard:refresh"));
     setTimeout(() => {
       if (iconEl) iconEl.classList.remove("spinning");
-      renderSection();
       showToast(t.refreshedToast);
     }, 450);
   };
 
   window.handleMenuClick = function (sectionId) {
-    appState.activeSection = sectionId;
-    safeWriteStorage(appState);
-    renderMenu();
-    renderSection();
-    const box = document.getElementById("sectionBox");
-    if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  };
-
-  window.closeSection = function () {
-    appState.activeSection = null;
-    safeWriteStorage(appState);
-    renderMenu();
-    renderSection();
-  };
-
-  window.addRecord = function (ev) {
-    ev.preventDefault();
-    const sec = appState.activeSection;
-    if (!sec) return;
-    const titleInput = document.getElementById("entryTitleInput");
-    const valInput = document.getElementById("entryValueInput");
-    const title = (titleInput.value || "").trim();
-    const value = (valInput.value || "").trim();
-    if (!title || !value) return;
-
-    if (!Array.isArray(appState.records[sec])) {
-      appState.records[sec] = [];
-    }
-    appState.records[sec].unshift({ title, value });
-    titleInput.value = "";
-    valInput.value = "";
-    safeWriteStorage(appState);
-    renderSection();
-    const t = UI_STRINGS[appState.lang === "ur" ? "ur" : "en"];
-    showToast(t.addedToast);
+    // Dispatches section selection event for your real app/screen router without adding dummy records
+    window.dispatchEvent(new CustomEvent("dashboard:navigate", { detail: { section: sectionId } }));
   };
 
   window.openLogoutModal = function () {
-    const lang = appState.lang === "ur" ? "ur" : "en";
+    const lang = prefs.lang === "ur" ? "ur" : "en";
     const t = UI_STRINGS[lang];
     document.getElementById("logoutModalTitle").textContent = t.logoutTitle;
     document.getElementById("logoutModalBody").textContent = t.logoutBody;
@@ -1078,45 +669,23 @@
   };
 
   window.confirmLogout = function () {
-    const lang = appState.lang === "ur" ? "ur" : "en";
+    const lang = prefs.lang === "ur" ? "ur" : "en";
     const t = UI_STRINGS[lang];
-    appState.activeSection = null;
-    safeWriteStorage(appState);
     closeLogoutModal();
-    renderMenu();
-    renderSection();
+    window.dispatchEvent(new CustomEvent("dashboard:logout"));
     showToast(t.loggedOutToast);
   };
 
-  window.dismissRestoreBanner = function () {
-    appState.wasBackgrounded = false;
-    safeWriteStorage(appState);
-    document.getElementById("restoreBanner").classList.remove("visible");
-  };
-
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
-      appState.wasBackgrounded = true;
-      safeWriteStorage(appState);
-    } else if (appState.wasBackgrounded) {
-      const latest = safeReadStorage();
-      if (latest) appState = { ...appState, ...latest };
-      applyLanguage();
-      document.getElementById("restoreBanner").classList.add("visible");
-    }
-  });
-
-  window.addEventListener("pageshow", function (event) {
-    if (event.persisted) {
-      const latest = safeReadStorage();
-      if (latest) appState = { ...appState, ...latest };
+    if (!document.hidden) {
+      const saved = safeReadPrefs();
+      if (saved && saved.lang) prefs.lang = saved.lang;
       applyLanguage();
     }
   });
 
   window.addEventListener("error", function (event) {
     event.preventDefault();
-    safeWriteStorage(appState);
     applyLanguage();
   });
 

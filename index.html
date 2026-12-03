@@ -379,37 +379,12 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
-  
-    /* Final Production Polish: Urdu Nastaliq glyph breathing room & offline indicator */
-    html[lang="ur"] .brand-hero h2 { line-height: 1.75; padding: 2px 0; }
-    html[lang="ur"] .menu-btn { line-height: 1.75; padding: 14px 10px; }
-    html[lang="ur"] .tab-btn,
-    html[lang="ur"] .sticky-sub-btn,
-    html[lang="ur"] .sub-tab-btn,
-    html[lang="ur"] .ledger-view-btn,
-    html[lang="ur"] .btn { line-height: 1.7; }
-    html[lang="ur"] h3, html[lang="ur"] h4 { line-height: 1.75; }
-    html[lang="ur"] td, html[lang="ur"] th { line-height: 1.8; }
-    html[lang="ur"] .record-title { line-height: 1.85; }
-    .offline-pill {
-      display: none;
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 8px;
-    }
-    body.is-offline .offline-pill { display: block; }
   </style>
 
 </head>
 <body class="no-select">
   <div id="splashScreen" class="splash-screen" dir="rtl">
-    <img class="splash-full-img" loading="eager" decoding="sync" fetchpriority="high" src="https://i.ibb.co/XrskqR8V/1795839946109.jpg" alt="انجمن غُلامانِ مصطفیٰ ﷺ ڈھوک میکن" />
+    <img class="splash-full-img" src="https://i.ibb.co/XrskqR8V/1795839946109.jpg" alt="انجمن غُلامانِ مصطفیٰ ﷺ ڈھوک میکن" />
   </div>
   <div class="container">
     <div id="authCard" class="card">
@@ -727,12 +702,6 @@
       }
     };
     const el = (id) => document.getElementById(id);
-    window.escHtml = (str) => String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
     window.isAdminUser = () => Boolean(window.appState && window.appState.currentUser && window.appState.currentUser.role === "admin");
     let authMsgTimer = null;
     window.showAuthMsg = (text, type) => {
@@ -2414,11 +2383,7 @@
     async function handleManualRefresh(isPortal = false) {
       const btn = el(isPortal ? "portalRefreshBtn" : "authRefreshBtn");
       if (btn) btn.disabled = true;
-      try {
-        await reloadAppBypassCache(isPortal);
-      } finally {
-        if (btn) btn.disabled = false;
-      }
+      reloadAppBypassCache(isPortal);
     }
     el("portalRefreshBtn").addEventListener("click", () => handleManualRefresh(true));
     el("tabLogin").addEventListener("click", () => {
@@ -2430,18 +2395,6 @@
       el("loginBox").style.display = "none"; el("registerForm").style.display = "block"; el("authMsg").className = "msg";
     });
     regCropCtrl = createAvatarCropController("regCropEditor", "regPhotoInput");
-    ["loginPhone", "loginPass"].forEach((inpId) => {
-      const inp = el(inpId);
-      if (inp) inp.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter") { ev.preventDefault(); el("loginBtn").click(); }
-      });
-    });
-    const syncOnlineStatus = () => {
-      document.body.classList.toggle("is-offline", typeof navigator !== "undefined" && navigator.onLine === false);
-    };
-    window.addEventListener("online", syncOnlineStatus);
-    window.addEventListener("offline", syncOnlineStatus);
-    syncOnlineStatus();
     el("loginPhone").addEventListener("input", () => {
       el("multiAccountPicker").style.display = "none"; el("loginAccountSelect").innerHTML = "";
     });
@@ -2908,9 +2861,19 @@
         }
       };
       const saveImgAction = async () => {
-        const imgBlob = dataUrlToBlob(imgSrc);
-        if (imgBlob) {
-          await downloadOrShareFile(imgBlob, `${safeBaseName}.png`, titleText || "Expenses Image");
+        try {
+          const imgBlob = dataUrlToBlob(imgSrc);
+          if (!imgBlob) throw new Error("Image data could not be prepared.");
+          const imageFile = new File([imgBlob], `${safeBaseName}.png`, { type: imgBlob.type || "image/png" });
+          if (navigator.canShare && navigator.share && navigator.canShare({ files: [imageFile] })) {
+            await navigator.share({ files: [imageFile], title: titleText || "Expenses Image" });
+          } else {
+            const saved = await downloadOrShareFile(imgBlob, `${safeBaseName}.png`, titleText || "Expenses Image");
+            if (!saved) throw new Error("Download is not supported by this browser.");
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          window.showAdminMsg(err && err.message ? err.message : (isUr ? "تصویر محفوظ نہیں ہو سکی۔" : "Image could not be saved."), "error");
         }
       };
       const closeOverlayAction = () => {
@@ -2934,24 +2897,12 @@
       if (imgModal && imgModalTag) {
         resetImageViewerState(); imgModalTag.src = clickedImg.src;
         if (imgModalTitle) imgModalTitle.textContent = clickedImg.alt || "";
-        const isUrModal = window.appState && window.appState.lang === "ur";
         const printBtn = el("modalPrintBtn");
         if (printBtn) {
           const canShowPrint = typeof window.isAdminUser === "function" && window.isAdminUser();
-          printBtn.textContent = isUrModal ? "پرنٹ" : "Print";
+          printBtn.textContent = (window.appState && window.appState.lang === "ur") ? "پرنٹ" : "Print";
           printBtn.style.display = canShowPrint ? "inline-block" : "none";
           printBtn.onclick = canShowPrint ? () => window.printExpenseSheetImage(clickedImg.src, clickedImg.alt || "") : null;
-        }
-        const directSaveBtn = el("modalDirectSaveBtn");
-        if (directSaveBtn) {
-          const isDataImg = /^data:image\//i.test(clickedImg.src);
-          directSaveBtn.textContent = isUrModal ? "محفوظ / شیئر کریں" : "Save / Share";
-          directSaveBtn.style.display = isDataImg ? "inline-block" : "none";
-          directSaveBtn.onclick = isDataImg ? async () => {
-            const b = dataUrlToBlob(clickedImg.src);
-            const fname = ensureExtension((clickedImg.alt || "milad_image").slice(0, 40), ".png");
-            if (b) await downloadOrShareFile(b, fname, clickedImg.alt || "Image");
-          } : null;
         }
         imgModal.classList.add("open");
       }
@@ -2984,23 +2935,48 @@
       const name = memberNamesMap[phone] || (found ? found.name : phone);
       return name && name !== phone ? `${name} (${phone})` : phone;
     };
-    function fileToDataUrl(file, maxW = 800, quality = 0.72) {
+    // Compress local photos before writing them into Firestore documents.
+    // Firestore documents have a strict size ceiling; keeping photo payloads small
+    // prevents otherwise-valid image saves from failing on larger phone photos.
+    function fileToDataUrl(file, maxW = 900, quality = 0.68) {
       return new Promise((resolve, reject) => {
+        if (!file || !String(file.type || "").startsWith("image/")) {
+          reject(new Error((window.appState.lang === "en") ? "Please choose a valid image file." : "براہِ کرم درست تصویر منتخب کریں۔"));
+          return;
+        }
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            try {
+              let scale = Math.min(1, maxW / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+              let q = quality;
+              let dataUrl = "";
+              for (let attempt = 0; attempt < 9; attempt++) {
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+                canvas.height = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+                const ctx = canvas.getContext("2d", { alpha: false });
+                if (!ctx) throw new Error("Image processing is not supported by this browser.");
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                dataUrl = canvas.toDataURL("image/jpeg", q);
+                if (dataUrl.length <= 620 * 1024) break;
+                if (q > 0.48) q -= 0.08;
+                else scale *= 0.82;
+              }
+              if (!dataUrl || dataUrl.length > 700 * 1024) {
+                reject(new Error((window.appState.lang === "en") ? "This photo is too large. Please choose a smaller photo." : "تصویر ابھی بھی بڑی ہے، براہِ کرم چھوٹی تصویر منتخب کریں۔"));
+                return;
+              }
+              resolve(dataUrl);
+            } catch (err) { reject(err); }
           };
-          img.onerror = () => resolve(reader.result);
+          img.onerror = () => reject(new Error((window.appState.lang === "en") ? "The selected image could not be read." : "منتخب کردہ تصویر پڑھی نہیں جا سکی۔"));
           img.src = reader.result;
         };
-        reader.onerror = reject;
+        reader.onerror = () => reject(reader.error || new Error("Image file could not be read."));
         reader.readAsDataURL(file);
       });
     }
@@ -3351,7 +3327,7 @@
         const rowsHtml = items.length ? items.map((it) => `
           <tr>
             <td style="text-align:center; white-space:nowrap;" dir="ltr">${window.formatDDMMYYYY(it.date)}</td>
-            <td dir="auto" style="white-space:pre-wrap; word-break:break-word;">${window.escHtml(getLedgerItemDetail(it))}</td>
+            <td dir="auto" style="white-space:pre-wrap; word-break:break-word;">${getLedgerItemDetail(it)}</td>
             <td style="text-align:center; font-weight:800; white-space:nowrap;" dir="ltr">${formatAmountComma(it.amount)}</td>
             <td>
               <div class="row-actions" style="margin-top:0;">
@@ -3424,9 +3400,10 @@
           <button type="button" class="ledger-view-btn ${activeTab === "classic_exp" ? "active" : ""}" data-ledger-tab="classic_exp">${window.t("tabClassicExpenseSheet")}</button>
         </div>
         ${tablesSectionHtml}
-        <div class="ledger-share-bar">
+        ${isAdminUser() ? `<div class="ledger-share-bar">
           <button type="button" id="shareClassicExpTableBtn" class="btn btn-primary">${window.t("shareExpTableBtn")}</button>
-        </div>`;
+          <button type="button" id="downloadLedgerPdfBtn" class="btn btn-edit">${l === "en" ? "Save Tables as PDF" : "ٹیبلز PDF میں محفوظ کریں"}</button>
+        </div>` : ""}`;
 
       const ledgerYrEl = el("ledgerYearSelect");
       if (ledgerYrEl && typeof window.attachYearRangeScrollHelper === "function") {
@@ -3488,6 +3465,7 @@
         });
       });
       el("shareClassicExpTableBtn").addEventListener("click", async () => {
+        if (!isAdminUser()) return window.showAdminMsg(window.t("adminOnlyActionError"), "error");
         const btn = el("shareClassicExpTableBtn");
         btn.disabled = true;
         try {
@@ -3502,6 +3480,25 @@
         } finally {
           if (el("shareClassicExpTableBtn")) el("shareClassicExpTableBtn").disabled = false;
         }
+      });
+      const ledgerPdfBtn = el("downloadLedgerPdfBtn");
+      if (ledgerPdfBtn) ledgerPdfBtn.addEventListener("click", () => {
+        if (!isAdminUser()) return window.showAdminMsg(window.t("adminOnlyActionError"), "error");
+        const escapeHtml = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+        const tableForPdf = (title, items, totalLabel, totalValue) => {
+          const rows = items.length ? items.map(it => `<tr><td>${escapeHtml(window.formatDDMMYYYY(it.date))}</td><td dir="auto">${escapeHtml(getLedgerItemDetail(it))}</td><td class="amount">${escapeHtml(formatAmountComma(it.amount))}</td></tr>`).join("") : `<tr><td colspan="3" class="empty">${escapeHtml(window.t("noLedgerEntries"))}</td></tr>`;
+          return `<section><h2>${escapeHtml(title)}</h2><table><thead><tr><th>${escapeHtml(window.t("colShortDate"))}</th><th>${escapeHtml(title.includes("آمدن") || title.toLowerCase().includes("income") ? window.t("colIncDetail") : window.t("colExpDetail"))}</th><th>${escapeHtml(window.t("colAmountShort"))}</th></tr></thead><tbody>${rows}<tr class="total"><td colspan="2">${escapeHtml(totalLabel)}</td><td class="amount">${escapeHtml(formatAmountComma(totalValue))}</td></tr></tbody></table></section>`;
+        };
+        let content = "";
+        if (activeTab === "income_only") content = tableForPdf(l === "en" ? "Income Table" : "آمدن کا ٹیبل", incomeItems, window.t("totalIncSheetLabel"), totalIncome);
+        else if (activeTab === "classic_exp") content = tableForPdf(l === "en" ? "Expense Table" : "اخراجات کا ٹیبل", expenseItems, window.t("totalExpSheetLabel"), totalExpense);
+        else content = tableForPdf(l === "en" ? "Income Table" : "آمدن کا ٹیبل", incomeItems, window.t("totalIncSheetLabel"), totalIncome) + tableForPdf(l === "en" ? "Expense Table" : "اخراجات کا ٹیبل", expenseItems, window.t("totalExpSheetLabel"), totalExpense);
+        const popup = window.open("", "_blank");
+        if (!popup) return window.showAdminMsg(l === "en" ? "Allow pop-ups to save the PDF." : "PDF محفوظ کرنے کے لیے براؤزر میں پاپ اَپ کی اجازت دیں۔", "error");
+        const pageTitle = l === "en" ? `Income and Expense ${scopeLabel}` : `آمدن و اخراجات ${scopeLabel}`;
+        popup.document.open();
+        popup.document.write(`<!doctype html><html lang="${l}" dir="${l === "en" ? "ltr" : "rtl"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(pageTitle)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style> @page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font-family:${l === "en" ? "Poppins,Arial" : "'Noto Nastaliq Urdu',Arial"};color:#111827;margin:0;font-size:12px}header{text-align:center;border-bottom:2px solid #166534;padding:0 0 10px;margin-bottom:14px}h1{font-size:20px;color:#14532d;margin:0 0 5px}h2{font-size:16px;color:#14532d;margin:0 0 8px} .summary{display:flex;justify-content:space-between;gap:12px;margin:10px 0 16px;font-weight:bold}section{margin:0 0 18px;page-break-inside:avoid}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #64748b;padding:7px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}th{background:#dcfce7;color:#14532d;font-weight:bold}td:nth-child(2){text-align:start}.amount{direction:ltr;white-space:nowrap}.total{background:#f1f5f9;font-weight:bold}.empty{padding:14px;color:#64748b}.actions{display:flex;justify-content:center;margin:12px 0}.actions button{padding:8px 16px;background:#15803d;color:white;border:0;border-radius:6px;font-weight:bold}@media print{.actions{display:none}section{break-inside:avoid}}</style></head><body><header><h1>${escapeHtml(l === "en" ? "Milad Administration Dhok Maken" : "میلاد انتظامیہ ڈھوک میکن")}</h1><div>${escapeHtml(pageTitle)}</div></header><div class="summary"><span>${escapeHtml(window.t("currentBalanceLabel"))}: ${escapeHtml(formatAmountComma(currentBalance))}</span><span>${escapeHtml(window.t("totalIncomeLabel"))}: ${escapeHtml(formatAmountComma(totalIncome))}</span><span>${escapeHtml(window.t("totalExpenseLabel"))}: ${escapeHtml(formatAmountComma(totalExpense))}</span></div>${content}<div class="actions"><button onclick="window.print()">${l === "en" ? "Print / Save as PDF" : "پرنٹ کریں / PDF محفوظ کریں"}</button></div><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));<\/script></body></html>`);
+        popup.document.close();
       });
       if (silent && prevScrollY > 0) requestAnimationFrame(() => window.scrollTo({ top: prevScrollY, behavior: "instant" }));
     }
@@ -3749,7 +3746,7 @@
         const actionBtns = isAdminUser()
           ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-edit" ${editAttr}>${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
           : "";
-        html += `<div class="record-card${hiddenCardClass}"><div class="record-card-top"><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span class="date-badge">${window.formatDDMMYYYY(item.date)}</span>${visBadgeHtml}</div>${actionBtns}</div><div class="record-title" dir="auto">${window.escHtml(item.title || "")}</div>${renderMediaBlock(item, false)}</div>`;
+        html += `<div class="record-card${hiddenCardClass}"><div class="record-card-top"><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span class="date-badge">${window.formatDDMMYYYY(item.date)}</span>${visBadgeHtml}</div>${actionBtns}</div><div class="record-title" dir="auto">${item.title || ""}</div>${renderMediaBlock(item, false)}</div>`;
       });
       area.innerHTML = html;
       bindImageFallbacks(area);
@@ -3837,7 +3834,7 @@
       let html = `<h4>${title}</h4>`;
       items.forEach((m) => {
         const actionBtns = isAdminUser() ? `<div class="card-action-btns"><button type="button" class="btn btn-sm btn-edit" data-edit-media-id="${m.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="media" data-del-id="${m.id}">${window.t("deleteBtn")}</button></div>` : "";
-        html += `<div class="record-card"><div class="record-card-top"><span class="date-badge">${window.formatDDMMYYYY(m.date || m.folder)}</span>${actionBtns}</div><div class="record-title" dir="auto">${window.escHtml(m.title || "")}</div>${renderMediaBlock(m, category === "videos")}</div>`;
+        html += `<div class="record-card"><div class="record-card-top"><span class="date-badge">${window.formatDDMMYYYY(m.date || m.folder)}</span>${actionBtns}</div><div class="record-title">${m.title || ""}</div>${renderMediaBlock(m, category === "videos")}</div>`;
       });
       area.innerHTML = html;
       bindImageFallbacks(area);
@@ -4002,6 +3999,7 @@
       area.innerHTML = `<h4>${window.t("profileTitle")}</h4><div class="entry-box"><div style="font-weight:bold; margin-bottom:8px;">${window.t("profilePhotoTitle")}</div><div class="user-header-wrap" style="margin-bottom:10px;"><img id="profilePreviewImg" class="avatar-md" src="${currentPhoto || ""}" alt="${(u.name || "").replace(/"/g, "&quot;")}" style="${currentPhoto ? "" : "display:none;"}" /><div><div><strong>${u.name}</strong></div><div style="font-size:12px; color:#475569;">${u.phone}</div></div></div><div class="field"><label for="profilePhotoInput">${window.t("lblProfilePhoto")}</label><input id="profilePhotoInput" type="file" accept="image/*" /><div id="profileCropEditor"></div></div><button type="button" id="saveProfilePhotoBtn" class="btn btn-primary">${window.t("savePhotoBtn")}</button></div><div class="entry-box"><div style="font-weight:bold; margin-bottom:8px;">${window.t("changePassTitle")}</div><div class="field"><label for="currPassInput">${window.t("lblCurrentPass")}</label><input id="currPassInput" type="password" /></div><div class="field"><label for="newPassInput">${window.t("lblNewPass")}</label><input id="newPassInput" type="password" /></div><div class="field"><label for="confirmPassInput">${window.t("lblConfirmPass")}</label><input id="confirmPassInput" type="password" /></div><button type="button" id="changePassBtn" class="btn btn-primary">${window.t("changePassBtn")}</button></div>`;
       const profileCropCtrl = createAvatarCropController("profileCropEditor", "profilePhotoInput");
       el("saveProfilePhotoBtn").addEventListener("click", async () => {
+        if (!window.appState.currentUser || window.appState.currentUser.phone !== u.phone) return window.showAdminMsg(window.t("adminOnlyActionError"), "error");
         const fileInp = el("profilePhotoInput"), file = fileInp && fileInp.files ? fileInp.files[0] : null;
         if (!file && !profileCropCtrl.hasImage()) return window.showAdminMsg(l === "en" ? "Please choose a photo first." : "براہِ کرم پہلے تصویر منتخب کریں۔", "error");
         el("saveProfilePhotoBtn").disabled = true;
@@ -4050,7 +4048,7 @@
         const snap = await getDocs(q); const list = [];
         snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0) - (a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0));
-        const itemsHtml = !list.length ? `<div class="item-box">${window.t("noComplaints")}</div>` : list.map((c) => `<div class="item-box"><div class="item-top"><strong dir="auto">${window.escHtml(c.subject || "")}</strong><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:4px;" dir="auto">${window.escHtml(c.message || "")}</div><div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div dir="auto">${c.adminReply ? window.escHtml(c.adminReply) : window.t("awaitingReply")}</div></div></div>`).join("");
+        const itemsHtml = !list.length ? `<div class="item-box">${window.t("noComplaints")}</div>` : list.map((c) => `<div class="item-box"><div class="item-top"><strong>${c.subject || ""}</strong><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:4px;">${c.message || ""}</div><div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div>${c.adminReply ? c.adminReply : window.t("awaitingReply")}</div></div></div>`).join("");
         area.innerHTML = `<div class="entry-box"><h4>${window.t("complaintSectionTitle")}</h4><div class="field"><label for="compSubject">${window.t("lblComplaintSubject")}</label><input id="compSubject" type="text" placeholder="${window.t("lblComplaintSubject")}" /></div><div class="field"><label for="compMsg">${window.t("lblComplaintMsg")}</label><textarea id="compMsg" rows="3" placeholder="${window.t("lblComplaintMsg")}"></textarea></div><button type="button" id="submitComplaintBtn" class="btn btn-primary">${window.t("submitComplaintBtn")}</button></div><h4>${window.t("myComplaintsTitle")}</h4>${itemsHtml}`;
         el("submitComplaintBtn").addEventListener("click", async () => {
           const subject = el("compSubject").value.trim(), message = el("compMsg").value.trim();
@@ -4076,11 +4074,11 @@
         const avatarHtml = mPhoto ? `<img class="avatar-sm" src="${mPhoto}" alt="${mName.replace(/"/g, "&quot;")}" />` : "";
         const hasReply = Boolean(c.adminReply && String(c.adminReply).trim());
         const replyBlock = hasReply
-          ? `<div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div dir="auto">${window.escHtml(c.adminReply)}</div></div>
+          ? `<div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div>${c.adminReply}</div></div>
              <div class="row-actions"><button type="button" class="btn btn-sm btn-edit" data-edit-reply-id="${c.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="complaints" data-del-id="${c.id}">${window.t("deleteBtn")}</button></div>`
           : `<div class="field" style="margin-top:8px;"><label>${window.t("lblAdminReply")}</label><textarea rows="2" data-reply-input="${c.id}" placeholder="${window.t("lblAdminReply")}"></textarea></div>
              <div class="row-actions"><button type="button" class="btn btn-sm btn-approve" data-save-reply="${c.id}">${window.t("saveReplyBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="complaints" data-del-id="${c.id}">${window.t("deleteBtn")}</button></div>`;
-        return `<div class="item-box"><div class="item-top"><div class="user-header-wrap">${avatarHtml}<div><div><strong>${mName}</strong> <span style="font-size:12px; color:#475569;">(${c.memberPhone || ""})</span></div><div style="font-size:12px;"><strong dir="auto">${window.escHtml(c.subject || "")}</strong></div></div></div><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:6px;" dir="auto">${window.escHtml(c.message || "")}</div>${replyBlock}</div>`;
+        return `<div class="item-box"><div class="item-top"><div class="user-header-wrap">${avatarHtml}<div><div><strong>${mName}</strong> <span style="font-size:12px; color:#475569;">(${c.memberPhone || ""})</span></div><div style="font-size:12px;"><strong>${c.subject || ""}</strong></div></div></div><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:6px;">${c.message || ""}</div>${replyBlock}</div>`;
       }).join("");
       area.querySelectorAll("[data-edit-reply-id]").forEach((btn) => {
         btn.addEventListener("click", () => {

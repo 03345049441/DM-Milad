@@ -2591,37 +2591,64 @@
       });
     }
 
+    function ensureExtension(name, ext) {
+      const cleanExt = ext.startsWith(".") ? ext : `.${ext}`;
+      const base = String(name || "document")
+        .replace(/[^A-Za-z0-9_-]/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/^_+|_+$/g, "") || "expenses_sheet";
+      return `${base}${cleanExt}`;
+    }
+
     async function downloadOrShareFile(blob, fileName, titleText) {
       if (!blob) return false;
-      const fileObj = new File([blob], fileName, { type: blob.type || "application/octet-stream" });
-      if (navigator.canShare && navigator.share && navigator.canShare({ files: [fileObj] })) {
+      const isPdf = /\.pdf$/i.test(fileName) || blob.type === "application/pdf";
+      const finalName = ensureExtension(
+        String(fileName || "").replace(/\.(pdf|png|jpg|jpeg)$/i, ""),
+        isPdf ? ".pdf" : ".png"
+      );
+      const mimeType = isPdf ? "application/pdf" : (blob.type || "image/png");
+      const typedBlob = blob.type === mimeType ? blob : new Blob([blob], { type: mimeType });
+
+      // Prefer direct browser/WebView file download first when supported so filename & extension (.pdf) are preserved
+      try {
+        const blobUrl = URL.createObjectURL(typedBlob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = finalName;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          URL.revokeObjectURL(blobUrl);
+        }, 2500);
+      } catch (e) {}
+
+      if (navigator.canShare && navigator.share) {
         try {
-          await navigator.share({ files: [fileObj], title: titleText || fileName });
-          return true;
+          const fileObj = new File([typedBlob], finalName, { type: mimeType });
+          if (navigator.canShare({ files: [fileObj] })) {
+            await navigator.share({
+              files: [fileObj],
+              title: finalName,
+              text: finalName
+            });
+            return true;
+          }
         } catch (err) {
           if (err && err.name === "AbortError") return true;
         }
       }
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        a.remove();
-        URL.revokeObjectURL(blobUrl);
-      }, 1500);
       return true;
     }
 
     window.printExpenseSheetImage = (imgSrc, titleText = "") => {
       if (!imgSrc) return;
       const isUr = (window.appState && window.appState.lang) === "ur";
-      const safeBaseName = String(titleText || "expenses_sheet")
-        .replace(/[^\w\u0600-\u06FF\s-]/g, "")
-        .trim()
-        .replace(/\s+/g, "_") || "expenses_sheet";
+      const yearMatch = String(titleText || "").match(/(19|20)\d{2}/);
+      const rawBase = yearMatch ? `expenses_${yearMatch[0]}` : "expenses_sheet";
+      const safeBaseName = ensureExtension(rawBase, ".pdf").replace(/\.pdf$/i, "");
 
       let overlay = document.getElementById("printSheetOverlay");
       if (!overlay) {

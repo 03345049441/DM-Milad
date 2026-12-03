@@ -1109,6 +1109,124 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
   </style>
 
+
+  <style id="milad-section-popup-window">
+    #sectionWindow.section-popup-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      background: rgba(7, 26, 18, 0.56);
+      backdrop-filter: blur(4px);
+      padding: 14px 12px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    #sectionWindow.section-popup-modal.open {
+      display: block !important;
+    }
+    #sectionWindow.section-popup-modal .section-popup-dialog {
+      position: relative;
+      max-width: 780px;
+      margin: 10px auto 24px;
+      background: #fffefa;
+      border: 1.5px solid #c5a15b;
+      border-top: 4px solid #14543d;
+      border-radius: 20px;
+      padding: 16px 16px 20px;
+      box-shadow: 0 22px 54px rgba(7, 26, 18, 0.34);
+      animation: sectionWinPopIn 0.16s ease-out;
+    }
+    @keyframes sectionWinPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #sectionWindow.section-popup-modal .sub-window-bar {
+      position: sticky;
+      top: -16px;
+      z-index: 40;
+      margin: -16px -16px 14px;
+      padding: 12px 16px;
+      border-radius: 18px 18px 12px 12px;
+      background: rgba(255, 254, 250, 0.98);
+      border-bottom: 1.5px solid #e2d8be;
+      box-shadow: 0 6px 16px rgba(11, 52, 40, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #sectionWindow.section-popup-modal .sub-window-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    #sectionWindow.section-popup-modal .sub-window-bar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    #sectionWindow.section-popup-modal .popup-back-btn {
+      background: #ea580c;
+      color: #ffffff;
+      border: 1.5px solid #fdba74;
+      border-radius: 9px;
+      padding: 6px 11px;
+      min-height: 36px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    #sectionWindow.section-popup-modal .popup-close-x-btn {
+      background: #b91c1c;
+      color: #ffffff;
+      border: 1.5px solid #fca5a5;
+      border-radius: 9px;
+      padding: 6px 10px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    #sectionWindow.section-popup-modal .sticky-sub-nav {
+      top: 58px !important;
+      margin-top: 0 !important;
+      z-index: 30 !important;
+    }
+    body.section-popup-open {
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      #sectionWindow.section-popup-modal {
+        padding: 8px 6px 18px;
+      }
+      #sectionWindow.section-popup-modal .section-popup-dialog {
+        margin: 4px auto 16px;
+        padding: 14px 12px 16px;
+        border-radius: 16px;
+      }
+      #sectionWindow.section-popup-modal .sub-window-bar {
+        top: -14px;
+        margin: -14px -12px 12px;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+
 </head>
 <body class="no-select">
   <div id="splashScreen" class="splash-screen" dir="rtl">
@@ -1221,13 +1339,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
       <div id="roleMenu" class="menu-grid"></div>
-      <div id="sectionWindow" style="display:none;">
-        <div class="sub-window-bar">
-          <h3 id="activeSectionTitle"></h3>
-          <button type="button" id="openAddWindowBtn" class="btn btn-sm btn-primary" style="display:none; width:auto;">Add</button>
+      <div id="sectionWindow" class="section-popup-modal" role="dialog" aria-modal="true" aria-labelledby="activeSectionTitle" style="display:none;">
+        <div class="section-popup-dialog">
+          <div class="sub-window-bar">
+            <div class="sub-window-bar-left">
+              <button type="button" id="popupSectionBackBtn" class="popup-back-btn">← Back</button>
+              <h3 id="activeSectionTitle"></h3>
+            </div>
+            <div class="sub-window-bar-right">
+              <button type="button" id="openAddWindowBtn" class="btn btn-sm btn-primary" style="display:none; width:auto;">Add</button>
+              <button type="button" id="popupSectionCloseBtn" class="popup-close-x-btn" title="Close" aria-label="Close">✕</button>
+            </div>
+          </div>
+          <div id="adminEntryArea" style="display:none;"></div>
+          <div id="contentArea"></div>
         </div>
-        <div id="adminEntryArea" style="display:none;"></div>
-        <div id="contentArea"></div>
       </div>
       <div id="adminMsg" class="msg"></div>
       <footer class="app-footer">
@@ -2989,9 +3115,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         if (matched.key === "accounts_ledger") window.appState.ledgerYear = "__ALL__";
       }
       window.appState.activeSection = matched.key;
-      el("roleMenu").style.display = "none";
-      el("sectionWindow").style.display = "block";
+      el("roleMenu").style.display = "grid";
+      const secWin = el("sectionWindow");
+      secWin.style.display = "block";
+      secWin.classList.add("open");
+      secWin.scrollTop = 0;
+      document.body.classList.add("section-popup-open");
       el("activeSectionTitle").textContent = matched.label;
+      if (el("popupSectionBackBtn")) {
+        el("popupSectionBackBtn").textContent = window.t("backNavBtn");
+      }
+      if (el("popupSectionCloseBtn")) {
+        el("popupSectionCloseBtn").title = window.t("closeBtn");
+        el("popupSectionCloseBtn").setAttribute("aria-label", window.t("closeBtn"));
+      }
+      renderMenuButtonsOnly();
       window.updatePortalHeader();
       if (!silent) window.scrollTo({ top: 0, behavior: "instant" });
       syncAddWindowVisibility(matched.key);
@@ -3024,7 +3162,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       window.appState.activeSection = null; window.appState.addWindowOpen = false; window.appState.ledgerFormOpen = false;
       window.appState.editWindowOpen = false; window.appState.editContext = null;
       window.appState.activeFundsMembersTab = null;
-      el("sectionWindow").style.display = "none";
+      const secWin = el("sectionWindow");
+      if (secWin) { secWin.classList.remove("open"); secWin.style.display = "none"; }
+      document.body.classList.remove("section-popup-open");
       el("adminEntryArea").style.display = "none"; el("adminEntryArea").innerHTML = "";
       el("contentArea").innerHTML = ""; el("roleMenu").style.display = "grid";
       window.updatePortalHeader(); window.scrollTo({ top: 0, behavior: "instant" });
@@ -3045,6 +3185,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       window.scrollTo({ top: 0, behavior: "instant" });
     });
     el("headerBackBtn").addEventListener("click", handleBackButtonClick);
+    if (el("popupSectionBackBtn")) {
+      el("popupSectionBackBtn").addEventListener("click", handleBackButtonClick);
+    }
+    if (el("popupSectionCloseBtn")) {
+      el("popupSectionCloseBtn").addEventListener("click", () => {
+        if (window.appState.currentUser) returnToMainMenu();
+      });
+    }
+    if (el("sectionWindow")) {
+      el("sectionWindow").addEventListener("click", (e) => {
+        if (e.target === el("sectionWindow") && window.appState.currentUser) {
+          handleBackButtonClick();
+        }
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && window.appState.currentUser && window.appState.activeSection) {
+        const imgMod = el("imgPreviewModal");
+        if (imgMod && imgMod.classList.contains("open")) return;
+        handleBackButtonClick();
+      }
+    });
     if (el("headerHomeBtn")) {
       el("headerHomeBtn").addEventListener("click", () => { if (window.appState.currentUser) returnToMainMenu(); });
     }
@@ -3058,7 +3220,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         openSectionWindow(window.appState.activeSection);
       } else {
         window.appState.activeSection = null; window.appState.addWindowOpen = false; window.appState.ledgerFormOpen = false;
-        menu.style.display = "grid"; el("sectionWindow").style.display = "none";
+        menu.style.display = "grid";
+        const secWin = el("sectionWindow");
+        if (secWin) { secWin.classList.remove("open"); secWin.style.display = "none"; }
+        document.body.classList.remove("section-popup-open");
         el("adminEntryArea").style.display = "none"; el("adminEntryArea").innerHTML = "";
         el("contentArea").innerHTML = ""; window.updatePortalHeader();
       }
@@ -3178,7 +3343,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       window.saveUserSession(null); window.appState.currentUser = null; window.appState.activeSection = null;
       window.appState.addWindowOpen = false; window.appState.unreadSections = {}; hideAlertBanner();
       syncHeaderBackBtn(); window.applySelectionRestriction();
-      el("portalCard").style.display = "none"; el("sectionWindow").style.display = "none"; el("roleMenu").style.display = "grid";
+      el("portalCard").style.display = "none";
+      const secWinLogout = el("sectionWindow");
+      if (secWinLogout) { secWinLogout.classList.remove("open"); secWinLogout.style.display = "none"; }
+      document.body.classList.remove("section-popup-open");
+      el("roleMenu").style.display = "grid";
       el("adminEntryArea").style.display = "none"; el("adminEntryArea").innerHTML = ""; el("contentArea").innerHTML = "";
       if (el("portalUserAvatar")) { el("portalUserAvatar").src = ""; el("portalUserAvatar").style.display = "none"; }
       el("authCard").style.display = "block"; el("loginPass").value = "";

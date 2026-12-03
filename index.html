@@ -205,6 +205,35 @@
       #printSheetOverlay { display: flex !important; position: static !important; width: 100% !important; height: auto !important; background: #fff !important; padding: 0 !important; margin: 0 !important; justify-content: center; align-items: flex-start; }
       #printSheetOverlay img { max-width: 100% !important; width: 100% !important; height: auto !important; max-height: none !important; page-break-inside: avoid; }
     }
+
+    /* Usability and responsive refinements (keeps existing screens and workflows) */
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { min-height: 100vh; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+    button, input, select, textarea { font: inherit; }
+    button, .btn, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(14,116,144,.45); outline-offset: 2px;
+    }
+    input, select, textarea { max-width: 100%; }
+    img { max-width: 100%; }
+    .card, .record-card, .item-box { overflow-wrap: anywhere; }
+    .content-img { display: block; height: auto; background: #f8fafc; }
+    .btn { min-height: 36px; touch-action: manipulation; }
+    .btn:active { transform: translateY(1px); }
+    @media (max-width: 480px) {
+      body { padding-left: 8px; padding-right: 8px; }
+      .card { padding: 12px; border-radius: 12px; }
+      .brand-hero h2 { font-size: clamp(17px, 5vw, 20px); }
+      .header-actions { gap: 6px; }
+      .header-actions .btn { white-space: normal; min-height: 40px; padding: 8px 6px; }
+      .ledger-share-bar .btn { min-width: 0; }
+      .side-by-side-wrap { -webkit-overflow-scrolling: touch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body class="no-select">
@@ -4105,5 +4134,34 @@
       window.appState.handlers.checkAlerts({ notifyNewOnly: true }).catch(() => {});
     }
   </script>
+
+<script>
+/* Performance helper: defer off-screen images, including images inserted by existing section renderers. */
+(function () {
+  'use strict';
+  function prepareImage(img) {
+    if (!(img instanceof HTMLImageElement) || img.dataset.performanceReady === '1') return;
+    img.dataset.performanceReady = '1';
+    if (!img.hasAttribute('loading')) img.loading = 'lazy';
+    if (!img.hasAttribute('decoding')) img.decoding = 'async';
+  }
+  function scan(root) {
+    if (!root) return;
+    if (root instanceof HTMLImageElement) prepareImage(root);
+    if (root.querySelectorAll) root.querySelectorAll('img').forEach(prepareImage);
+  }
+  scan(document);
+  if ('MutationObserver' in window && document.documentElement) {
+    const observer = new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        record.addedNodes.forEach(function (node) {
+          if (node.nodeType === 1) scan(node);
+        });
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>
 </body>
 </html>

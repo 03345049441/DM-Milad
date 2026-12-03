@@ -6,27 +6,28 @@
 <title>Milad Organization Dhoke Maken — Admin Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg-canvas: #f3f5f3;
+    --bg-canvas: #eef3ef;
     --bg-surface: #ffffff;
-    --bg-subtle: #f8faf8;
-    --green-dark: #0c4a2a;
-    --green-mid: #166534;
-    --green-soft: #eaf5ee;
-    --gold-border: #d9be75;
-    --gold-soft: #fbf6e6;
-    --danger-bg: #fef2f2;
-    --danger-text: #b91c1c;
+    --green-deep: #073820;
+    --green-dark: #0c4f2d;
+    --green-mid: #166e3a;
+    --green-bright: #1f8a4b;
+    --green-soft: #e7f5ec;
+    --gold-main: #d4b05a;
+    --gold-light: #f3e2b3;
+    --gold-soft: #fdf8e7;
     --danger-btn: #c53030;
-    --text-primary: #14221a;
-    --text-secondary: #5a6960;
-    --text-muted: #7c8b82;
-    --shadow-card: 0 6px 18px rgba(12, 74, 42, 0.06);
-    --shadow-header: 0 10px 24px rgba(12, 74, 42, 0.18);
-    --radius-card: 16px;
-    --radius-btn: 10px;
+    --text-primary: #112018;
+    --text-secondary: #526359;
+    --text-muted: #76877d;
+    --shadow-card: 0 8px 20px rgba(11, 79, 45, 0.07), 0 2px 6px rgba(212, 176, 90, 0.14);
+    --shadow-card-hover: 0 12px 26px rgba(11, 79, 45, 0.14), 0 4px 10px rgba(212, 176, 90, 0.24);
+    --shadow-header: 0 12px 28px rgba(7, 56, 32, 0.24);
+    --radius-card: 18px;
+    --radius-btn: 12px;
   }
 
   * {
@@ -37,7 +38,7 @@
   }
 
   body {
-    background-color: var(--bg-canvas);
+    background: radial-gradient(circle at top, #e4efe8 0%, var(--bg-canvas) 65%);
     color: var(--text-primary);
     font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', sans-serif;
     min-height: 100vh;
@@ -58,26 +59,26 @@
   .app-shell {
     width: 100%;
     max-width: 440px;
-    background: var(--bg-surface);
-    border-radius: 24px;
-    padding: 18px 16px 22px;
-    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
-    border: 1px solid rgba(20, 34, 26, 0.06);
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdfb 100%);
+    border-radius: 26px;
+    padding: 18px 16px 24px;
+    box-shadow: 0 20px 46px rgba(12, 45, 28, 0.11);
+    border: 1px solid rgba(212, 176, 90, 0.35);
   }
 
-  /* Status banner when restored from background or offline */
+  /* Subtle top restore bar (never blocks screen) */
   .state-banner {
     display: none;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     background: var(--green-soft);
-    color: var(--green-dark);
-    border: 1px solid rgba(22, 101, 52, 0.22);
+    color: var(--green-deep);
+    border: 1px solid rgba(22, 110, 58, 0.25);
     border-radius: 12px;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 7px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
     margin-bottom: 12px;
   }
 
@@ -92,22 +93,31 @@
     border-radius: 7px;
     padding: 4px 10px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     font-family: inherit;
   }
 
   /* Org Title Hero */
   .hero-card {
-    background: linear-gradient(135deg, #0b4628 0%, #166534 58%, #1f7a42 100%);
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-dark) 52%, var(--green-bright) 100%);
     color: #ffffff;
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 20px 16px;
     text-align: center;
     box-shadow: var(--shadow-header);
+    border: 1px solid rgba(243, 226, 179, 0.35);
     position: relative;
     overflow: hidden;
     margin-bottom: 16px;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 15%, rgba(243, 226, 179, 0.18), transparent 55%);
+    pointer-events: none;
   }
 
   .hero-card::after {
@@ -117,18 +127,19 @@
     height: 150px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.06);
-    top: -55px;
+    bottom: -65px;
     left: -40px;
     pointer-events: none;
   }
 
   .hero-title {
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.5;
     letter-spacing: 0.2px;
     position: relative;
     z-index: 1;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   }
 
   /* Admin Profile Row */
@@ -136,16 +147,21 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 4px 4px 14px;
+    padding: 8px 10px;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, rgba(253, 248, 231, 0.65) 0%, rgba(231, 245, 236, 0.55) 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(212, 176, 90, 0.35);
   }
 
   .avatar-wrap {
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
-    padding: 2px;
-    background: linear-gradient(135deg, var(--gold-border), var(--green-mid));
+    padding: 2.5px;
+    background: linear-gradient(135deg, var(--gold-main), var(--green-mid));
     flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(12, 79, 45, 0.16);
   }
 
   .avatar-wrap img {
@@ -166,14 +182,14 @@
 
   .admin-role {
     font-size: 16px;
-    font-weight: 700;
-    color: var(--text-primary);
+    font-weight: 800;
+    color: var(--green-deep);
     line-height: 1.4;
   }
 
   .admin-contact {
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-secondary);
     direction: ltr;
     text-align: inherit;
@@ -185,14 +201,14 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     padding-bottom: 16px;
-    border-bottom: 1px solid #edf1ee;
+    border-bottom: 1px dashed rgba(212, 176, 90, 0.55);
     margin-bottom: 16px;
   }
 
   .util-btn {
     border: none;
     border-radius: var(--radius-btn);
-    height: 40px;
+    height: 42px;
     padding: 0 10px;
     font-size: 13px;
     font-weight: 700;
@@ -203,7 +219,7 @@
     justify-content: center;
     gap: 6px;
     cursor: pointer;
-    transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
   }
 
   .util-btn:active {
@@ -211,18 +227,18 @@
   }
 
   .util-btn.refresh {
-    background: linear-gradient(180deg, #176b38 0%, #11532b 100%);
-    box-shadow: 0 4px 10px rgba(17, 83, 43, 0.22);
+    background: linear-gradient(180deg, #1b7d42 0%, #10572c 100%);
+    box-shadow: 0 5px 12px rgba(16, 87, 44, 0.25);
   }
 
   .util-btn.lang {
-    background: linear-gradient(180deg, #3f5347 0%, #2d3d34 100%);
-    box-shadow: 0 4px 10px rgba(45, 61, 52, 0.2);
+    background: linear-gradient(180deg, #43594c 0%, #2c3c33 100%);
+    box-shadow: 0 5px 12px rgba(44, 60, 51, 0.22);
   }
 
   .util-btn.logout {
-    background: linear-gradient(180deg, #d13838 0%, #ab2424 100%);
-    box-shadow: 0 4px 10px rgba(171, 36, 36, 0.22);
+    background: linear-gradient(180deg, #d83b3b 0%, #a92121 100%);
+    box-shadow: 0 5px 12px rgba(169, 33, 33, 0.25);
   }
 
   .spinning svg {
@@ -242,25 +258,26 @@
   }
 
   .menu-btn {
-    height: 76px;
+    height: 78px;
     width: 100%;
-    background: linear-gradient(180deg, #ffffff 0%, #fcfdfb 100%);
-    border: 1.5px solid var(--gold-border);
+    background: linear-gradient(145deg, #ffffff 0%, #fffdf7 68%, #f4faf6 100%);
+    border: 1.5px solid var(--gold-main);
     border-radius: var(--radius-card);
     padding: 10px 12px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
     text-align: start;
     cursor: pointer;
     box-shadow: var(--shadow-card);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    position: relative;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
 
   .menu-btn:hover {
     border-color: var(--green-mid);
-    box-shadow: 0 8px 20px rgba(12, 74, 42, 0.11);
-    background: linear-gradient(180deg, #ffffff 0%, #f5fbf7 100%);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-1px);
   }
 
   .menu-btn:active {
@@ -270,19 +287,21 @@
   .menu-btn.full-span {
     grid-column: 1 / -1;
     justify-content: center;
+    background: linear-gradient(135deg, #fdf8e7 0%, #ffffff 55%, #eaf6ee 100%);
   }
 
   .icon-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: var(--gold-soft);
-    border: 1px solid rgba(217, 190, 117, 0.55);
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--gold-soft) 0%, #f7ebd0 100%);
+    border: 1px solid rgba(212, 176, 90, 0.75);
     color: var(--green-dark);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .menu-label {
@@ -301,11 +320,69 @@
     line-height: 1.65;
   }
 
+  /* Active Section Workspace Panel (Replaces blocking modal) */
+  .workspace-panel {
+    display: none;
+    margin-top: 16px;
+    background: linear-gradient(180deg, #f8fcf9 0%, #ffffff 100%);
+    border: 1.5px solid var(--green-mid);
+    border-radius: 18px;
+    padding: 14px 15px;
+    box-shadow: 0 10px 24px rgba(12, 79, 45, 0.12);
+    animation: fadeSlideIn 0.2s ease;
+  }
+
+  .workspace-panel.open {
+    display: block;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .workspace-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2ece6;
+  }
+
+  .workspace-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--green-deep);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .workspace-close {
+    border: none;
+    background: #eaf2ed;
+    color: var(--green-deep);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .workspace-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
   /* Footer */
   .footer-note {
     margin-top: 22px;
     padding-top: 14px;
-    border-top: 1px solid #edf1ee;
+    border-top: 1px dashed rgba(212, 176, 90, 0.55);
     text-align: center;
     font-size: 12px;
     color: var(--text-muted);
@@ -315,35 +392,36 @@
   .footer-note strong {
     display: block;
     font-size: 13px;
-    font-weight: 700;
-    color: var(--text-secondary);
+    font-weight: 800;
+    color: var(--green-dark);
     margin-top: 2px;
   }
 
   .footer-phone {
     direction: ltr;
     display: inline-block;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-secondary);
   }
 
-  /* Modal & Toast for interactive feedback */
+  /* Toast */
   .toast {
     position: fixed;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: var(--green-dark);
+    background: var(--green-deep);
     color: #fff;
     padding: 10px 16px;
     border-radius: 999px;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 700;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
     z-index: 50;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(243, 226, 179, 0.35);
   }
 
   .toast.show {
@@ -351,10 +429,11 @@
     transform: translateX(-50%) translateY(0);
   }
 
+  /* Logout Confirmation Modal Only */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.45);
+    background: rgba(12, 32, 22, 0.45);
     display: none;
     align-items: center;
     justify-content: center;
@@ -368,18 +447,18 @@
 
   .modal-card {
     width: 100%;
-    max-width: 380px;
+    max-width: 370px;
     background: #fff;
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 18px;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(217, 190, 117, 0.6);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+    border: 1.5px solid var(--gold-main);
   }
 
   .modal-title {
     font-size: 16px;
-    font-weight: 700;
-    color: var(--green-dark);
+    font-weight: 800;
+    color: var(--green-deep);
     margin-bottom: 8px;
   }
 
@@ -398,7 +477,7 @@
 
   .modal-btn {
     border: none;
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 8px 14px;
     font-size: 13px;
     font-weight: 700;
@@ -406,31 +485,28 @@
     cursor: pointer;
   }
 
-  .modal-btn.primary {
-    background: var(--green-mid);
-    color: #fff;
-  }
-
   .modal-btn.secondary {
     background: #eef2ef;
     color: var(--text-primary);
+  }
+
+  .modal-btn.danger {
+    background: var(--danger-btn);
+    color: #fff;
   }
 </style>
 </head>
 <body class="lang-ur">
   <main class="app-shell" id="appShell">
-    <!-- Session / Background Restore Banner -->
     <div class="state-banner" id="restoreBanner" role="status">
       <span id="restoreText">سیشن محفوظ حالت سے بحال ہو گیا ہے</span>
       <button type="button" id="dismissBannerBtn" onclick="dismissRestoreBanner()">ٹھیک ہے</button>
     </div>
 
-    <!-- Organization Title -->
     <header class="hero-card">
       <h1 class="hero-title" id="orgTitle">Milad Organization Dhoke Maken</h1>
     </header>
 
-    <!-- Admin Identity -->
     <section class="profile-row" aria-label="Admin Profile">
       <div class="avatar-wrap">
         <img
@@ -445,7 +521,6 @@
       </div>
     </section>
 
-    <!-- Top Action Buttons -->
     <nav class="utility-bar" aria-label="Quick Actions">
       <button type="button" class="util-btn refresh" id="refreshBtn" onclick="handleRefresh()">
         <span id="refreshIcon">
@@ -468,10 +543,17 @@
       </button>
     </nav>
 
-    <!-- Main Navigation Grid (All Equal Height) -->
     <section class="menu-grid" id="menuGrid" aria-label="Main Menu"></section>
 
-    <!-- Footer -->
+    <!-- Inline Section Panel (Non-blocking, keeps grid clear) -->
+    <section class="workspace-panel" id="workspacePanel" aria-live="polite">
+      <div class="workspace-header">
+        <h2 class="workspace-title" id="workspaceTitle"></h2>
+        <button type="button" class="workspace-close" id="workspaceCloseBtn" onclick="closeWorkspace()">بند کریں</button>
+      </div>
+      <p class="workspace-desc" id="workspaceDesc"></p>
+    </section>
+
     <footer class="footer-note">
       <span id="poweredByLabel">Powered by</span>
       <strong>Qasim Nawaz</strong>
@@ -479,83 +561,99 @@
     </footer>
   </main>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
-  <!-- Section / Logout Modal -->
-  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
     <div class="modal-card">
-      <h2 class="modal-title" id="modalTitle"></h2>
-      <p class="modal-body" id="modalBody"></p>
-      <div class="modal-actions" id="modalActions">
-        <button type="button" class="modal-btn primary" id="modalCloseBtn" onclick="closeModal()">بند کریں</button>
-      </div>
+      <h2 class="modal-title" id="logoutModalTitle"></h2>
+      <p class="modal-body" id="logoutModalBody"></p>
+      <div class="modal-actions" id="logoutModalActions"></div>
     </div>
   </div>
 
 <script>
 (function () {
-  const STORAGE_KEY = "milad_org_admin_state_v1";
+  const STORAGE_KEY = "milad_org_admin_state_v2";
 
   const MENU_ITEMS = [
     {
       id: "members",
       en: "Members Detail",
       ur: "اراکین کی تفصیل",
+      descUr: "تنظیم کے رجسٹرڈ اراکین کی فہرست، ماہانہ چندہ اور تفصیلات یہاں منسلک ہوں گی۔",
+      descEn: "Registered members directory, monthly contribution status, and details connect here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
     },
     {
       id: "income_expense",
       en: "Income & Expense",
       ur: "آمدن و اخراجات",
+      descUr: "کل آمدن، اخراجات اور موجودہ بیلنس کا خلاصہ یہاں دکھایا جائے گا۔",
+      descEn: "Total income, expenses summary, and current balance overview appear here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`
     },
     {
       id: "expenses",
       en: "Expenses Detail",
       ur: "اخراجات کی تفصیل",
+      descUr: "تمام اخراجات کے ریکارڈ، تاریخ اور واؤچر کی تفصیلات یہاں دیکھی جا سکیں گی۔",
+      descEn: "Itemized expense entries, dates, and records are managed here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`
     },
     {
       id: "langar",
       en: "Langar Details",
       ur: "لنگر کی تفصیلات",
+      descUr: "محافل اور پروگرامز کے لنگر کا حساب اور تفصیلات یہاں محفوظ ہوں گی۔",
+      descEn: "Langar distribution records and event food details appear here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18a7 7 0 0 1-18 0Z"/><path d="M12 6v3"/><path d="M8 7v1.5"/><path d="M16 7v1.5"/></svg>`
     },
     {
       id: "approvals",
       en: "Pending Approvals",
       ur: "زیر التواء منظوری",
+      descUr: "نئی درخواستوں اور زیر التواء منظوریوں کا ریکارڈ یہاں نظر آئے گا۔",
+      descEn: "Pending member or entry approval requests are reviewed here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`
     },
     {
       id: "photos",
       en: "Photos",
       ur: "تصاویر",
+      descUr: "تنظیم کی تقریبات اور سرگرمیوں کی تصاویر یہاں منظم ہوں گی۔",
+      descEn: "Organization event photos and gallery albums appear here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`
     },
     {
       id: "videos",
       en: "Videos",
       ur: "ویڈیوز",
+      descUr: "محافل اور پروگرامز کی ویڈیوز یہاں دیکھی جا سکیں گی۔",
+      descEn: "Recorded mahafil and program videos appear here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`
     },
     {
       id: "mahafil",
       en: "Mahafil",
       ur: "محافل",
+      descUr: "منعقد ہونے والی محافل کا شیڈول اور تفصیلات یہاں ہوں گی۔",
+      descEn: "Scheduled mahafil events and details appear here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M5 10v8"/><path d="M9 10v8"/><path d="M15 10v8"/><path d="M19 10v8"/><path d="M2 20h20"/><path d="M12 3 2 10h20L12 3Z"/></svg>`
     },
     {
       id: "information",
       en: "Information",
       ur: "معلومات",
+      descUr: "تنظیم کے قواعد، اعلانات اور اہم معلومات یہاں دستیاب ہوں گی۔",
+      descEn: "Organization guidelines, announcements, and info appear here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`
     },
     {
       id: "complaints",
       en: "Complaints",
       ur: "شکایات",
+      descUr: "موصول ہونے والی شکایات اور تجاویز کا ریکارڈ یہاں دیکھا جا سکے گا۔",
+      descEn: "Submitted complaints and feedback items appear here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`
     },
     {
@@ -563,6 +661,8 @@
       en: "Profile",
       ur: "پروفائل",
       fullSpan: true,
+      descUr: "ایڈمن پروفائل، رابطہ نمبر اور سیشن کی ترتیبات یہاں دیکھی جا سکیں گی۔",
+      descEn: "Admin profile details, contact number, and session settings appear here.",
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
     }
   ];
@@ -577,17 +677,15 @@
       langToggle: "English",
       logout: "لاگ آؤٹ",
       poweredBy: "تیار کردہ",
-      restored: "ایپ بیک گراؤنڈ سے محفوظ حالت میں بحال ہو گئی ہے",
+      restored: "سیشن محفوظ حالت میں بحال ہو گیا ہے",
       dismiss: "ٹھیک ہے",
+      closePanel: "بند کریں",
       refreshedToast: "ڈیٹا کامیابی سے ریفریش ہو گیا",
-      sectionOpenedTitle: "سیکشن منتخب کیا گیا",
-      sectionOpenedBody: (label) => `"${label}" سیکشن کھل رہا ہے۔ آپ کا سیشن اور ڈیٹا محفوظ ہے۔`,
-      closeBtn: "بند کریں",
       logoutTitle: "لاگ آؤٹ کی تصدیق",
       logoutBody: "کیا آپ واقعی ایڈمن اکاؤنٹ سے لاگ آؤٹ کرنا چاہتے ہیں؟",
       cancelBtn: "منسوخ",
       confirmLogout: "لاگ آؤٹ کریں",
-      loggedOutToast: "آپ لاگ آؤٹ ہو گئے ہیں۔ سیشن دوبارہ شروع کر دیا گیا ہے۔"
+      loggedOutToast: "سیشن محفوظ طریقے سے تازہ کر دیا گیا ہے۔"
     },
     en: {
       dir: "ltr",
@@ -598,17 +696,15 @@
       langToggle: "اردو",
       logout: "Logout",
       poweredBy: "Powered by",
-      restored: "Session restored safely after returning to app",
+      restored: "Session restored safely in background",
       dismiss: "OK",
+      closePanel: "Close",
       refreshedToast: "Data refreshed successfully",
-      sectionOpenedTitle: "Section Selected",
-      sectionOpenedBody: (label) => `Opening "${label}". Your active session state is safely preserved.`,
-      closeBtn: "Close",
       logoutTitle: "Confirm Logout",
       logoutBody: "Are you sure you want to log out of the Admin account?",
       cancelBtn: "Cancel",
       confirmLogout: "Logout",
-      loggedOutToast: "Logged out safely. Fresh session initialized."
+      loggedOutToast: "Session refreshed safely."
     }
   };
 
@@ -628,15 +724,12 @@
       const payload = JSON.stringify(stateObj);
       localStorage.setItem(STORAGE_KEY, payload);
       sessionStorage.setItem(STORAGE_KEY, payload);
-    } catch (_) {
-      // Ignore storage quota or private-mode errors safely
-    }
+    } catch (_) {}
   }
 
   let appState = safeReadStorage() || {
     lang: "en",
-    isAuthenticated: true,
-    lastSync: Date.now(),
+    activeSection: null,
     wasBackgrounded: false
   };
 
@@ -655,6 +748,29 @@
         </button>
       `;
     }).join("");
+  }
+
+  function renderWorkspace() {
+    const panel = document.getElementById("workspacePanel");
+    if (!panel) return;
+    const lang = appState.lang === "ur" ? "ur" : "en";
+    const t = UI_STRINGS[lang];
+    document.getElementById("workspaceCloseBtn").textContent = t.closePanel;
+
+    if (!appState.activeSection) {
+      panel.classList.remove("open");
+      return;
+    }
+
+    const found = MENU_ITEMS.find((m) => m.id === appState.activeSection);
+    if (!found) {
+      panel.classList.remove("open");
+      return;
+    }
+
+    document.getElementById("workspaceTitle").innerHTML = `${found.icon}<span>${lang === "ur" ? found.ur : found.en}</span>`;
+    document.getElementById("workspaceDesc").textContent = lang === "ur" ? found.descUr : found.descEn;
+    panel.classList.add("open");
   }
 
   function applyLanguage() {
@@ -676,6 +792,7 @@
     document.getElementById("dismissBannerBtn").textContent = t.dismiss;
 
     renderMenu();
+    renderWorkspace();
     safeWriteStorage(appState);
   }
 
@@ -687,7 +804,7 @@
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => {
       toast.classList.remove("show");
-    }, 2400);
+    }, 2200);
   }
 
   window.toggleLanguage = function () {
@@ -699,52 +816,51 @@
     const iconEl = document.getElementById("refreshIcon");
     const t = UI_STRINGS[appState.lang === "ur" ? "ur" : "en"];
     if (iconEl) iconEl.classList.add("spinning");
-    appState.lastSync = Date.now();
     safeWriteStorage(appState);
     setTimeout(() => {
       if (iconEl) iconEl.classList.remove("spinning");
       showToast(t.refreshedToast);
-    }, 550);
+    }, 500);
   };
 
   window.handleMenuClick = function (sectionId) {
-    const lang = appState.lang === "ur" ? "ur" : "en";
-    const t = UI_STRINGS[lang];
-    const found = MENU_ITEMS.find((m) => m.id === sectionId);
-    const label = found ? (lang === "ur" ? found.ur : found.en) : sectionId;
+    appState.activeSection = sectionId;
+    safeWriteStorage(appState);
+    renderWorkspace();
+    const panel = document.getElementById("workspacePanel");
+    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
 
-    document.getElementById("modalTitle").textContent = t.sectionOpenedTitle;
-    document.getElementById("modalBody").textContent = t.sectionOpenedBody(label);
-    document.getElementById("modalActions").innerHTML = `
-      <button type="button" class="modal-btn primary" onclick="closeModal()">${t.closeBtn}</button>
-    `;
-    document.getElementById("infoModal").classList.add("open");
+  window.closeWorkspace = function () {
+    appState.activeSection = null;
+    safeWriteStorage(appState);
+    renderWorkspace();
   };
 
   window.openLogoutModal = function () {
     const lang = appState.lang === "ur" ? "ur" : "en";
     const t = UI_STRINGS[lang];
-    document.getElementById("modalTitle").textContent = t.logoutTitle;
-    document.getElementById("modalBody").textContent = t.logoutBody;
-    document.getElementById("modalActions").innerHTML = `
-      <button type="button" class="modal-btn secondary" onclick="closeModal()">${t.cancelBtn}</button>
-      <button type="button" class="modal-btn primary" style="background:var(--danger-btn)" onclick="confirmLogout()">${t.confirmLogout}</button>
+    document.getElementById("logoutModalTitle").textContent = t.logoutTitle;
+    document.getElementById("logoutModalBody").textContent = t.logoutBody;
+    document.getElementById("logoutModalActions").innerHTML = `
+      <button type="button" class="modal-btn secondary" onclick="closeLogoutModal()">${t.cancelBtn}</button>
+      <button type="button" class="modal-btn danger" onclick="confirmLogout()">${t.confirmLogout}</button>
     `;
-    document.getElementById("infoModal").classList.add("open");
+    document.getElementById("logoutModal").classList.add("open");
+  };
+
+  window.closeLogoutModal = function () {
+    document.getElementById("logoutModal").classList.remove("open");
   };
 
   window.confirmLogout = function () {
     const lang = appState.lang === "ur" ? "ur" : "en";
     const t = UI_STRINGS[lang];
-    appState.isAuthenticated = true;
-    appState.lastSync = Date.now();
+    appState.activeSection = null;
     safeWriteStorage(appState);
-    closeModal();
+    closeLogoutModal();
+    renderWorkspace();
     showToast(t.loggedOutToast);
-  };
-
-  window.closeModal = function () {
-    document.getElementById("infoModal").classList.remove("open");
   };
 
   window.dismissRestoreBanner = function () {
@@ -753,14 +869,13 @@
     document.getElementById("restoreBanner").classList.remove("visible");
   };
 
-  // Resilience against switching to another app and returning
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       appState.wasBackgrounded = true;
       safeWriteStorage(appState);
     } else if (appState.wasBackgrounded) {
       const latest = safeReadStorage();
-      if (latest) appState = { ...appState, ...latest, isAuthenticated: true };
+      if (latest) appState = { ...appState, ...latest };
       applyLanguage();
       document.getElementById("restoreBanner").classList.add("visible");
     }
@@ -769,7 +884,7 @@
   window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
       const latest = safeReadStorage();
-      if (latest) appState = { ...appState, ...latest, isAuthenticated: true };
+      if (latest) appState = { ...appState, ...latest };
       applyLanguage();
     }
   });
@@ -780,7 +895,6 @@
     applyLanguage();
   });
 
-  // Initial mount
   applyLanguage();
 })();
 </script>

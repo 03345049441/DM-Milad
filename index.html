@@ -199,6 +199,12 @@
     .ledger-share-bar .btn { flex: 1; min-width: 170px; text-align: center; }
     .cell-edit-btn { background: none; border: none; color: #0369a1; cursor: pointer; padding: 2px 5px; font-size: 11px; font-weight: 800; }
     .cell-del-btn { background: none; border: none; color: #b91c1c; cursor: pointer; padding: 2px 5px; font-size: 11px; font-weight: 800; }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body.print-single-image-mode > *:not(#printSheetOverlay) { display: none !important; }
+      #printSheetOverlay { display: flex !important; position: static !important; width: 100% !important; height: auto !important; background: #fff !important; padding: 0 !important; margin: 0 !important; justify-content: center; align-items: flex-start; }
+      #printSheetOverlay img { max-width: 100% !important; width: 100% !important; height: auto !important; max-height: none !important; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body class="no-select">
@@ -338,6 +344,7 @@
         <button type="button" id="modalZoomInBtn" class="btn btn-sm btn-secondary">Zoom +</button>
         <button type="button" id="modalZoomOutBtn" class="btn btn-sm btn-secondary">Zoom -</button>
         <button type="button" id="modalZoomResetBtn" class="btn btn-sm btn-secondary">100%</button>
+        <button type="button" id="modalPrintBtn" class="btn btn-sm btn-edit" style="display:none;">Print</button>
         <button type="button" id="modalDirectSaveBtn" class="btn btn-sm btn-approve" style="display:none;">Save / Share</button>
         <button type="button" id="modalOpenBlobBtn" class="btn btn-sm btn-edit" style="display:none;">Open Image</button>
         <button type="button" id="closeImgModalBtn" class="btn btn-sm btn-danger">Close</button>
@@ -2374,6 +2381,11 @@
       if (!imgModal) return;
       resetImageViewerState();
       if (imgModalTag) imgModalTag.src = "";
+      const printBtn = el("modalPrintBtn");
+      if (printBtn) {
+        printBtn.style.display = "none";
+        printBtn.onclick = null;
+      }
       const directSaveBtn = el("modalDirectSaveBtn");
       if (directSaveBtn) {
         directSaveBtn.style.display = "none";
@@ -2445,12 +2457,57 @@
     }
     if (closeImgModalBtn) closeImgModalBtn.addEventListener("click", closeImageModal);
     if (imgModal) imgModal.addEventListener("click", (e) => { if (e.target === imgModal) closeImageModal(); });
+    window.printExpenseSheetImage = (imgSrc, titleText = "") => {
+      if (!imgSrc) return;
+      const isUr = (window.appState && window.appState.lang) === "ur";
+      let overlay = document.getElementById("printSheetOverlay");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "printSheetOverlay";
+        overlay.style.cssText = "display:none; position:fixed; inset:0; z-index:20000; background:#ffffff; flex-direction:column; align-items:center; justify-content:flex-start; padding:12px; overflow:auto;";
+        document.body.appendChild(overlay);
+      }
+      overlay.innerHTML = `
+        <div style="width:100%; max-width:1100px; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; padding:8px 12px; background:#f1f5f9; border-radius:8px; border:1px solid #cbd5e1;">
+          <strong style="font-size:14px; color:#0f172a;">${titleText || (isUr ? "اخراجات کا پرنٹ" : "Expense Print")}</strong>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="runSheetPrintNowBtn" class="btn btn-sm btn-approve">${isUr ? "پرنٹ / PDF" : "Print / PDF"}</button>
+            <button type="button" id="closeSheetPrintOverlayBtn" class="btn btn-sm btn-danger">${window.t("closeBtn")}</button>
+          </div>
+        </div>
+        <img src="${imgSrc}" alt="${(titleText || "").replace(/"/g, "&quot;")}" style="width:100%; max-width:1100px; height:auto; border:1px solid #000;" />`;
+      overlay.style.display = "flex";
+      const runPrintAction = () => {
+        document.body.classList.add("print-single-image-mode");
+        setTimeout(() => {
+          try { window.print(); } catch (e) {}
+          setTimeout(() => { document.body.classList.remove("print-single-image-mode"); }, 600);
+        }, 120);
+      };
+      const closeOverlayAction = () => {
+        document.body.classList.remove("print-single-image-mode");
+        overlay.style.display = "none";
+        overlay.innerHTML = "";
+      };
+      const runBtn = overlay.querySelector("#runSheetPrintNowBtn");
+      const clsBtn = overlay.querySelector("#closeSheetPrintOverlayBtn");
+      if (runBtn) runBtn.addEventListener("click", runPrintAction);
+      if (clsBtn) clsBtn.addEventListener("click", closeOverlayAction);
+      runPrintAction();
+    };
     document.addEventListener("click", (e) => {
       const clickedImg = e.target.closest("img");
       if (!clickedImg || clickedImg.id === "imgPreviewTag" || clickedImg.hasAttribute("data-crop-img") || !clickedImg.src) return;
       if (imgModal && imgModalTag) {
         resetImageViewerState(); imgModalTag.src = clickedImg.src;
         if (imgModalTitle) imgModalTitle.textContent = clickedImg.alt || "";
+        const printBtn = el("modalPrintBtn");
+        if (printBtn) {
+          const canShowPrint = typeof window.isAdminUser === "function" && window.isAdminUser();
+          printBtn.textContent = (window.appState && window.appState.lang === "ur") ? "پرنٹ" : "Print";
+          printBtn.style.display = canShowPrint ? "inline-block" : "none";
+          printBtn.onclick = canShowPrint ? () => window.printExpenseSheetImage(clickedImg.src, clickedImg.alt || "") : null;
+        }
         imgModal.classList.add("open");
       }
     });
@@ -3224,8 +3281,9 @@
           const yrLabel = item.year || "";
           const tableTitle = l === "en" ? (item.titleEn || `Expenses of Year ${yrLabel}`) : (item.title || `سال ${yrLabel}ء کے اخراجات`);
           const tableImgSrc = generateExpenseTableImageDataUrl(item, l);
+          const printLabel = l === "en" ? "Print" : "پرنٹ";
           const cardActions = isAdminUser()
-            ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
+            ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-edit" data-print-exp-id="${item.id}">${printLabel}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
             : "";
           html += `
             <div class="record-card${hiddenCardClass}">
@@ -3237,7 +3295,7 @@
                 ${cardActions}
               </div>
               <div class="record-title" dir="auto">${tableTitle}</div>
-              <img class="content-img" data-img-item src="${tableImgSrc}" alt="${tableTitle.replace(/"/g, "&quot;")}" style="border:2px solid #0f172a; border-radius:6px; max-height:none; width:100%; cursor:zoom-in;" />
+              <img class="content-img" data-img-item data-exp-sheet-img="${item.id}" src="${tableImgSrc}" alt="${tableTitle.replace(/"/g, "&quot;")}" style="border:2px solid #0f172a; border-radius:6px; max-height:none; width:100%; cursor:zoom-in;" />
             </div>`;
           return;
         }
@@ -3252,6 +3310,17 @@
       bindImageFallbacks(area);
       bindMediaEditButtons(area, colName, items, false, () => renderImageList(area, colName, title));
       if (colName === "expenses" && isAdminUser()) {
+        area.querySelectorAll("[data-print-exp-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const expId = btn.dataset.printExpId;
+            const cardEl = btn.closest(".record-card");
+            const imgEl = cardEl ? cardEl.querySelector("img[data-exp-sheet-img]") : null;
+            const titleEl = cardEl ? cardEl.querySelector(".record-title") : null;
+            if (imgEl && imgEl.src && typeof window.printExpenseSheetImage === "function") {
+              window.printExpenseSheetImage(imgEl.src, (titleEl && titleEl.textContent) || expId || "");
+            }
+          });
+        });
         area.querySelectorAll("[data-toggle-vis-id]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const docId = btn.dataset.toggleVisId;

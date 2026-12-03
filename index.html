@@ -1,10 +1,7 @@
 <!DOCTYPE html>
-<!-- Refined build: admin access alignment, responsive polish, session expiry and image efficiency. -->
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#15803d" />
-  <meta name="description" content="Milad Organization Dhoke Maken management portal" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>میلاد کمیٹی ڈھوک میکن | Milad Organization Dhoke Maken</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -202,32 +199,11 @@
     .ledger-share-bar .btn { flex: 1; min-width: 170px; text-align: center; }
     .cell-edit-btn { background: none; border: none; color: #0369a1; cursor: pointer; padding: 2px 5px; font-size: 11px; font-weight: 800; }
     .cell-del-btn { background: none; border: none; color: #b91c1c; cursor: pointer; padding: 2px 5px; font-size: 11px; font-weight: 800; }
-
-    /* Refinement layer: responsive layout, accessibility and smoother interactions */
-    :root { color-scheme: light; --brand:#15803d; --brand-dark:#14532d; --surface:#ffffff; --page:#f4f7f5; }
-    body { background: radial-gradient(circle at top right, #e8f5ec 0, #f4f7f5 42%, #eef3f0 100%); }
-    .card { border: 1px solid rgba(21,128,61,.09); box-shadow: 0 5px 22px rgba(15,23,42,.065); }
-    .brand-hero { background: linear-gradient(135deg,#f0fdf4 0%,#e3f4e8 100%); border-color:#bbdfc5; border-bottom-color:#15803d; }
-    button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid rgba(21,128,61,.24); outline-offset:2px; }
-    .btn, .tab-btn, .menu-btn { transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease; }
-    .btn:active, .tab-btn:active, .menu-btn:active { transform: translateY(1px) scale(.99); }
-    input, select, textarea { min-height:42px; }
-    img { max-width:100%; }
-    .table-wrap { max-width:100%; -webkit-overflow-scrolling:touch; }
-    @media (min-width: 760px) {
-      body { padding:22px 18px 36px; }
-      .container { max-width:860px; }
-      .card { padding:20px; border-radius:18px; }
-      .sticky-header-zone { margin:-20px -20px 16px; padding:17px 20px 12px; }
-      .brand-hero h2 { font-size:23px; }
-    }
-    @media (max-width: 380px) {
-      body { padding:8px 7px 22px; }
-      .card { padding:11px; border-radius:12px; }
-      .sticky-header-zone { margin:-11px -11px 12px; padding:10px 11px 8px; }
-      .header-actions .btn { font-size:11px; padding:8px 5px; }
-      .brand-hero h2 { font-size:17px; }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body.print-single-image-mode > *:not(#printSheetOverlay) { display: none !important; }
+      #printSheetOverlay { display: flex !important; position: static !important; width: 100% !important; height: auto !important; background: #fff !important; padding: 0 !important; margin: 0 !important; justify-content: center; align-items: flex-start; }
+      #printSheetOverlay img { max-width: 100% !important; width: 100% !important; height: auto !important; max-height: none !important; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -368,6 +344,7 @@
         <button type="button" id="modalZoomInBtn" class="btn btn-sm btn-secondary">Zoom +</button>
         <button type="button" id="modalZoomOutBtn" class="btn btn-sm btn-secondary">Zoom -</button>
         <button type="button" id="modalZoomResetBtn" class="btn btn-sm btn-secondary">100%</button>
+        <button type="button" id="modalPrintBtn" class="btn btn-sm btn-edit" style="display:none;">Print</button>
         <button type="button" id="modalDirectSaveBtn" class="btn btn-sm btn-approve" style="display:none;">Save / Share</button>
         <button type="button" id="modalOpenBlobBtn" class="btn btn-sm btn-edit" style="display:none;">Open Image</button>
         <button type="button" id="closeImgModalBtn" class="btn btn-sm btn-danger">Close</button>
@@ -438,7 +415,7 @@
     const ADMIN_PASS_OVERRIDE_KEY = "dm_milad_admin_pass_v1";
     const ADMIN_PHOTO_CACHE_KEY = "dm_milad_admin_photo_v1";
     const SEEN_ALERTS_PREFIX = "dm_milad_seen_alerts_v1_";
-    const AUTO_REFRESH_MS = 90000;
+    const AUTO_REFRESH_MS = 60000;
     const ADD_CAPABLE_SECTIONS = ["expenses", "langar", "photos", "videos", "mahafil", "information"];
     const FUND_PURPOSES = [
       { id: "monthly", ur: "ماہانہ فنڈ", en: "Monthly Fund" },
@@ -468,7 +445,7 @@
         appHeading: "میلاد کمیٹی ڈھوک میکن", toggleBtn: "English", refreshBtn: "ریفریش", addBtn: "+ ایڈ کریں", backNavBtn: "← واپس", openAlertBtn: "دیکھیں", refreshedMsg: "ڈیٹا ریفریش ہو گیا۔",
         tabLogin: "لاگ ان", tabRegister: "نیا اکاؤنٹ", loginPhone: "فون نمبر", loginPass: "پاس ورڈ", lblSelectAccountRole: "اکاؤنٹ منتخب کریں", loginBtn: "لاگ ان کریں",
         regName: "پورا نام", regPhone: "فون نمبر", regPass: "پاس ورڈ", regConfirmPass: "پاس ورڈ کی تصدیق (دوبارہ لکھیں)", regRole: "اکاؤنٹ کی قسم", regPhoto: "پروفائل تصویر (اختیاری)",
-        roleSelect: "منتخب کریں", rolePublic: "عام عوام", roleMgmt: "ایڈمن (منظوری درکار)", roleAbroad: "بیرونِ ملک (ایڈمن منظوری درکار)", registerBtn: "اکاؤنٹ بنائیں", logoutBtn: "لاگ آؤٹ", loading: "لوڈ ہو رہا ہے...",
+        roleSelect: "منتخب کریں", rolePublic: "عام عوام", roleMgmt: "انتظامیہ (ایڈمن منظوری درکار)", roleAbroad: "بیرونِ ملک (ایڈمن منظوری درکار)", registerBtn: "اکاؤنٹ بنائیں", logoutBtn: "لاگ آؤٹ", loading: "لوڈ ہو رہا ہے...",
         secPhotos: "تصاویر", secVideos: "ویڈیوز", secFunds: "فنڈز کی تفصیل", secExpenses: "اخراجات کی تفصیل", secAccountsLedger: "آمدن و اخراجات کا حساب", accountsLedgerTitle: "آمدن و اخراجات کا سالانہ حساب",
         currentBalanceLabel: "موجودہ بقایا رقم", allYearsOption: "تمام سال (مجموعی)", totalIncomeLabel: "کل آمدن", totalExpenseLabel: "کل اخراجات", selectLedgerYear: "سال منتخب کریں:", addIncomeEntryBtn: "+ آمدن لکھیں", addExpenseEntryBtn: "+ اخراجات لکھیں",
         tabIncomeOnlyTable: "آمدن کا ٹیبل (سالانہ)", tabClassicExpenseSheet: "اخراجات کا ٹیبل (سالانہ)", colShortDate: "تاریخ", colExpDetail: "اخراجات کی تفصیل", colIncDetail: "آمدن کی تفصیل", colAmountShort: "رقم",
@@ -482,7 +459,7 @@
         hiddenFromMembersSuccess: "یہ ریکارڈ ممبران سے ہائیڈ کر دیا گیا ہے۔",
         shownToMembersSuccess: "یہ ریکارڈ اب ممبران کو شو ہو رہا ہے۔", noLedgerEntries: "اس سال میں ابھی کوئی اندراج موجود نہیں ہے۔", entryTypeLabel: "اندراج کی قسم", typeIncomeOpt: "آمدن", typeExpenseOpt: "اخراجات",
         detailDescLabel: "تفصیل (مثلاً 4 عدد سرہانے خریدے / چندہ وصول)", saveLedgerEntryBtn: "اندراج محفوظ کریں", editLedgerEntryTitle: "اندراج میں ترمیم کریں", secLangar: "لنگر کی تفصیل", secFundsMembers: "ممبران کی تفصیل",
-        secApprovals: "زیرِ التوا درخواستیں", secMahafil: "محافل", secInformation: "معلومات", secComplaints: "شکایات", secProfile: "پروفائل", roleAdminLabel: "ایڈمن", rolePublicLabel: "عام عوام", roleMgmtLabel: "ایڈمن", roleAbroadLabel: "بیرونِ ملک",
+        secApprovals: "زیرِ التوا درخواستیں", secMahafil: "محافل", secInformation: "معلومات", secComplaints: "شکایات", secProfile: "پروفائل", roleAdminLabel: "ایڈمن", rolePublicLabel: "عام عوام", roleMgmtLabel: "انتظامیہ", roleAbroadLabel: "بیرونِ ملک",
         adminNewComplaintAlert: "نئی شکایت موصول ہوئی ہے! متعلقہ خانے پر سرخ ڈاٹ موجود ہے۔", adminNewApprovalAlert: "نئی اپروول ریکوئسٹ آئی ہے! متعلقہ خانے پر سرخ ڈاٹ موجود ہے۔", adminBothAlerts: "نئی شکایت اور اپروول ریکوئسٹ موصول ہوئی ہیں!",
         memberUpdateAlert: "{section} میں نئی اپڈیٹ آئی ہے! سرخ ڈاٹ والے خانے کو کھول کر دیکھیں۔", memberMultipleUpdatesAlert: "{count} سیکشنز ({sections}) میں نئی اپڈیٹس آئی ہیں!",
         publicNotAllowedExisting: "اس فون نمبر پر پہلے سے اکاؤنٹ موجود ہے، اس لیے عام عوام (Public) میں اکاؤنٹ نہیں بن سکتا۔", roleAlreadyExists: "اس نمبر پر اس کیٹیگری میں پہلے سے اکاؤنٹ موجود ہے۔",
@@ -510,7 +487,7 @@
         appHeading: "Milad Organization Dhoke Maken", toggleBtn: "اردو", refreshBtn: "Refresh", addBtn: "+ Add", backNavBtn: "← Back", openAlertBtn: "Open", refreshedMsg: "Refreshed.",
         tabLogin: "Login", tabRegister: "Create Account", loginPhone: "Phone Number", loginPass: "Password", lblSelectAccountRole: "Select Account", loginBtn: "Login",
         regName: "Full Name", regPhone: "Phone Number", regPass: "Password", regConfirmPass: "Confirm Password", regRole: "Account Type", regPhoto: "Profile Photo (Optional)",
-        roleSelect: "Select Type", rolePublic: "Public", roleMgmt: "Admin (approval required)", roleAbroad: "Abroad (Admin approval required)", registerBtn: "Create Account", logoutBtn: "Logout", loading: "Loading...",
+        roleSelect: "Select Type", rolePublic: "Public", roleMgmt: "Management (Admin approval required)", roleAbroad: "Abroad (Admin approval required)", registerBtn: "Create Account", logoutBtn: "Logout", loading: "Loading...",
         secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Income & Expense Accounts", accountsLedgerTitle: "Annual Income & Expense Accounts",
         currentBalanceLabel: "Current Available Balance", allYearsOption: "All Years (Overall)", totalIncomeLabel: "Total Income", totalExpenseLabel: "Total Expenses", selectLedgerYear: "Select Year:", addIncomeEntryBtn: "+ Add Income", addExpenseEntryBtn: "+ Add Expense",
         tabIncomeOnlyTable: "Income Table (Yearly)", tabClassicExpenseSheet: "Expense Table (Yearly)", colShortDate: "Date", colExpDetail: "Expense Detail", colIncDetail: "Income Detail", colAmountShort: "Amount",
@@ -524,7 +501,7 @@
         hiddenFromMembersSuccess: "Hidden from members.",
         shownToMembersSuccess: "Now shown to members.", noLedgerEntries: "No entries recorded for this year yet.", entryTypeLabel: "Entry Type", typeIncomeOpt: "Income", typeExpenseOpt: "Expense",
         detailDescLabel: "Description / Detail", saveLedgerEntryBtn: "Save Entry", editLedgerEntryTitle: "Edit Entry", secLangar: "Langar Details", secFundsMembers: "Members Detail",
-        secApprovals: "Pending Approvals", secMahafil: "Mahafil", secInformation: "Information", secComplaints: "Complaints", secProfile: "Profile", roleAdminLabel: "Admin", rolePublicLabel: "Public", roleMgmtLabel: "Admin", roleAbroadLabel: "Abroad",
+        secApprovals: "Pending Approvals", secMahafil: "Mahafil", secInformation: "Information", secComplaints: "Complaints", secProfile: "Profile", roleAdminLabel: "Admin", rolePublicLabel: "Public", roleMgmtLabel: "Management", roleAbroadLabel: "Abroad",
         adminNewComplaintAlert: "New complaint received! Red dot shown on Complaints.", adminNewApprovalAlert: "New approval request received! Red dot shown on Pending Approvals.", adminBothAlerts: "New complaint and approval request received!",
         memberUpdateAlert: "New update in {section}! Open the section with the red dot.", memberMultipleUpdatesAlert: "{count} sections ({sections}) have new updates!",
         publicNotAllowedExisting: "An account already exists for this phone number, so a Public account cannot be created.", roleAlreadyExists: "An account already exists for this number under this role.",
@@ -550,7 +527,7 @@
       }
     };
     const el = (id) => document.getElementById(id);
-    window.isAdminUser = () => Boolean(window.appState && window.appState.currentUser && ["admin", "management"].includes(window.appState.currentUser.role));
+    window.isAdminUser = () => Boolean(window.appState && window.appState.currentUser && window.appState.currentUser.role === "admin");
     let authMsgTimer = null;
     window.showAuthMsg = (text, type) => {
       const box = el("authMsg");
@@ -573,15 +550,15 @@
       window.showAuthMsg(`Error: ${msg} (Line ${line || "?"})`, "error");
     };
     window.applySelectionRestriction = () => {
-      const isAdmin = Boolean(window.appState.currentUser && ["admin", "management"].includes(window.appState.currentUser.role));
+      const isAdmin = Boolean(window.appState.currentUser && window.appState.currentUser.role === "admin");
       document.body.classList.toggle("admin-select", isAdmin);
       document.body.classList.toggle("no-select", !isAdmin);
     };
     document.addEventListener("contextmenu", (e) => {
-      if (!window.appState.currentUser || !["admin", "management"].includes(window.appState.currentUser.role)) { e.preventDefault(); }
+      if (!window.appState.currentUser || window.appState.currentUser.role !== "admin") { e.preventDefault(); }
     });
     document.addEventListener("copy", (e) => {
-      if (!window.appState.currentUser || !["admin", "management"].includes(window.appState.currentUser.role)) { e.preventDefault(); }
+      if (!window.appState.currentUser || window.appState.currentUser.role !== "admin") { e.preventDefault(); }
     });
     function getAdminPassword() {
       try {
@@ -1503,7 +1480,7 @@
         if (user) {
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
             id: user.id || "", phone: user.phone || "", name: user.name || "",
-            role: user.role || "", status: user.status || "", photoUrl: user.photoUrl || "", savedAt: Date.now()
+            role: user.role || "", status: user.status || "", photoUrl: user.photoUrl || ""
           }));
         } else { localStorage.removeItem(SESSION_STORAGE_KEY); }
       } catch (e) {}
@@ -1513,11 +1490,7 @@
         const raw = localStorage.getItem(SESSION_STORAGE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.phone && parsed.role) {
-          const savedAt = Number(parsed.savedAt || 0);
-          if (savedAt && Date.now() - savedAt > 8 * 60 * 60 * 1000) { localStorage.removeItem(SESSION_STORAGE_KEY); return null; }
-          return parsed;
-        }
+        if (parsed && parsed.phone && parsed.role) return parsed;
       } catch (e) {}
       return null;
     };
@@ -1543,15 +1516,11 @@
         ];
       }
       if (role === "management") {
-        // Management accounts represent administrators (e.g. president, secretary, treasurer).
-        // No organizational office/title is stored; all management accounts receive admin menus.
         return [
-          { key: "funds_members", label: window.t("secFundsMembers") }, { key: "accounts_ledger", label: window.t("secAccountsLedger") },
-          { key: "expenses", label: window.t("secExpenses") }, { key: "langar", label: window.t("secLangar") },
-          { key: "approvals", label: window.t("secApprovals") }, { key: "photos", label: window.t("secPhotos") },
-          { key: "videos", label: window.t("secVideos") }, { key: "mahafil", label: window.t("secMahafil") },
-          { key: "information", label: window.t("secInformation") }, { key: "complaints", label: window.t("secComplaints") },
-          { key: "profile", label: window.t("secProfile") }
+          { key: "funds", label: window.t("secFunds") }, { key: "expenses", label: window.t("secExpenses") },
+          { key: "photos", label: window.t("secPhotos") }, { key: "videos", label: window.t("secVideos") },
+          { key: "mahafil", label: window.t("secMahafil") }, { key: "information", label: window.t("secInformation") },
+          { key: "complaints", label: window.t("secComplaints") }, { key: "profile", label: window.t("secProfile") }
         ];
       }
       if (role === "abroad") {
@@ -1627,7 +1596,7 @@
       const entryArea = el("adminEntryArea");
       const contentArea = el("contentArea");
       const anyWindowOpen = Boolean(window.appState.addWindowOpen || window.appState.editWindowOpen);
-      const canAddHere = Boolean(u && ["admin", "management"].includes(u.role) && sectionKey && ADD_CAPABLE_SECTIONS.includes(sectionKey));
+      const canAddHere = Boolean(u && u.role === "admin" && sectionKey && ADD_CAPABLE_SECTIONS.includes(sectionKey));
       if (!canAddHere) { if (addBtn) addBtn.style.display = "none"; }
       else if (anyWindowOpen) { if (addBtn) addBtn.style.display = "none"; }
       else if (addBtn) { addBtn.textContent = window.t("addBtn"); addBtn.style.display = "inline-block"; }
@@ -1659,7 +1628,7 @@
     window.renderAdminSectionEntry = (sectionKey) => {
       const u = window.appState.currentUser;
       const entryArea = el("adminEntryArea");
-      if (!u || !["admin", "management"].includes(u.role) || !window.appState.addWindowOpen) {
+      if (!u || u.role !== "admin" || !window.appState.addWindowOpen) {
         entryArea.style.display = "none"; entryArea.innerHTML = ""; return;
       }
       entryArea.style.display = "block";
@@ -2412,6 +2381,11 @@
       if (!imgModal) return;
       resetImageViewerState();
       if (imgModalTag) imgModalTag.src = "";
+      const printBtn = el("modalPrintBtn");
+      if (printBtn) {
+        printBtn.style.display = "none";
+        printBtn.onclick = null;
+      }
       const directSaveBtn = el("modalDirectSaveBtn");
       if (directSaveBtn) {
         directSaveBtn.style.display = "none";
@@ -2483,12 +2457,268 @@
     }
     if (closeImgModalBtn) closeImgModalBtn.addEventListener("click", closeImageModal);
     if (imgModal) imgModal.addEventListener("click", (e) => { if (e.target === imgModal) closeImageModal(); });
+    function dataUrlToBlob(dataUrl) {
+      const parts = String(dataUrl || "").split(",");
+      if (parts.length < 2) return null;
+      const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
+      const mime = mimeMatch ? mimeMatch[1] : "image/png";
+      const binStr = atob(parts[1]);
+      const len = binStr.length;
+      const arr = new Uint8Array(len);
+      for (let i = 0; i < len; i++) arr[i] = binStr.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    function buildSingleImagePdfBlob(imgDataUrl, pageW = 842, pageH = 595) {
+      const base64Match = String(imgDataUrl || "").match(/^data:image\/(?:png|jpeg|jpg);base64,(.+)$/i);
+      if (!base64Match) return null;
+      const isJpeg = /^data:image\/(?:jpeg|jpg);base64,/i.test(imgDataUrl);
+      const binStr = atob(base64Match[1]);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+      const imgObj = new Image();
+      return new Promise((resolve) => {
+        imgObj.onload = () => {
+          const natW = imgObj.naturalWidth || 1000;
+          const natH = imgObj.naturalHeight || 600;
+          const margin = 24;
+          const availW = pageW - margin * 2;
+          const availH = pageH - margin * 2;
+          const scale = Math.min(availW / natW, availH / natH);
+          const drawW = (natW * scale).toFixed(2);
+          const drawH = (natH * scale).toFixed(2);
+          const drawX = ((pageW - Number(drawW)) / 2).toFixed(2);
+          const drawY = (pageH - margin - Number(drawH)).toFixed(2);
+
+          const filterName = isJpeg ? "/DCTDecode" : "/FlateDecode";
+          const colorSpace = isJpeg ? "/DeviceRGB" : "/DeviceRGB";
+          const contentStream = `q\n${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm\n/Im0 Do\nQ\n`;
+
+          if (isJpeg) {
+            const pdfParts = [];
+            let byteLength = 0;
+            const pushStr = (s) => {
+              const enc = new TextEncoder().encode(s);
+              pdfParts.push(enc);
+              byteLength += enc.length;
+            };
+            const offsets = [0];
+            pushStr("%PDF-1.4\n");
+
+            offsets.push(byteLength);
+            pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+            offsets.push(byteLength);
+            pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+            offsets.push(byteLength);
+            pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+            offsets.push(byteLength);
+            pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${natW} /Height ${natH} /ColorSpace ${colorSpace} /BitsPerComponent 8 /Filter ${filterName} /Length ${imgBytes.length} >>\nstream\n`);
+            pdfParts.push(imgBytes);
+            byteLength += imgBytes.length;
+            pushStr("\nendstream\nendobj\n");
+
+            const contentBytes = new TextEncoder().encode(contentStream);
+            offsets.push(byteLength);
+            pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+            pdfParts.push(contentBytes);
+            byteLength += contentBytes.length;
+            pushStr("endstream\nendobj\n");
+
+            const xrefStart = byteLength;
+            pushStr(`xref\n0 6\n0000000000 65535 f \n`);
+            for (let i = 1; i < offsets.length; i++) {
+              pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+            }
+            pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+            resolve(new Blob(pdfParts, { type: "application/pdf" }));
+            return;
+          }
+
+          // For PNG: re-encode onto a clean canvas at 1:1 to extract raw RGB pixels and compress via canvas/deflate-free or JPEG fallback
+          const cnv = document.createElement("canvas");
+          cnv.width = natW;
+          cnv.height = natH;
+          const c2d = cnv.getContext("2d");
+          c2d.fillStyle = "#ffffff";
+          c2d.fillRect(0, 0, natW, natH);
+          c2d.drawImage(imgObj, 0, 0);
+          const jpgUrl = cnv.toDataURL("image/jpeg", 0.95);
+          const jpgB64 = jpgUrl.split(",")[1];
+          const jpgBin = atob(jpgB64);
+          const jpgBytes = new Uint8Array(jpgBin.length);
+          for (let i = 0; i < jpgBin.length; i++) jpgBytes[i] = jpgBin.charCodeAt(i);
+
+          const pdfParts = [];
+          let pos = 0;
+          const pushStr = (s) => {
+            const enc = new TextEncoder().encode(s);
+            pdfParts.push(enc);
+            pos += enc.length;
+          };
+          const offsets = [0];
+          pushStr("%PDF-1.4\n");
+          offsets.push(pos);
+          pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+          offsets.push(pos);
+          pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+          offsets.push(pos);
+          pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+          offsets.push(pos);
+          pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${natW} /Height ${natH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgBytes.length} >>\nstream\n`);
+          pdfParts.push(jpgBytes);
+          pos += jpgBytes.length;
+          pushStr("\nendstream\nendobj\n");
+          const contentBytes = new TextEncoder().encode(contentStream);
+          offsets.push(pos);
+          pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+          pdfParts.push(contentBytes);
+          pos += contentBytes.length;
+          pushStr("endstream\nendobj\n");
+          const xrefStart = pos;
+          pushStr(`xref\n0 6\n0000000000 65535 f \n`);
+          for (let i = 1; i < offsets.length; i++) {
+            pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+          }
+          pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+          resolve(new Blob(pdfParts, { type: "application/pdf" }));
+        };
+        imgObj.onerror = () => resolve(null);
+        imgObj.src = imgDataUrl;
+      });
+    }
+
+    function ensureExtension(name, ext) {
+      const cleanExt = ext.startsWith(".") ? ext : `.${ext}`;
+      const base = String(name || "document")
+        .replace(/[^A-Za-z0-9_-]/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/^_+|_+$/g, "") || "expenses_sheet";
+      return `${base}${cleanExt}`;
+    }
+
+    async function downloadOrShareFile(blob, fileName, titleText) {
+      if (!blob) return false;
+      const isPdf = /\.pdf$/i.test(fileName) || blob.type === "application/pdf";
+      const finalName = ensureExtension(
+        String(fileName || "").replace(/\.(pdf|png|jpg|jpeg)$/i, ""),
+        isPdf ? ".pdf" : ".png"
+      );
+      const mimeType = isPdf ? "application/pdf" : (blob.type || "image/png");
+      const typedBlob = blob.type === mimeType ? blob : new Blob([blob], { type: mimeType });
+
+      // Prefer direct browser/WebView file download first when supported so filename & extension (.pdf) are preserved
+      try {
+        const blobUrl = URL.createObjectURL(typedBlob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = finalName;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          URL.revokeObjectURL(blobUrl);
+        }, 2500);
+      } catch (e) {}
+
+      if (navigator.canShare && navigator.share) {
+        try {
+          const fileObj = new File([typedBlob], finalName, { type: mimeType });
+          if (navigator.canShare({ files: [fileObj] })) {
+            await navigator.share({
+              files: [fileObj],
+              title: finalName,
+              text: finalName
+            });
+            return true;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return true;
+        }
+      }
+      return true;
+    }
+
+    window.printExpenseSheetImage = (imgSrc, titleText = "") => {
+      if (!imgSrc) return;
+      const isUr = (window.appState && window.appState.lang) === "ur";
+      const yearMatch = String(titleText || "").match(/(19|20)\d{2}/);
+      const rawBase = yearMatch ? `expenses_${yearMatch[0]}` : "expenses_sheet";
+      const safeBaseName = ensureExtension(rawBase, ".pdf").replace(/\.pdf$/i, "");
+
+      let overlay = document.getElementById("printSheetOverlay");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "printSheetOverlay";
+        overlay.style.cssText = "display:none; position:fixed; inset:0; z-index:20000; background:#ffffff; flex-direction:column; align-items:center; justify-content:flex-start; padding:12px; overflow:auto;";
+        document.body.appendChild(overlay);
+      }
+      overlay.innerHTML = `
+        <div style="width:100%; max-width:1100px; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; padding:8px 12px; background:#f1f5f9; border-radius:8px; border:1px solid #cbd5e1; flex-wrap:wrap;">
+          <strong style="font-size:14px; color:#0f172a;">${titleText || (isUr ? "اخراجات کا پرنٹ" : "Expense Print")}</strong>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="savePdfDirectBtn" class="btn btn-sm btn-approve">${isUr ? "PDF ڈاؤن لوڈ" : "Save PDF"}</button>
+            <button type="button" id="saveImgDirectBtn" class="btn btn-sm btn-edit">${isUr ? "تصویر سیو کریں" : "Save Image"}</button>
+            <button type="button" id="runSheetPrintNowBtn" class="btn btn-sm btn-secondary">${isUr ? "پرنٹ" : "Print"}</button>
+            <button type="button" id="closeSheetPrintOverlayBtn" class="btn btn-sm btn-danger">${window.t("closeBtn")}</button>
+          </div>
+        </div>
+        <img src="${imgSrc}" alt="${(titleText || "").replace(/"/g, "&quot;")}" style="width:100%; max-width:1100px; height:auto; border:1px solid #000;" />`;
+      overlay.style.display = "flex";
+
+      const runPrintAction = () => {
+        document.body.classList.add("print-single-image-mode");
+        setTimeout(() => {
+          try { window.print(); } catch (e) {}
+          setTimeout(() => { document.body.classList.remove("print-single-image-mode"); }, 600);
+        }, 120);
+      };
+      const savePdfAction = async () => {
+        const pdfBlob = await buildSingleImagePdfBlob(imgSrc);
+        if (pdfBlob) {
+          await downloadOrShareFile(pdfBlob, `${safeBaseName}.pdf`, titleText || "Expenses PDF");
+        } else {
+          runPrintAction();
+        }
+      };
+      const saveImgAction = async () => {
+        const imgBlob = dataUrlToBlob(imgSrc);
+        if (imgBlob) {
+          await downloadOrShareFile(imgBlob, `${safeBaseName}.png`, titleText || "Expenses Image");
+        }
+      };
+      const closeOverlayAction = () => {
+        document.body.classList.remove("print-single-image-mode");
+        overlay.style.display = "none";
+        overlay.innerHTML = "";
+      };
+
+      const pdfBtn = overlay.querySelector("#savePdfDirectBtn");
+      const imgBtn = overlay.querySelector("#saveImgDirectBtn");
+      const runBtn = overlay.querySelector("#runSheetPrintNowBtn");
+      const clsBtn = overlay.querySelector("#closeSheetPrintOverlayBtn");
+      if (pdfBtn) pdfBtn.addEventListener("click", savePdfAction);
+      if (imgBtn) imgBtn.addEventListener("click", saveImgAction);
+      if (runBtn) runBtn.addEventListener("click", runPrintAction);
+      if (clsBtn) clsBtn.addEventListener("click", closeOverlayAction);
+    };
     document.addEventListener("click", (e) => {
       const clickedImg = e.target.closest("img");
       if (!clickedImg || clickedImg.id === "imgPreviewTag" || clickedImg.hasAttribute("data-crop-img") || !clickedImg.src) return;
       if (imgModal && imgModalTag) {
         resetImageViewerState(); imgModalTag.src = clickedImg.src;
         if (imgModalTitle) imgModalTitle.textContent = clickedImg.alt || "";
+        const printBtn = el("modalPrintBtn");
+        if (printBtn) {
+          const canShowPrint = typeof window.isAdminUser === "function" && window.isAdminUser();
+          printBtn.textContent = (window.appState && window.appState.lang === "ur") ? "پرنٹ" : "Print";
+          printBtn.style.display = canShowPrint ? "inline-block" : "none";
+          printBtn.onclick = canShowPrint ? () => window.printExpenseSheetImage(clickedImg.src, clickedImg.alt || "") : null;
+        }
         imgModal.classList.add("open");
       }
     });
@@ -2497,18 +2727,6 @@
       el("authCard").style.display = "none"; el("portalCard").style.display = "block";
       window.appState.currentUser = { ...initialSession, photoUrl: initialSession.photoUrl || (initialSession.role === "admin" ? getCachedAdminPhoto() : "") };
     }
-
-    // Reduce image decode/render cost on mobile without changing image contents.
-    (function enableImageEfficiency() {
-      const tune = (root) => {
-        if (!root) return;
-        if (root.matches && root.matches("img")) { root.loading = "lazy"; root.decoding = "async"; }
-        if (root.querySelectorAll) root.querySelectorAll("img").forEach((img) => { img.loading = "lazy"; img.decoding = "async"; });
-      };
-      document.querySelectorAll("img").forEach((img) => { img.loading = "lazy"; img.decoding = "async"; });
-      const observer = new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => { if (node.nodeType === 1) tune(node); })));
-      observer.observe(document.documentElement, { childList: true, subtree: true });
-    })();
     window.applySelectionRestriction(); window.applyTranslations();
     if (window.appState.currentUser) window.openPortal({ preserveSection: false });
   </script>
@@ -2561,7 +2779,7 @@
       db = null;
       window.showAuthMsg(`Firebase init error: ${e && e.message ? e.message : e}`, "error");
     }
-    function isAdminUser() { return Boolean(window.appState.currentUser && ["admin", "management"].includes(window.appState.currentUser.role)); }
+    function isAdminUser() { return Boolean(window.appState.currentUser && window.appState.currentUser.role === "admin"); }
     function tsVal(docData) {
       if (!docData) return 0;
       if (docData.repliedAt && typeof docData.repliedAt.toMillis === "function") return docData.repliedAt.toMillis();
@@ -2588,7 +2806,7 @@
         }
       };
       try {
-        if (isAdminUser()) {
+        if (u.role === "admin") {
           const [complaintsSnap, pendingSnap] = await Promise.all([
             getDocs(collection(db, "complaints")),
             getDocs(query(collection(db, "users"), where("status", "==", "pending_approval")))
@@ -2645,7 +2863,7 @@
           const uniqueNew = Array.from(new Set(newlyArrivedSections));
           const roleSections = window.getSectionsForRole(u.role);
           const labels = uniqueNew.map((k) => { const found = roleSections.find((s) => s.key === k); return found ? found.label : k; });
-          if (isAdminUser()) {
+          if (u.role === "admin") {
             const hasComp = uniqueNew.includes("complaints"), hasApp = uniqueNew.includes("approvals");
             if (hasComp && hasApp) showAlertBanner(window.t("adminBothAlerts"), "complaints", true);
             else if (hasComp) showAlertBanner(window.t("adminNewComplaintAlert"), "complaints", true);
@@ -3274,8 +3492,9 @@
           const yrLabel = item.year || "";
           const tableTitle = l === "en" ? (item.titleEn || `Expenses of Year ${yrLabel}`) : (item.title || `سال ${yrLabel}ء کے اخراجات`);
           const tableImgSrc = generateExpenseTableImageDataUrl(item, l);
+          const printLabel = l === "en" ? "Print" : "پرنٹ";
           const cardActions = isAdminUser()
-            ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
+            ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-edit" data-print-exp-id="${item.id}">${printLabel}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
             : "";
           html += `
             <div class="record-card${hiddenCardClass}">
@@ -3287,7 +3506,7 @@
                 ${cardActions}
               </div>
               <div class="record-title" dir="auto">${tableTitle}</div>
-              <img class="content-img" data-img-item src="${tableImgSrc}" alt="${tableTitle.replace(/"/g, "&quot;")}" style="border:2px solid #0f172a; border-radius:6px; max-height:none; width:100%; cursor:zoom-in;" />
+              <img class="content-img" data-img-item data-exp-sheet-img="${item.id}" src="${tableImgSrc}" alt="${tableTitle.replace(/"/g, "&quot;")}" style="border:2px solid #0f172a; border-radius:6px; max-height:none; width:100%; cursor:zoom-in;" />
             </div>`;
           return;
         }
@@ -3302,6 +3521,17 @@
       bindImageFallbacks(area);
       bindMediaEditButtons(area, colName, items, false, () => renderImageList(area, colName, title));
       if (colName === "expenses" && isAdminUser()) {
+        area.querySelectorAll("[data-print-exp-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const expId = btn.dataset.printExpId;
+            const cardEl = btn.closest(".record-card");
+            const imgEl = cardEl ? cardEl.querySelector("img[data-exp-sheet-img]") : null;
+            const titleEl = cardEl ? cardEl.querySelector(".record-title") : null;
+            if (imgEl && imgEl.src && typeof window.printExpenseSheetImage === "function") {
+              window.printExpenseSheetImage(imgEl.src, (titleEl && titleEl.textContent) || expId || "");
+            }
+          });
+        });
         area.querySelectorAll("[data-toggle-vis-id]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const docId = btn.dataset.toggleVisId;
@@ -3465,7 +3695,7 @@
       if (!host) return;
       const q = String(window.appState.memberDirectorySearchQuery || "").trim().toLowerCase();
       const filteredMembers = cachedAllMembers.filter((m) => !q || String(m.name || "").toLowerCase().includes(q) || String(m.phone || "").toLowerCase().includes(q));
-      const roleText = (r) => r === "abroad" ? window.t("roleAbroadLabel") : ["management", "admin"].includes(r) ? window.t("roleAdminLabel") : window.t("rolePublicLabel");
+      const roleText = (r) => r === "abroad" ? window.t("roleAbroadLabel") : r === "management" ? window.t("roleMgmtLabel") : window.t("rolePublicLabel");
       const statusText = (s) => s === "active" ? window.t("statusActive") : s === "pending_approval" ? window.t("statusPending") : window.t("statusRejected");
       if (!filteredMembers.length) { host.innerHTML = `<div class='item-box'>${window.t("noMembersFound")}</div>`; return; }
       host.innerHTML = `<div class="table-wrap"><table><thead><tr><th>${window.t("colMember")}</th><th>${window.t("colPhone")}</th><th>${window.t("colRole")}</th><th>${window.t("colStatus")}</th><th>${window.t("colActions")}</th></tr></thead><tbody>${filteredMembers.map((m) => {

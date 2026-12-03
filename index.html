@@ -205,40 +205,211 @@
       #printSheetOverlay { display: flex !important; position: static !important; width: 100% !important; height: auto !important; background: #fff !important; padding: 0 !important; margin: 0 !important; justify-content: center; align-items: flex-start; }
       #printSheetOverlay img { max-width: 100% !important; width: 100% !important; height: auto !important; max-height: none !important; page-break-inside: avoid; }
     }
+  </style>
 
-    /* Usability and responsive refinements (keeps existing screens and workflows) */
-    :root { color-scheme: light; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { min-height: 100vh; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(28px, env(safe-area-inset-bottom)); }
-    button, input, select, textarea { font: inherit; }
-    button, .btn, a { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 3px solid rgba(14,116,144,.45); outline-offset: 2px;
+  <style id="milad-ui-refresh-v2">
+    /* Refined visual refresh: presentation only; existing IDs, data and workflows remain intact. */
+    :root {
+      --ui-green: #176b45;
+      --ui-green-dark: #104b34;
+      --ui-green-soft: #eaf5ee;
+      --ui-gold: #c49a48;
+      --ui-ink: #172b23;
+      --ui-muted: #64756d;
+      --ui-line: #dce7df;
+      --ui-surface: #ffffff;
+      --ui-bg: #f3f7f4;
+      --ui-shadow: 0 8px 24px rgba(20, 55, 39, .075);
     }
-    input, select, textarea { max-width: 100%; }
+    html, body { background: var(--ui-bg); color: var(--ui-ink); }
+    body { padding: 18px 14px 36px; line-height: 1.65; }
+    .container { max-width: 960px; }
+    #authCard, #portalCard {
+      border: 1px solid rgba(23,107,69,.10);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--ui-shadow);
+      background: var(--ui-surface);
+    }
+    #authCard { max-width: 520px; margin: 3vh auto 0; padding: 22px; }
+    .brand-hero {
+      background: linear-gradient(135deg, #f3faf5 0%, #e5f1e9 100%);
+      border: 1px solid #d3e5d8;
+      border-bottom: 3px solid var(--ui-green);
+      border-radius: 15px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 5px 16px rgba(23,107,69,.06);
+    }
+    .brand-hero h2 { color: var(--ui-green-dark); font-size: clamp(18px, 3vw, 23px); letter-spacing: 0; }
+    .sticky-header-zone {
+      margin: -18px -18px 18px;
+      padding: 16px 18px 13px;
+      border-radius: 20px 20px 14px 14px;
+      border-bottom: 1px solid var(--ui-line);
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 5px 18px rgba(20,55,39,.055);
+      backdrop-filter: blur(10px);
+    }
+    .user-top-row { padding: 2px 1px 5px; }
+    #portalUserName { color: var(--ui-green-dark); font-size: 16px; }
+    #portalUserRole { color: var(--ui-muted) !important; }
+    .avatar-sm, .avatar-md { border-color: var(--ui-green); box-shadow: 0 0 0 3px #e8f3eb; }
+    .header-actions { gap: 9px; }
+    .header-actions .btn { min-height: 42px; border-radius: 11px; }
+    .btn { border-radius: 10px; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+    .btn:not(:disabled):active, .menu-btn:active, .tab-btn:active { transform: translateY(1px); }
+    .btn-primary, .menu-btn.active, .tab-btn.active, .sticky-sub-btn.active {
+      background: var(--ui-green);
+      border-color: var(--ui-green-dark);
+    }
+    .btn-primary { box-shadow: 0 4px 10px rgba(23,107,69,.16); }
+    .btn-primary:hover { background: var(--ui-green-dark); }
+    .btn-secondary { background: #42554b; }
+    .btn-refresh { background: #237d72; }
+    .btn-danger { background: #b84646; }
+    .tabs { gap: 9px; }
+    .tab-btn { border: 1px solid #c9ddcf; border-radius: 11px; padding: 11px 9px; background: #f7fbf8; color: var(--ui-green); }
+    .tab-btn.active { color: #fff; }
+    input, select, textarea {
+      min-height: 43px;
+      border: 1px solid #d4e0d8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--ui-ink);
+      background: #fff;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    textarea { min-height: 92px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #65a783;
+      box-shadow: 0 0 0 3px rgba(23,107,69,.11);
+    }
+    label { color: #344c40; margin-bottom: 6px; }
+    .field { margin-bottom: 13px; }
+    .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 12px; }
+    .menu-btn {
+      min-height: 76px;
+      padding: 14px 12px;
+      border: 1px solid #d4e6d9;
+      border-bottom: 3px solid #9fc7ad;
+      background: linear-gradient(150deg, #fbfefc, #edf6f0);
+      color: #1b4933;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      box-shadow: 0 3px 10px rgba(20,83,45,.045);
+    }
+    .menu-btn:hover { background: #e7f3eb; border-color: #9fc7ad; }
+    .menu-btn.active {
+      color: #fff;
+      background: linear-gradient(145deg, #1c8053, #145b3d);
+      border-color: #145b3d;
+      border-bottom-color: var(--ui-gold);
+      box-shadow: 0 6px 15px rgba(23,107,69,.20);
+    }
+    .menu-btn.has-alert:not(.active) { background: #fff8f5; border-color: #efb5a7; border-bottom-color: #df7865; }
+    .sub-window-bar {
+      position: relative;
+      padding: 12px 14px;
+      margin: 18px 0 14px;
+      background: #f5faf6;
+      border: 1px solid var(--ui-line);
+      border-right: 4px solid var(--ui-green);
+      border-radius: 12px;
+    }
+    html[dir="ltr"] .sub-window-bar { border-right: 1px solid var(--ui-line); border-left: 4px solid var(--ui-green); }
+    .sub-window-bar h3 { color: var(--ui-green-dark); font-size: 17px; }
+    .record-card, .entry-box, .edit-box, .filter-panel-box, .item-box {
+      border-radius: 13px;
+      border-color: #e0e9e3;
+      box-shadow: 0 3px 12px rgba(20,55,39,.045);
+    }
+    .record-card { padding: 15px; margin-bottom: 13px; }
+    .record-title { color: #1b3d2c; line-height: 1.55; }
+    .date-badge, .folder-tag { background: #eaf5ee; color: var(--ui-green-dark); }
+    .sticky-sub-nav { border-radius: 0 0 12px 12px; border-color: var(--ui-line); }
+    .sticky-sub-btn { border-color: #cfe1d5; background: #f5faf6; color: var(--ui-green-dark); border-radius: 11px; }
+    .sub-tab-btn, .ledger-view-btn { border-color: #cfe1d5; border-radius: 10px; background: #f5faf6; color: var(--ui-green-dark); }
+    .sub-tab-btn.active, .ledger-view-btn.active { background: var(--ui-green); border-color: var(--ui-green); color: #fff; }
+    .member-total-banner, .ledger-toolbar { border-color: var(--ui-line); border-radius: 12px; background: #f5faf6; }
+    .ledger-balance-card { border-color: #9bc9aa; background: linear-gradient(135deg,#f0f8f2,#e2f1e6); box-shadow: 0 5px 15px rgba(23,107,69,.08); }
+    .ledger-balance-title, .ledger-balance-amount { color: var(--ui-green-dark); }
+    .table-wrap, .side-by-side-wrap { border-radius: 10px; }
+    table { border-color: var(--ui-line); }
+    th { background: #edf5ef; color: #244b35; }
+    th, td { border-color: #dce6df; padding: 9px 8px; }
+    .app-footer { margin-top: 22px; padding-top: 13px; border-top: 1px solid #e6eee8; color: #829188; }
+    .app-footer .footer-name { color: #53695c; }
+    .msg { border-radius: 10px; }
+    .notif-banner { border-radius: 12px; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(23,107,69,.28); outline-offset: 2px;
+    }
     img { max-width: 100%; }
-    .card, .record-card, .item-box { overflow-wrap: anywhere; }
-    .content-img { display: block; height: auto; background: #f8fafc; }
-    .btn { min-height: 36px; touch-action: manipulation; }
-    .btn:active { transform: translateY(1px); }
-    @media (max-width: 480px) {
-      body { padding-left: 8px; padding-right: 8px; }
-      .card { padding: 12px; border-radius: 12px; }
-      .brand-hero h2 { font-size: clamp(17px, 5vw, 20px); }
-      .header-actions { gap: 6px; }
-      .header-actions .btn { white-space: normal; min-height: 40px; padding: 8px 6px; }
-      .ledger-share-bar .btn { min-width: 0; }
-      .side-by-side-wrap { -webkit-overflow-scrolling: touch; }
+    .record-card img.content-img { border-radius: 11px; background: #f1f5f2; }
+    @media (min-width: 900px) {
+      #portalCard { padding: 22px; }
+      .sticky-header-zone { margin: -22px -22px 20px; padding: 18px 22px 14px; }
+      .menu-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+      #contentArea { padding: 2px 3px; }
+    }
+    @media (max-width: 700px) {
+      body { padding: 9px 8px 24px; }
+      #authCard, #portalCard { padding: 12px; border-radius: 15px; }
+      #authCard { margin-top: 10px; }
+      .sticky-header-zone { margin: -12px -12px 14px; padding: 12px 12px 10px; border-radius: 15px 15px 12px 12px; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+      .menu-btn { min-height: 68px; padding: 11px 8px; font-size: 13px; }
+      .header-actions .btn { min-height: 40px; padding: 8px 5px; font-size: 12px; }
+      .sub-window-bar { margin-top: 14px; }
+      .sticky-sub-nav { top: 112px; gap: 7px; padding: 8px 2px; }
+      .sticky-sub-btn { padding: 10px 7px; font-size: 12px; }
+      .record-card { padding: 12px; }
+      th, td { padding: 7px 6px; }
+    }
+    @media (max-width: 360px) {
+      .header-actions { gap: 5px; }
+      .header-actions .btn { font-size: 11px; }
+      .menu-grid { gap: 7px; }
+      .menu-btn { font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
+  
+    /* Final Production Polish: Urdu Nastaliq glyph breathing room & offline indicator */
+    html[lang="ur"] .brand-hero h2 { line-height: 1.75; padding: 2px 0; }
+    html[lang="ur"] .menu-btn { line-height: 1.75; padding: 14px 10px; }
+    html[lang="ur"] .tab-btn,
+    html[lang="ur"] .sticky-sub-btn,
+    html[lang="ur"] .sub-tab-btn,
+    html[lang="ur"] .ledger-view-btn,
+    html[lang="ur"] .btn { line-height: 1.7; }
+    html[lang="ur"] h3, html[lang="ur"] h4 { line-height: 1.75; }
+    html[lang="ur"] td, html[lang="ur"] th { line-height: 1.8; }
+    html[lang="ur"] .record-title { line-height: 1.85; }
+    .offline-pill {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    body.is-offline .offline-pill { display: block; }
   </style>
+
 </head>
 <body class="no-select">
   <div id="splashScreen" class="splash-screen" dir="rtl">
-    <img class="splash-full-img" src="https://i.ibb.co/XrskqR8V/1795839946109.jpg" alt="انجمن غُلامانِ مصطفیٰ ﷺ ڈھوک میکن" />
+    <img class="splash-full-img" loading="eager" decoding="sync" fetchpriority="high" src="https://i.ibb.co/XrskqR8V/1795839946109.jpg" alt="انجمن غُلامانِ مصطفیٰ ﷺ ڈھوک میکن" />
   </div>
   <div class="container">
     <div id="authCard" class="card">
@@ -556,6 +727,12 @@
       }
     };
     const el = (id) => document.getElementById(id);
+    window.escHtml = (str) => String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
     window.isAdminUser = () => Boolean(window.appState && window.appState.currentUser && window.appState.currentUser.role === "admin");
     let authMsgTimer = null;
     window.showAuthMsg = (text, type) => {
@@ -2237,7 +2414,11 @@
     async function handleManualRefresh(isPortal = false) {
       const btn = el(isPortal ? "portalRefreshBtn" : "authRefreshBtn");
       if (btn) btn.disabled = true;
-      reloadAppBypassCache(isPortal);
+      try {
+        await reloadAppBypassCache(isPortal);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
     el("portalRefreshBtn").addEventListener("click", () => handleManualRefresh(true));
     el("tabLogin").addEventListener("click", () => {
@@ -2249,6 +2430,18 @@
       el("loginBox").style.display = "none"; el("registerForm").style.display = "block"; el("authMsg").className = "msg";
     });
     regCropCtrl = createAvatarCropController("regCropEditor", "regPhotoInput");
+    ["loginPhone", "loginPass"].forEach((inpId) => {
+      const inp = el(inpId);
+      if (inp) inp.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); el("loginBtn").click(); }
+      });
+    });
+    const syncOnlineStatus = () => {
+      document.body.classList.toggle("is-offline", typeof navigator !== "undefined" && navigator.onLine === false);
+    };
+    window.addEventListener("online", syncOnlineStatus);
+    window.addEventListener("offline", syncOnlineStatus);
+    syncOnlineStatus();
     el("loginPhone").addEventListener("input", () => {
       el("multiAccountPicker").style.display = "none"; el("loginAccountSelect").innerHTML = "";
     });
@@ -2741,12 +2934,24 @@
       if (imgModal && imgModalTag) {
         resetImageViewerState(); imgModalTag.src = clickedImg.src;
         if (imgModalTitle) imgModalTitle.textContent = clickedImg.alt || "";
+        const isUrModal = window.appState && window.appState.lang === "ur";
         const printBtn = el("modalPrintBtn");
         if (printBtn) {
           const canShowPrint = typeof window.isAdminUser === "function" && window.isAdminUser();
-          printBtn.textContent = (window.appState && window.appState.lang === "ur") ? "پرنٹ" : "Print";
+          printBtn.textContent = isUrModal ? "پرنٹ" : "Print";
           printBtn.style.display = canShowPrint ? "inline-block" : "none";
           printBtn.onclick = canShowPrint ? () => window.printExpenseSheetImage(clickedImg.src, clickedImg.alt || "") : null;
+        }
+        const directSaveBtn = el("modalDirectSaveBtn");
+        if (directSaveBtn) {
+          const isDataImg = /^data:image\//i.test(clickedImg.src);
+          directSaveBtn.textContent = isUrModal ? "محفوظ / شیئر کریں" : "Save / Share";
+          directSaveBtn.style.display = isDataImg ? "inline-block" : "none";
+          directSaveBtn.onclick = isDataImg ? async () => {
+            const b = dataUrlToBlob(clickedImg.src);
+            const fname = ensureExtension((clickedImg.alt || "milad_image").slice(0, 40), ".png");
+            if (b) await downloadOrShareFile(b, fname, clickedImg.alt || "Image");
+          } : null;
         }
         imgModal.classList.add("open");
       }
@@ -3146,7 +3351,7 @@
         const rowsHtml = items.length ? items.map((it) => `
           <tr>
             <td style="text-align:center; white-space:nowrap;" dir="ltr">${window.formatDDMMYYYY(it.date)}</td>
-            <td dir="auto" style="white-space:pre-wrap; word-break:break-word;">${getLedgerItemDetail(it)}</td>
+            <td dir="auto" style="white-space:pre-wrap; word-break:break-word;">${window.escHtml(getLedgerItemDetail(it))}</td>
             <td style="text-align:center; font-weight:800; white-space:nowrap;" dir="ltr">${formatAmountComma(it.amount)}</td>
             <td>
               <div class="row-actions" style="margin-top:0;">
@@ -3544,7 +3749,7 @@
         const actionBtns = isAdminUser()
           ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-edit" ${editAttr}>${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`
           : "";
-        html += `<div class="record-card${hiddenCardClass}"><div class="record-card-top"><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span class="date-badge">${window.formatDDMMYYYY(item.date)}</span>${visBadgeHtml}</div>${actionBtns}</div><div class="record-title" dir="auto">${item.title || ""}</div>${renderMediaBlock(item, false)}</div>`;
+        html += `<div class="record-card${hiddenCardClass}"><div class="record-card-top"><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span class="date-badge">${window.formatDDMMYYYY(item.date)}</span>${visBadgeHtml}</div>${actionBtns}</div><div class="record-title" dir="auto">${window.escHtml(item.title || "")}</div>${renderMediaBlock(item, false)}</div>`;
       });
       area.innerHTML = html;
       bindImageFallbacks(area);
@@ -3632,7 +3837,7 @@
       let html = `<h4>${title}</h4>`;
       items.forEach((m) => {
         const actionBtns = isAdminUser() ? `<div class="card-action-btns"><button type="button" class="btn btn-sm btn-edit" data-edit-media-id="${m.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="media" data-del-id="${m.id}">${window.t("deleteBtn")}</button></div>` : "";
-        html += `<div class="record-card"><div class="record-card-top"><span class="date-badge">${window.formatDDMMYYYY(m.date || m.folder)}</span>${actionBtns}</div><div class="record-title">${m.title || ""}</div>${renderMediaBlock(m, category === "videos")}</div>`;
+        html += `<div class="record-card"><div class="record-card-top"><span class="date-badge">${window.formatDDMMYYYY(m.date || m.folder)}</span>${actionBtns}</div><div class="record-title" dir="auto">${window.escHtml(m.title || "")}</div>${renderMediaBlock(m, category === "videos")}</div>`;
       });
       area.innerHTML = html;
       bindImageFallbacks(area);
@@ -3845,7 +4050,7 @@
         const snap = await getDocs(q); const list = [];
         snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0) - (a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0));
-        const itemsHtml = !list.length ? `<div class="item-box">${window.t("noComplaints")}</div>` : list.map((c) => `<div class="item-box"><div class="item-top"><strong>${c.subject || ""}</strong><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:4px;">${c.message || ""}</div><div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div>${c.adminReply ? c.adminReply : window.t("awaitingReply")}</div></div></div>`).join("");
+        const itemsHtml = !list.length ? `<div class="item-box">${window.t("noComplaints")}</div>` : list.map((c) => `<div class="item-box"><div class="item-top"><strong dir="auto">${window.escHtml(c.subject || "")}</strong><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:4px;" dir="auto">${window.escHtml(c.message || "")}</div><div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div dir="auto">${c.adminReply ? window.escHtml(c.adminReply) : window.t("awaitingReply")}</div></div></div>`).join("");
         area.innerHTML = `<div class="entry-box"><h4>${window.t("complaintSectionTitle")}</h4><div class="field"><label for="compSubject">${window.t("lblComplaintSubject")}</label><input id="compSubject" type="text" placeholder="${window.t("lblComplaintSubject")}" /></div><div class="field"><label for="compMsg">${window.t("lblComplaintMsg")}</label><textarea id="compMsg" rows="3" placeholder="${window.t("lblComplaintMsg")}"></textarea></div><button type="button" id="submitComplaintBtn" class="btn btn-primary">${window.t("submitComplaintBtn")}</button></div><h4>${window.t("myComplaintsTitle")}</h4>${itemsHtml}`;
         el("submitComplaintBtn").addEventListener("click", async () => {
           const subject = el("compSubject").value.trim(), message = el("compMsg").value.trim();
@@ -3871,11 +4076,11 @@
         const avatarHtml = mPhoto ? `<img class="avatar-sm" src="${mPhoto}" alt="${mName.replace(/"/g, "&quot;")}" />` : "";
         const hasReply = Boolean(c.adminReply && String(c.adminReply).trim());
         const replyBlock = hasReply
-          ? `<div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div>${c.adminReply}</div></div>
+          ? `<div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div dir="auto">${window.escHtml(c.adminReply)}</div></div>
              <div class="row-actions"><button type="button" class="btn btn-sm btn-edit" data-edit-reply-id="${c.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="complaints" data-del-id="${c.id}">${window.t("deleteBtn")}</button></div>`
           : `<div class="field" style="margin-top:8px;"><label>${window.t("lblAdminReply")}</label><textarea rows="2" data-reply-input="${c.id}" placeholder="${window.t("lblAdminReply")}"></textarea></div>
              <div class="row-actions"><button type="button" class="btn btn-sm btn-approve" data-save-reply="${c.id}">${window.t("saveReplyBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="complaints" data-del-id="${c.id}">${window.t("deleteBtn")}</button></div>`;
-        return `<div class="item-box"><div class="item-top"><div class="user-header-wrap">${avatarHtml}<div><div><strong>${mName}</strong> <span style="font-size:12px; color:#475569;">(${c.memberPhone || ""})</span></div><div style="font-size:12px;"><strong>${c.subject || ""}</strong></div></div></div><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:6px;">${c.message || ""}</div>${replyBlock}</div>`;
+        return `<div class="item-box"><div class="item-top"><div class="user-header-wrap">${avatarHtml}<div><div><strong>${mName}</strong> <span style="font-size:12px; color:#475569;">(${c.memberPhone || ""})</span></div><div style="font-size:12px;"><strong dir="auto">${window.escHtml(c.subject || "")}</strong></div></div></div><span class="folder-tag">${window.formatDDMMYYYY(c.date)}</span></div><div style="margin-top:6px;" dir="auto">${window.escHtml(c.message || "")}</div>${replyBlock}</div>`;
       }).join("");
       area.querySelectorAll("[data-edit-reply-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -4135,33 +4340,29 @@
     }
   </script>
 
-<script>
-/* Performance helper: defer off-screen images, including images inserted by existing section renderers. */
+<script id="milad-image-performance-v2">
 (function () {
   'use strict';
-  function prepareImage(img) {
-    if (!(img instanceof HTMLImageElement) || img.dataset.performanceReady === '1') return;
-    img.dataset.performanceReady = '1';
+  function optimizeImage(img) {
+    if (!(img instanceof HTMLImageElement) || img.dataset.lazyPrepared === '1') return;
+    img.dataset.lazyPrepared = '1';
     if (!img.hasAttribute('loading')) img.loading = 'lazy';
     if (!img.hasAttribute('decoding')) img.decoding = 'async';
   }
-  function scan(root) {
-    if (!root) return;
-    if (root instanceof HTMLImageElement) prepareImage(root);
-    if (root.querySelectorAll) root.querySelectorAll('img').forEach(prepareImage);
+  function scan(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.matches && node.matches('img')) optimizeImage(node);
+    if (node.querySelectorAll) node.querySelectorAll('img').forEach(optimizeImage);
   }
-  scan(document);
+  document.querySelectorAll('img').forEach(optimizeImage);
   if ('MutationObserver' in window && document.documentElement) {
-    const observer = new MutationObserver(function (records) {
-      records.forEach(function (record) {
-        record.addedNodes.forEach(function (node) {
-          if (node.nodeType === 1) scan(node);
-        });
-      });
+    const observer = new MutationObserver(function (changes) {
+      for (const change of changes) for (const node of change.addedNodes) scan(node);
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
 </script>
+
 </body>
 </html>

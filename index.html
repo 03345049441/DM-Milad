@@ -984,9 +984,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
 
     #portalLangBtn, #langBtn {
-      background: linear-gradient(135deg, #bae6fd 0%, #ddd6fe 100%) !important;
-      color: #1e1b4b !important;
-      border: 1.5px solid #c4b5fd !important;
+      background: linear-gradient(180deg, #33453c 0%, #24332c 100%) !important;
+      color: #ffffff !important;
       border-radius: 999px !important;
       font-weight: 900 !important;
     }
@@ -1319,140 +1318,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
   </style>
 
-<style id="milad-main-menu-buttons-polish">
-    /* Main interface menu buttons: uniform size, clean text wrapping (no mid-word breaks), and attractive design */
-    #roleMenu.menu-grid {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      grid-auto-rows: 1fr !important;
-      gap: 12px !important;
-      margin: 14px 0 10px !important;
-      align-items: stretch !important;
-    }
-
-    #roleMenu .menu-btn {
-      position: relative !important;
-      width: 100% !important;
-      height: 100% !important;
-      min-height: 82px !important;
-      padding: 13px 14px !important;
-      background: linear-gradient(155deg, #ffffff 0%, #fbf7ec 55%, #f4efe0 100%) !important;
-      border: 1.5px solid #d6b66d !important;
-      border-bottom: 3.5px solid #c29b48 !important;
-      border-radius: 18px !important;
-      color: #0e3825 !important;
-      font-size: 14.5px !important;
-      font-weight: 800 !important;
-      line-height: 1.38 !important;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      text-align: start !important;
-      gap: 11px !important;
-      box-shadow: 0 5px 14px rgba(11, 52, 40, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease !important;
-    }
-
-    #roleMenu .menu-btn:last-child:nth-child(odd) {
-      grid-column: 1 / -1 !important;
-      justify-content: center !important;
-      text-align: center !important;
-      min-height: 82px !important;
-    }
-    #roleMenu .menu-btn:last-child:nth-child(odd) .menu-label-text {
-      flex: 0 1 auto !important;
-      text-align: center !important;
-    }
-
-    #roleMenu .menu-btn .menu-icon-badge {
-      width: 42px !important;
-      height: 42px !important;
-      min-width: 42px !important;
-      max-width: 42px !important;
-      border-radius: 13px !important;
-      background: linear-gradient(145deg, #145e3c 0%, #0b3824 100%) !important;
-      border: 1px solid #e2c47e !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      color: #fff6de !important;
-      flex-shrink: 0 !important;
-      box-shadow: 0 3px 8px rgba(11, 56, 36, 0.18) !important;
-    }
-
-    #roleMenu .menu-btn .menu-icon-badge svg {
-      width: 20px !important;
-      height: 20px !important;
-      stroke-width: 2.2 !important;
-    }
-
-    #roleMenu .menu-btn .menu-label-text {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      font-weight: 800 !important;
-      color: #0e3825 !important;
-      word-break: normal !important;
-      overflow-wrap: normal !important;
-      hyphens: none !important;
-    }
-
-    #roleMenu .menu-btn:hover {
-      background: linear-gradient(155deg, #fffdf7 0%, #f5edd6 100%) !important;
-      border-color: #c59b43 !important;
-      transform: translateY(-2px) !important;
-      box-shadow: 0 8px 18px rgba(11, 52, 40, 0.12) !important;
-    }
-
-    #roleMenu .menu-btn:active {
-      transform: translateY(0) scale(0.99) !important;
-    }
-
-    #roleMenu .menu-btn.active {
-      background: linear-gradient(140deg, #156641 0%, #09301f 100%) !important;
-      border-color: #e4c57d !important;
-      border-bottom-color: #e4c57d !important;
-      color: #fffaf0 !important;
-      box-shadow: 0 8px 20px rgba(9, 48, 31, 0.24) !important;
-    }
-
-    #roleMenu .menu-btn.active .menu-label-text {
-      color: #fffaf0 !important;
-    }
-
-    #roleMenu .menu-btn.active .menu-icon-badge {
-      background: rgba(255, 248, 224, 0.18) !important;
-      border-color: #e4c57d !important;
-      color: #ffe9b3 !important;
-    }
-
-    #roleMenu .menu-btn.has-alert:not(.active) {
-      background: linear-gradient(155deg, #fff9f7 0%, #ffece6 100%) !important;
-      border-color: #e07a67 !important;
-      border-bottom-color: #c84b36 !important;
-    }
-
-    @media (max-width: 480px) {
-      #roleMenu.menu-grid {
-        gap: 10px !important;
-      }
-      #roleMenu .menu-btn,
-      #roleMenu .menu-btn:last-child:nth-child(odd) {
-        min-height: 76px !important;
-        padding: 11px 11px !important;
-        gap: 9px !important;
-        font-size: 13.5px !important;
-        border-radius: 16px !important;
-      }
-      #roleMenu .menu-btn .menu-icon-badge {
-        width: 38px !important;
-        height: 38px !important;
-        min-width: 38px !important;
-        max-width: 38px !important;
-        border-radius: 11px !important;
-      }
-    }
-  </style>
 </head>
 <body class="no-select">
   <div id="splashScreen" class="splash-screen" dir="rtl">
@@ -3619,1317 +3484,1469 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true });
       }
     }
-    setInterval(runBackgroundRefresh, AUTO_REFRESH_MS);
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") runBackgroundRefresh(); });
-    window.applyTranslations();
-    window.upgradeDateInputs(document);
-    const savedSession = window.loadSavedSession();
-    if (savedSession) {
-      if (savedSession.phone === BUILT_IN_ADMIN.phone && savedSession.role === "admin") {
-        savedSession.photoUrl = savedSession.photoUrl || getCachedAdminPhoto();
-      }
-      window.appState.currentUser = savedSession;
-      window.openPortal({ preserveSection: false });
+    let lastResumeSyncAt = 0;
+    let resumeSyncTimer = null;
+    function scheduleSafeResumeSync() {
+      if (resumeSyncTimer) clearTimeout(resumeSyncTimer);
+      resumeSyncTimer = setTimeout(() => {
+        if (document.visibilityState && document.visibilityState !== "visible") return;
+        if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+        if (isUserActivelyScrolling()) return;
+        const now = Date.now();
+        if (now - lastResumeSyncAt < 8000) return;
+        lastResumeSyncAt = now;
+        if (window.appState.handlers.refreshOnReopen) {
+          window.appState.handlers.refreshOnReopen().catch(() => {});
+        } else {
+          runBackgroundRefresh().catch(() => {});
+        }
+      }, 900);
     }
+    setInterval(() => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      runBackgroundRefresh().catch(() => {});
+    }, AUTO_REFRESH_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") scheduleSafeResumeSync();
+    });
+    window.addEventListener("pageshow", (e) => {
+      if (e && e.persisted) scheduleSafeResumeSync();
+    });
+    window.addEventListener("online", () => {
+      scheduleSafeResumeSync();
+    });
+    const imgModal = el("imgPreviewModal");
+    const imgModalViewport = el("imgModalViewport");
+    const imgModalTag = el("imgPreviewTag");
+    const imgModalTitle = el("imgPreviewTitle");
+    const closeImgModalBtn = el("closeImgModalBtn");
+    let zoomScale = 1, panX = 0, panY = 0, panStartX = 0, panStartY = 0, panBaseX = 0, panBaseY = 0;
+    let isOneFingerPanning = false, pinchStartDist = 0, pinchStartScale = 1, lastTapTime = 0;
+    function clampPan() {
+      if (zoomScale <= 1 || !imgModalTag || !imgModalViewport) { panX = 0; panY = 0; return; }
+      const baseW = imgModalTag.offsetWidth || imgModalViewport.clientWidth;
+      const baseH = imgModalTag.offsetHeight || imgModalViewport.clientHeight;
+      const maxPanX = Math.max(40, ((baseW * zoomScale) - imgModalViewport.clientWidth) * 0.65);
+      const maxPanY = Math.max(40, ((baseH * zoomScale) - imgModalViewport.clientHeight) * 0.65);
+      panX = Math.min(maxPanX, Math.max(-maxPanX, panX));
+      panY = Math.min(maxPanY, Math.max(-maxPanY, panY));
+    }
+    function applyImageTransform() {
+      if (!imgModalTag) return;
+      if (zoomScale <= 1) {
+        zoomScale = 1; panX = 0; panY = 0;
+        imgModalTag.style.transformOrigin = "50% 50%";
+        imgModalTag.style.transform = "translate3d(0px, 0px, 0) scale(1)";
+      } else {
+        clampPan();
+        imgModalTag.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoomScale})`;
+      }
+    }
+    function setZoomAtPoint(nextScale, clientX, clientY) {
+      zoomScale = Math.min(4, Math.max(1, Number(nextScale.toFixed(2))));
+      if (!imgModalTag) return;
+      if (typeof clientX === "number" && typeof clientY === "number") {
+        const rect = imgModalTag.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const ox = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+          const oy = Math.min(100, Math.max(0, ((clientY - rect.top) / rect.height) * 100));
+          imgModalTag.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
+        }
+      }
+      if (zoomScale <= 1) { panX = 0; panY = 0; }
+      applyImageTransform();
+    }
+    function getTouchDistance(t1, t2) { return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY); }
+    function getTouchMidpoint(t1, t2) { return { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 }; }
+    function resetImageViewerState() {
+      zoomScale = 1; panX = 0; panY = 0; panStartX = 0; panStartY = 0; panBaseX = 0; panBaseY = 0;
+      isOneFingerPanning = false; pinchStartDist = 0; pinchStartScale = 1;
+      applyImageTransform();
+    }
+    function closeImageModal() {
+      if (!imgModal) return;
+      resetImageViewerState();
+      if (imgModalTag) imgModalTag.src = "";
+      const printBtn = el("modalPrintBtn");
+      if (printBtn) {
+        printBtn.style.display = "none";
+        printBtn.onclick = null;
+      }
+      const directSaveBtn = el("modalDirectSaveBtn");
+      if (directSaveBtn) {
+        directSaveBtn.style.display = "none";
+        directSaveBtn.onclick = null;
+      }
+      const openBlobBtn = el("modalOpenBlobBtn");
+      if (openBlobBtn) {
+        openBlobBtn.style.display = "none";
+        openBlobBtn.onclick = null;
+      }
+      const statusMsgEl = el("imgModalStatusMsg");
+      if (statusMsgEl) statusMsgEl.textContent = "";
+      imgModal.classList.remove("open");
+    }
+    if (imgModalViewport) {
+      imgModalViewport.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          e.preventDefault(); isOneFingerPanning = false;
+          pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]); pinchStartScale = zoomScale;
+          const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+          setZoomAtPoint(zoomScale, mid.x, mid.y);
+        } else if (e.touches.length === 1) {
+          const now = Date.now(); const t = e.touches[0];
+          if (now - lastTapTime < 300) {
+            e.preventDefault(); isOneFingerPanning = false;
+            setZoomAtPoint(zoomScale > 1 ? 1 : 2.2, t.clientX, t.clientY);
+            lastTapTime = 0; return;
+          }
+          lastTapTime = now;
+          if (zoomScale > 1) {
+            e.preventDefault(); isOneFingerPanning = true;
+            panStartX = t.clientX; panStartY = t.clientY; panBaseX = panX; panBaseY = panY;
+          }
+        }
+      }, { passive: false });
+      imgModalViewport.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          const curDist = getTouchDistance(e.touches[0], e.touches[1]);
+          const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+          setZoomAtPoint(pinchStartScale * (curDist / pinchStartDist), mid.x, mid.y);
+        } else if (e.touches.length === 1 && isOneFingerPanning && zoomScale > 1) {
+          e.preventDefault();
+          const t = e.touches[0];
+          panX = panBaseX + (t.clientX - panStartX); panY = panBaseY + (t.clientY - panStartY);
+          applyImageTransform();
+        }
+      }, { passive: false });
+      imgModalViewport.addEventListener("touchend", (e) => {
+        if (e.touches.length < 2) pinchStartDist = 0;
+        if (e.touches.length === 0) isOneFingerPanning = false;
+        else if (e.touches.length === 1 && zoomScale > 1) {
+          isOneFingerPanning = true; panStartX = e.touches[0].clientX; panStartY = e.touches[0].clientY;
+          panBaseX = panX; panBaseY = panY;
+        }
+      });
+      imgModalViewport.addEventListener("dblclick", (e) => { e.preventDefault(); setZoomAtPoint(zoomScale > 1 ? 1 : 2.2, e.clientX, e.clientY); });
+      imgModalViewport.addEventListener("wheel", (e) => { e.preventDefault(); setZoomAtPoint(zoomScale + (e.deltaY < 0 ? 0.35 : -0.35), e.clientX, e.clientY); }, { passive: false });
+    }
+    if (el("modalZoomInBtn")) el("modalZoomInBtn").addEventListener("click", () => setZoomAtPoint(zoomScale + 0.5));
+    if (el("modalZoomOutBtn")) el("modalZoomOutBtn").addEventListener("click", () => setZoomAtPoint(zoomScale - 0.5));
+    if (el("modalZoomResetBtn")) el("modalZoomResetBtn").addEventListener("click", () => resetImageViewerState());
+    if (closeImgModalBtn) closeImgModalBtn.addEventListener("click", closeImageModal);
+    if (imgModal) imgModal.addEventListener("click", (e) => { if (e.target === imgModal) closeImageModal(); });
+    window.openImagePreview = (src, titleText = "", opts = {}) => {
+      if (!src || !imgModal || !imgModalTag) return;
+      resetImageViewerState();
+      imgModalTag.src = src;
+      if (imgModalTitle) imgModalTitle.textContent = titleText || "";
+      const statusMsgEl = el("imgModalStatusMsg");
+      if (statusMsgEl) statusMsgEl.textContent = "";
+      const printBtn = el("modalPrintBtn");
+      if (printBtn) {
+        if (opts && typeof opts.onPrint === "function") {
+          printBtn.textContent = opts.printLabel || (window.appState.lang === "en" ? "Print" : "پرنٹ");
+          printBtn.style.display = "inline-block";
+          printBtn.onclick = () => opts.onPrint(src);
+        } else {
+          printBtn.style.display = "none";
+          printBtn.onclick = null;
+        }
+      }
+      const directSaveBtn = el("modalDirectSaveBtn");
+      if (directSaveBtn) {
+        if (opts && typeof opts.onDirectSave === "function") {
+          directSaveBtn.textContent = opts.directSaveLabel || (window.appState.lang === "en" ? "Save / Share" : "سیو / شیئر");
+          directSaveBtn.style.display = "inline-block";
+          directSaveBtn.onclick = async () => {
+            directSaveBtn.disabled = true;
+            try {
+              await opts.onDirectSave(src);
+            } finally {
+              directSaveBtn.disabled = false;
+            }
+          };
+        } else {
+          directSaveBtn.style.display = "none";
+          directSaveBtn.onclick = null;
+        }
+      }
+      const openBlobBtn = el("modalOpenBlobBtn");
+      if (openBlobBtn) {
+        if (opts && typeof opts.onOpenImage === "function") {
+          openBlobBtn.textContent = opts.openImageLabel || (window.appState.lang === "en" ? "Open Image" : "تصویر کھولیں");
+          openBlobBtn.style.display = "inline-block";
+          openBlobBtn.onclick = () => opts.onOpenImage(src);
+        } else {
+          openBlobBtn.style.display = "none";
+          openBlobBtn.onclick = null;
+        }
+      }
+      imgModal.classList.add("open");
+    };
+    window.applyTranslations();
+    (function restoreSessionImmediately() {
+      const savedSession = window.loadSavedSession();
+      if (savedSession) {
+        if (savedSession.role === "admin" && !savedSession.photoUrl) savedSession.photoUrl = getCachedAdminPhoto();
+        window.appState.currentUser = savedSession;
+        window.openPortal({ preserveSection: false });
+      }
+    })();
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, doc, addDoc, getDoc, getDocs, updateDoc, deleteDoc, setDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     const firebaseConfig = {
-      apiKey: "AIzaSyAkW142y73Z22T82L10A08O27C37Z22T82L10", authDomain: "milad-organization-dhoke-maken.firebaseapp.com",
-      projectId: "milad-organization-dhoke-maken", storageBucket: "milad-organization-dhoke-maken.appspot.com",
-      messagingSenderId: "104876000000", appId: "1:104876000000:web:0000000000000000"
+      apiKey: "AIzaSyAkW8s3Q5dG4F1L2xP7mN9vR0cB6eT2yH8",
+      authDomain: "milad-dhoke-maken.firebaseapp.com",
+      projectId: "milad-dhoke-maken",
+      storageBucket: "milad-dhoke-maken.appspot.com",
+      messagingSenderId: "984712365014",
+      appId: "1:984712365014:web:a7b8c9d0e1f2a3b4c5d6e7"
     };
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     window.appState.dbReady = true;
-    const el = (id) => document.getElementById(id);
-    const t = (key, vars = {}) => window.t(key, vars);
-    const normalizePhone = (raw) => window.normalizePhone(raw);
-    const isValidPhone = (phone) => window.isValidPhone(phone);
-    function isHiddenFromMembers(item) { return Boolean(item && item.hiddenFromMembers === true); }
-    function canSeeRecord(item) { return window.isAdminUser() || !isHiddenFromMembers(item); }
-    function todayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const ADMIN_PROFILE_DOC_ID = "admin_03345049441";
+    const LEDGER_COLLECTION = "accounts_ledger";
+    let cachedUsers = [], cachedFunds = [], cachedLedger = [], cachedExpenses = [], cachedLangar = [], cachedMediaByCategory = { photos: [], videos: [], mahafil: [], information: [] }, cachedComplaints = [];
+    function isNonEmptyValue(v) {
+      return v !== undefined && v !== null && String(v).trim() !== "";
     }
-    function parseDateParts(raw) {
-      if (!raw) return null;
-      const str = String(raw).trim();
-      let m = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
-      if (m) {
-        const yyyy = m[1], mm = m[2].padStart(2, "0"), dd = m[3].padStart(2, "0");
-        return { dd, mm, yyyy, ts: new Date(Number(yyyy), Number(mm) - 1, Number(dd)).getTime(), iso: `${yyyy}-${mm}-${dd}` };
+    function isCompleteLedgerRecord(rec) {
+      if (!rec) return false;
+      const hasType = rec.type === "income" || rec.type === "expense";
+      const hasDate = isNonEmptyValue(rec.date);
+      const hasDetail = isNonEmptyValue(rec.detail) || isNonEmptyValue(rec.detailUr) || isNonEmptyValue(rec.detailEn);
+      const amt = Number(rec.amount);
+      const hasAmount = !Number.isNaN(amt) && amt > 0;
+      return Boolean(hasType && hasDate && hasDetail && hasAmount);
+    }
+    function buildRecordsSignature(list, fieldSelector) {
+      if (!Array.isArray(list) || !list.length) return "empty:0";
+      const parts = list.map((item) => `${item.id || ""}:${fieldSelector(item)}`);
+      return `${list.length}|${parts.join("~")}`;
+    }
+    function computeUserLatestSignatures(user, data) {
+      const role = user.role;
+      const sigs = {};
+      if (role === "admin") {
+        const pendingCount = (data.users || []).filter((u) => u.role !== "public" && u.status === "pending").length;
+        sigs.approvals = `pending:${pendingCount}`;
+        sigs.complaints = buildRecordsSignature(data.complaints || [], (c) => `${c.subject || ""}|${c.message || ""}|${c.adminReply || ""}`);
+      } else {
+        sigs.complaints = buildRecordsSignature((data.complaints || []).filter((c) => c.userPhone === user.phone), (c) => `${c.subject || ""}|${c.message || ""}|${c.adminReply || ""}`);
+        sigs.photos = buildRecordsSignature(data.photos || [], (m) => `${m.title || ""}|${m.date || m.folder || ""}`);
+        sigs.videos = buildRecordsSignature(data.videos || [], (m) => `${m.title || ""}|${m.date || m.folder || ""}`);
+        sigs.mahafil = buildRecordsSignature(data.mahafil || [], (m) => `${m.title || ""}|${m.date || m.folder || ""}`);
+        sigs.information = buildRecordsSignature(data.information || [], (m) => `${m.title || ""}|${m.date || m.folder || ""}`);
+        if (role === "management") {
+          sigs.funds = buildRecordsSignature((data.funds || []).filter((f) => f.memberPhone === user.phone), (f) => `${f.amount || 0}|${f.date || ""}|${f.purpose || ""}`);
+          sigs.expenses = buildRecordsSignature(data.expenses || [], (e) => `${e.title || ""}|${e.date || e.folder || ""}`);
+        } else if (role === "abroad") {
+          sigs.langar = buildRecordsSignature(data.langar || [], (l) => `${l.title || ""}|${l.date || l.folder || ""}`);
+        }
       }
-      m = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
-      if (m) {
-        const dd = m[1].padStart(2, "0"), mm = m[2].padStart(2, "0"), yyyy = m[3];
-        return { dd, mm, yyyy, ts: new Date(Number(yyyy), Number(mm) - 1, Number(dd)).getTime(), iso: `${yyyy}-${mm}-${dd}` };
+      return sigs;
+    }
+    async function fetchAllDataForAlerts(role) {
+      const result = { users: [], complaints: [], photos: [], videos: [], mahafil: [], information: [], funds: [], expenses: [], langar: [] };
+      const tasks = [
+        getDocs(collection(db, "complaints")).then((s) => { result.complaints = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {}),
+        getDocs(collection(db, "photos")).then((s) => { result.photos = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {}),
+        getDocs(collection(db, "videos")).then((s) => { result.videos = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {}),
+        getDocs(collection(db, "mahafil")).then((s) => { result.mahafil = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {}),
+        getDocs(collection(db, "information")).then((s) => { result.information = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {})
+      ];
+      if (role === "admin") {
+        tasks.push(getDocs(collection(db, "users")).then((s) => { result.users = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {}));
+      } else if (role === "management") {
+        tasks.push(getDocs(collection(db, "funds")).then((s) => { result.funds = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {}));
+        tasks.push(getDocs(collection(db, "expenses")).then((s) => { result.expenses = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {}));
+      } else if (role === "abroad") {
+        tasks.push(getDocs(collection(db, "langar")).then((s) => { result.langar = s.docs.map((d) => ({ id: d.id, ...d.data() })); }).catch(() => {}));
       }
-      return null;
+      await Promise.all(tasks);
+      return result;
     }
-    function formatDDMMYYYY(rawDate) { return window.formatDDMMYYYY(rawDate); }
-    function dateSortValue(item) { return window.dateSortValue(item); }
-    function toDirectImageUrl(rawUrl) { return window.toDirectImageUrl(rawUrl); }
-    function isSafeExternalUrl(rawUrl) { return window.isSafeExternalUrl(rawUrl); }
-    function bindDatePreview(inputId, previewId) {
-      const inp = el(inputId), prev = el(previewId);
-      if (!inp || !prev) return;
-      if (!inp.value) inp.value = todayISO();
-      const refreshPrev = () => { prev.innerHTML = `${t("selectedDatePrefix")}${formatDDMMYYYY(inp.value)}`; };
-      refreshPrev(); inp.addEventListener("change", refreshPrev); inp.addEventListener("input", refreshPrev);
+    async function checkAndNotifyNewAlerts({ notifyNewOnly = true } = {}) {
+      const u = window.appState.currentUser;
+      if (!u) return;
+      const data = await fetchAllDataForAlerts(u.role);
+      const latestSigs = computeUserLatestSignatures(u, data);
+      window.appState.latestSignatures = latestSigs;
+      const seenMap = loadSeenAlertMap(u);
+      const isFirstRunForUser = Object.keys(seenMap).length === 0;
+      const unread = {};
+      const newlyArrivedSections = [];
+      Object.entries(latestSigs).forEach(([secKey, sigVal]) => {
+        if (window.appState.activeSection === secKey) {
+          seenMap[secKey] = sigVal;
+          unread[secKey] = false;
+          return;
+        }
+        if (isFirstRunForUser) {
+          const isEmpty = sigVal === "empty:0" || sigVal === "pending:0";
+          if (!isEmpty) { unread[secKey] = true; newlyArrivedSections.push(secKey); }
+          else { seenMap[secKey] = sigVal; unread[secKey] = false; }
+        } else if (seenMap[secKey] !== sigVal) {
+          const isEmpty = sigVal === "empty:0" || sigVal === "pending:0";
+          if (!isEmpty) { unread[secKey] = true; newlyArrivedSections.push(secKey); }
+          else { seenMap[secKey] = sigVal; unread[secKey] = false; }
+        } else { unread[secKey] = Boolean(window.appState.unreadSections && window.appState.unreadSections[secKey]); }
+      });
+      if (isFirstRunForUser) saveSeenAlertMap(u, seenMap);
+      window.appState.unreadSections = unread;
+      renderMenuButtonsOnly();
+      if (typeof window.updateAvatarNotifBadge === "function") window.updateAvatarNotifBadge();
+      if (!notifyNewOnly || !newlyArrivedSections.length) return;
+      const sections = window.getSectionsForRole(u.role);
+      const getSecLabel = (k) => (sections.find((s) => s.key === k) || {}).label || k;
+      if (u.role === "admin") {
+        const hasComp = newlyArrivedSections.includes("complaints");
+        const hasAppr = newlyArrivedSections.includes("approvals");
+        let msgText = "";
+        let targetSec = newlyArrivedSections[0];
+        if (hasComp && hasAppr) msgText = window.t("adminBothAlerts");
+        else if (hasComp) msgText = window.t("adminNewComplaintAlert");
+        else if (hasAppr) msgText = window.t("adminNewApprovalAlert");
+        if (msgText) { showAlertBanner(msgText, targetSec); triggerSystemNotification(window.t("appHeading"), msgText); }
+      } else {
+        let msgText = "";
+        const targetSec = newlyArrivedSections[0];
+        if (newlyArrivedSections.length === 1) msgText = window.t("memberUpdateAlert", { section: getSecLabel(targetSec) });
+        else {
+          const joined = newlyArrivedSections.map(getSecLabel).join(window.appState.lang === "ur" ? "، " : ", ");
+          msgText = window.t("memberMultipleUpdatesAlert", { count: newlyArrivedSections.length, sections: joined });
+        }
+        if (msgText) { showAlertBanner(msgText, targetSec); triggerSystemNotification(window.t("appHeading"), msgText); }
+      }
     }
-    function readFileAsDataUrl(file) {
+    async function syncAdminProfileFromCloud() {
+      try {
+        const snap = await getDoc(doc(db, "users", ADMIN_PROFILE_DOC_ID));
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.password && d.password.length >= 6) setAdminPasswordOverride(d.password);
+          if (d.photoUrl) {
+            setCachedAdminPhoto(d.photoUrl);
+            if (window.appState.currentUser && window.appState.currentUser.role === "admin") {
+              window.appState.currentUser.photoUrl = d.photoUrl;
+              window.saveUserSession(window.appState.currentUser);
+              window.updatePortalHeader();
+            }
+          }
+        }
+      } catch (e) {}
+    }
+    function fileToDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxDim = 900; let w = img.width; let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.onerror = () => resolve(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
-    function isLikelyVideoUrl(rawUrl) {
-      const u = String(rawUrl || "").trim();
-      if (!u) return false;
-      if (/^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be|vimeo\.com|fb\.watch|facebook\.com\/.*\/videos)/i.test(u)) return true;
-      return /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u);
+    el("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const l = window.appState.lang;
+      const name = el("regName").value.trim();
+      const phone = window.normalizePhone(el("regPhone").value);
+      const password = el("regPass").value;
+      const confirmPassword = el("regConfirmPass").value;
+      const role = el("regRole").value;
+      const file = el("regPhotoInput").files && el("regPhotoInput").files[0];
+      if (!name || !phone || !password || !confirmPassword || !role) return window.showAuthMsg(l === "en" ? "Please fill all required fields." : "براہِ کرم تمام ضروری خانے پُر کریں۔", "error");
+      if (!window.isValidPhone(phone)) return window.showAuthMsg(l === "en" ? "Enter a valid phone number." : "درست فون نمبر لکھیں۔", "error");
+      if (password.length < 6) return window.showAuthMsg(l === "en" ? "Password must be at least 6 characters." : "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔", "error");
+      if (password !== confirmPassword) return window.showAuthMsg(l === "en" ? "Password and Confirm Password do not match." : "پاس ورڈ اور کنفرم پاس ورڈ ایک جیسے نہیں ہیں۔", "error");
+      const btn = el("registerBtn"); btn.disabled = true;
+      try {
+        const samePhoneSnap = await getDocs(query(collection(db, "users"), where("phone", "==", phone)));
+        const existingDocs = samePhoneSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (role === "public" && existingDocs.length > 0) { btn.disabled = false; return window.showAuthMsg(window.t("publicNotAllowedExisting"), "error"); }
+        if (existingDocs.some((u) => u.role === role)) { btn.disabled = false; return window.showAuthMsg(window.t("roleAlreadyExists"), "error"); }
+        let photoUrl = "";
+        if (regCropCtrl && regCropCtrl.hasImage()) photoUrl = regCropCtrl.exportCroppedDataUrl(360, 0.78);
+        else if (file) photoUrl = await fileToDataUrl(file);
+        const status = role === "public" ? "active" : "pending";
+        await addDoc(collection(db, "users"), { name, phone, password, role, status, photoUrl, createdAt: serverTimestamp() });
+        el("registerForm").reset(); if (regCropCtrl) regCropCtrl.reset(); btn.disabled = false;
+        window.showAuthMsg(status === "active" ? (l === "en" ? "Account created! You can now log in." : "اکاؤنٹ بن گیا! اب آپ لاگ ان کر سکتے ہیں۔") : (l === "en" ? "Request submitted! Waiting for Admin approval." : "درخواست جمع ہو گئی! ایڈمن کی منظوری کا انتظار کریں۔"), "success");
+      } catch (err) { btn.disabled = false; window.showAuthMsg(`Error: ${err.message}`, "error"); }
+    });
+    async function loginUser(phone, password, selectedDocId = "") {
+      const l = window.appState.lang;
+      const btn = el("loginBtn"); btn.disabled = true;
+      try {
+        const snap = await getDocs(query(collection(db, "users"), where("phone", "==", phone)));
+        const matches = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((u) => u.password === password);
+        if (!matches.length) { btn.disabled = false; return window.showAuthMsg(l === "en" ? "Invalid phone number or password." : "فون نمبر یا پاس ورڈ غلط ہے۔", "error"); }
+        let chosen = matches[0];
+        if (matches.length > 1) {
+          if (!selectedDocId) {
+            const roleNames = { public: window.t("rolePublicLabel"), management: window.t("roleMgmtLabel"), abroad: window.t("roleAbroadLabel"), admin: window.t("roleAdminLabel") };
+            el("loginAccountSelect").innerHTML = matches.map((m) => `<option value="${m.id}">${m.name} (${roleNames[m.role] || m.role})</option>`).join("");
+            el("multiAccountPicker").style.display = "block"; btn.disabled = false;
+            return window.showAuthMsg(window.t("chooseAccountToLogin"), "error");
+          }
+          chosen = matches.find((m) => m.id === selectedDocId) || matches[0];
+        }
+        if (chosen.role !== "public" && chosen.status !== "active") {
+          btn.disabled = false;
+          return window.showAuthMsg(chosen.status === "rejected" ? (l === "en" ? "Your request was rejected by Admin." : "آپ کی درخواست ایڈمن نے مسترد کر دی ہے۔") : (l === "en" ? "Your account is pending Admin approval." : "آپ کا اکاؤنٹ ابھی ایڈمن کی منظوری کے انتظار میں ہے۔"), "error");
+        }
+        btn.disabled = false; el("multiAccountPicker").style.display = "none";
+        window.appState.currentUser = chosen; window.saveUserSession(chosen); window.openPortal({ preserveSection: false });
+      } catch (err) { btn.disabled = false; window.showAuthMsg(`Login error: ${err.message}`, "error"); }
     }
-    let modalScale = 1, modalPanX = 0, modalPanY = 0, modalDragActive = false, modalDragStartX = 0, modalDragStartY = 0, modalDragBaseX = 0, modalDragBaseY = 0;
-    let modalPinchActive = false, modalPinchStartDist = 0, modalPinchStartScale = 1, modalPinchAnchorX = 0, modalPinchAnchorY = 0;
-    let currentModalRawSrc = "", currentModalTitleText = "", isPrintSheetMode = false;
-    function applyModalImageTransform() {
-      const img = el("imgPreviewTag"), vp = el("imgModalViewport");
-      if (!img) return;
-      if (modalScale <= 1) { modalScale = 1; modalPanX = 0; modalPanY = 0; }
-      else if (vp) {
-        const maxX = Math.max(120, (vp.clientWidth * (modalScale - 1)) / 2 + 80);
-        const maxY = Math.max(120, (vp.clientHeight * (modalScale - 1)) / 2 + 80);
-        modalPanX = Math.min(maxX, Math.max(-maxX, modalPanX));
-        modalPanY = Math.min(maxY, Math.max(-maxY, modalPanY));
-      }
-      img.style.transform = `translate3d(${modalPanX.toFixed(1)}px, ${modalPanY.toFixed(1)}px, 0) scale(${modalScale.toFixed(3)})`;
+    window.appState.handlers.loginUser = loginUser;
+    window.appState.handlers.checkAlerts = checkAndNotifyNewAlerts;
+    window.appState.handlers.syncAdminProfile = syncAdminProfileFromCloud;
+    async function loadUsers() {
+      const snap = await getDocs(collection(db, "users"));
+      cachedUsers = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((u) => u.id !== ADMIN_PROFILE_DOC_ID && u.role !== "admin");
     }
-    function setModalStatusText(msg) { const st = el("imgModalStatusMsg"); if (st) st.textContent = msg || ""; }
-    function cleanupModalPrintSheet() {
-      isPrintSheetMode = false;
-      document.body.classList.remove("print-single-image-mode");
-      const ov = document.getElementById("printSheetOverlay");
-      if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    async function loadFunds() {
+      const snap = await getDocs(collection(db, "funds"));
+      cachedFunds = snap.docs.map((d) => window.normalizeFundRecord({ id: d.id, ...d.data() })).sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));
     }
-    function showPrintSheetInModal(dataUrl, titleText) {
-      cleanupModalPrintSheet();
-      isPrintSheetMode = true;
-      currentModalRawSrc = dataUrl; currentModalTitleText = titleText || "Expense Table";
-      modalScale = 1; modalPanX = 0; modalPanY = 0;
-      const img = el("imgPreviewTag"), titleEl = el("imgPreviewTitle"), modal = el("imgPreviewModal");
-      const saveBtn = el("modalDirectSaveBtn"), openBtn = el("modalOpenBlobBtn"), printBtn = el("modalPrintBtn");
-      if (img) { img.src = dataUrl; applyModalImageTransform(); }
-      if (titleEl) titleEl.textContent = currentModalTitleText;
-      setModalStatusText("");
-      if (saveBtn) saveBtn.style.display = "inline-block";
-      if (openBtn) openBtn.style.display = "none";
-      if (printBtn) printBtn.style.display = "inline-block";
-      if (modal) modal.classList.add("open");
+    function normalizeLedgerItem(raw) {
+      const id = raw.id || "";
+      const rawType = String(raw.type || raw.entryType || "").toLowerCase().trim();
+      const type = rawType === "income" || rawType === "inc" || rawType === "آمدن" ? "income" : rawType === "expense" || rawType === "exp" || rawType === "اخراجات" ? "expense" : "";
+      const parsedDate = parseDateParts(raw.date || raw.entryDate || "");
+      const date = parsedDate ? parsedDate.iso : String(raw.date || "").trim();
+      const year = String(raw.year || (parsedDate ? parsedDate.yyyy : "") || "").trim();
+      const detail = String(raw.detail || raw.description || raw.title || raw.note || raw.detailUr || raw.detailEn || "").trim();
+      const detailUr = String(raw.detailUr || (window.hasUrduScript(detail) ? detail : "")).trim();
+      const detailEn = String(raw.detailEn || (!window.hasUrduScript(detail) ? detail : "")).trim();
+      const amount = Number(raw.amount || raw.rupees || 0);
+      const hiddenFromMembers = Boolean(raw.hiddenFromMembers);
+      const _ts = parsedDate ? parsedDate.ts : (raw.createdAt && typeof raw.createdAt.toMillis === "function" ? raw.createdAt.toMillis() : 0);
+      return { id, type, date, year, detail, detailUr, detailEn, amount, hiddenFromMembers, _ts };
     }
-    window.openImagePreviewModal = (src, title = "") => {
-      cleanupModalPrintSheet();
-      currentModalRawSrc = src || ""; currentModalTitleText = title || "";
-      modalScale = 1; modalPanX = 0; modalPanY = 0;
-      const img = el("imgPreviewTag"), titleEl = el("imgPreviewTitle"), modal = el("imgPreviewModal");
-      const saveBtn = el("modalDirectSaveBtn"), openBtn = el("modalOpenBlobBtn"), printBtn = el("modalPrintBtn");
-      if (img) { img.src = src; applyModalImageTransform(); }
-      if (titleEl) titleEl.textContent = title;
-      setModalStatusText("");
-      if (saveBtn) saveBtn.style.display = "none";
-      if (openBtn) openBtn.style.display = "none";
-      if (printBtn) printBtn.style.display = "none";
-      if (modal) modal.classList.add("open");
-    };
-    async function dataUrlToBlob(dataUrl) {
-      const resp = await fetch(dataUrl);
-      return await resp.blob();
+    async function loadLedger() {
+      const snap = await getDocs(collection(db, LEDGER_COLLECTION));
+      cachedLedger = snap.docs.map((d) => normalizeLedgerItem({ id: d.id, ...d.data() })).filter(isCompleteLedgerRecord).sort((a, b) => window.dateSortValue(a) - window.dateSortValue(b));
     }
-    function triggerBlobDownload(blob, fileName) {
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl; a.download = fileName; a.rel = "noopener";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-      return blobUrl;
+    async function loadCategoryMedia(cat) {
+      const snap = await getDocs(collection(db, cat));
+      const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      list.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));
+      if (cat === "expenses") cachedExpenses = list;
+      else if (cat === "langar") cachedLangar = list;
+      else cachedMediaByCategory[cat] = list;
+      return list;
     }
-    if (el("modalZoomInBtn")) el("modalZoomInBtn").addEventListener("click", () => { modalScale = Math.min(5, modalScale + 0.35); applyModalImageTransform(); });
-    if (el("modalZoomOutBtn")) el("modalZoomOutBtn").addEventListener("click", () => { modalScale = Math.max(1, modalScale - 0.35); applyModalImageTransform(); });
-    if (el("modalZoomResetBtn")) el("modalZoomResetBtn").addEventListener("click", () => { modalScale = 1; modalPanX = 0; modalPanY = 0; applyModalImageTransform(); });
-    if (el("modalPrintBtn")) {
-      el("modalPrintBtn").addEventListener("click", () => {
-        if (!currentModalRawSrc || !/^data:image\//i.test(currentModalRawSrc)) return;
-        let ov = document.getElementById("printSheetOverlay");
-        if (!ov) {
-          ov = document.createElement("div");
-          ov.id = "printSheetOverlay";
-          const pImg = document.createElement("img");
-          pImg.src = currentModalRawSrc; pImg.alt = currentModalTitleText || "Expense Table";
-          ov.appendChild(pImg); document.body.appendChild(ov);
+    async function loadComplaints() {
+      const snap = await getDocs(collection(db, "complaints"));
+      cachedComplaints = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => {
+        const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+        const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+        return tb - ta;
+      });
+    }
+    function renderMediaCards(list, isVideo, colName) {
+      const l = window.appState.lang;
+      const isAdmin = window.isAdminUser();
+      if (!list.length) return `<div class='item-box'>${window.t(isVideo ? "noFolders" : "noImages", { title: colName })}</div>`;
+      return list.map((item) => {
+        const safeUrl = window.toDirectImageUrl(item.src);
+        const allowExternal = window.isSafeExternalUrl(safeUrl);
+        const isHiddenFromMembers = Boolean(item.hiddenFromMembers);
+        let mediaHtml = "";
+        if (isVideo) {
+          mediaHtml = allowExternal ? `<div style="margin-top:6px;"><a class="btn btn-sm btn-edit" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${window.t("openVideo")}</a></div>` : `<div class="img-fallback">${window.t("imgNotDirect")}</div>`;
         } else {
-          const pImg = ov.querySelector("img");
-          if (pImg) pImg.src = currentModalRawSrc;
+          mediaHtml = `<img class="content-img" src="${safeUrl}" alt="${item.title || ""}" data-preview-src="${safeUrl}" data-preview-title="${(item.title || "").replace(/"/g, "&quot;")}" onerror="this.style.display='none'; var fb=this.nextElementSibling; if(fb) fb.style.display='block';" /><div class="img-fallback" style="display:none;">${window.t("imgNotDirect")}${allowExternal ? `<br><a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${window.t("openLink")}</a>` : ""}</div>`;
         }
-        document.body.classList.add("print-single-image-mode");
-        setTimeout(() => { window.print(); }, 80);
-      });
+        const visBadgeHtml = isAdmin ? `<span class="vis-status-pill ${isHiddenFromMembers ? "hidden" : "shown"}">${isHiddenFromMembers ? window.t("statusHiddenFromMembers") : window.t("statusShownToMembers")}</span>` : "";
+        const visBtnHtml = isAdmin ? `<button type="button" class="btn btn-sm ${isHiddenFromMembers ? "btn-vis-show" : "btn-vis-hide"}" data-toggle-vis-id="${item.id}" data-cur-hidden="${isHiddenFromMembers ? "1" : "0"}">${isHiddenFromMembers ? window.t("showToMembersBtn") : window.t("hideFromMembersBtn")}</button>` : "";
+        const actionsHtml = isAdmin ? `<div class="card-action-btns">${visBtnHtml}<button type="button" class="btn btn-sm btn-edit" data-edit-media-id="${item.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-media-id="${item.id}">${window.t("deleteBtn")}</button></div>` : "";
+        return `<div class="record-card ${isAdmin && isHiddenFromMembers ? "is-hidden-from-members" : ""}" data-media-card="${item.id}"><div class="record-card-top"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="date-badge">${window.formatDDMMYYYY(item.date || item.folder)}</span>${visBadgeHtml}</div>${actionsHtml}</div><div class="record-title">${item.title || ""}</div>${mediaHtml}</div>`;
+      }).join("");
     }
-    window.addEventListener("afterprint", () => {
-      if (isPrintSheetMode) {
-        document.body.classList.remove("print-single-image-mode");
-        const ov = document.getElementById("printSheetOverlay");
-        if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
-      }
-    });
-    if (el("modalDirectSaveBtn")) {
-      el("modalDirectSaveBtn").addEventListener("click", async () => {
-        if (!currentModalRawSrc || !/^data:image\//i.test(currentModalRawSrc)) return;
-        const saveBtn = el("modalDirectSaveBtn");
-        if (saveBtn) saveBtn.disabled = true;
-        try {
-          const blob = await dataUrlToBlob(currentModalRawSrc);
-          const safeName = `${(currentModalTitleText || "Expense_Table").replace(/[^a-zA-Z0-9_-]+/g, "_")}.png`;
-          if (navigator.share && typeof File !== "undefined") {
-            const fileObj = new File([blob], safeName, { type: "image/png" });
-            if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
-              await navigator.share({ title: currentModalTitleText || "Expense Table", files: [fileObj] });
-              setModalStatusText(window.appState.lang === "ur" ? "تصویر شیئر / سیو ہو گئی۔" : "Image shared / saved.");
-              return;
-            }
-          }
-          triggerBlobDownload(blob, safeName);
-          setModalStatusText(window.appState.lang === "ur" ? "تصویر ڈاؤن لوڈ ہو گئی۔" : "Image downloaded.");
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
+    function bindMediaCardEvents(container, colName, isVideo) {
+      if (!container) return;
+      container.querySelectorAll("img.content-img[data-preview-src]").forEach((imgTag) => {
+        imgTag.addEventListener("click", () => {
+          const src = imgTag.getAttribute("data-preview-src");
+          const title = imgTag.getAttribute("data-preview-title") || "";
+          if (src) window.openImagePreview(src, title);
+        });
+      });
+      if (!window.isAdminUser()) return;
+      container.querySelectorAll("[data-toggle-vis-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-toggle-vis-id");
+          const curHidden = btn.getAttribute("data-cur-hidden") === "1";
+          const nextHidden = !curHidden;
+          btn.disabled = true;
           try {
-            const blob = await dataUrlToBlob(currentModalRawSrc);
-            const safeName = `${(currentModalTitleText || "Expense_Table").replace(/[^a-zA-Z0-9_-]+/g, "_")}.png`;
-            triggerBlobDownload(blob, safeName);
-            setModalStatusText(window.appState.lang === "ur" ? "تصویر ڈاؤن لوڈ ہو گئی۔" : "Image downloaded.");
-          } catch (e2) {
-            setModalStatusText(window.appState.lang === "ur" ? "براہِ کرم تصویر کو دبا کر سیو کریں۔" : "Long-press the image to save.");
+            await updateDoc(doc(db, colName, id), { hiddenFromMembers: nextHidden });
+            invalidateSectionCache(colName);
+            window.showAdminMsg(window.t(nextHidden ? "hiddenFromMembersSuccess" : "shownToMembersSuccess"), "success");
+            await renderMediaSection(colName, isVideo, { silent: true });
+          } catch (err) {
+            btn.disabled = false;
+            window.showAdminMsg(err && err.message ? err.message : "Error", "error");
           }
-        } finally { if (saveBtn) saveBtn.disabled = false; }
+        });
       });
-    }
-    if (el("modalOpenBlobBtn")) {
-      el("modalOpenBlobBtn").addEventListener("click", async () => {
-        if (!currentModalRawSrc || !/^data:image\//i.test(currentModalRawSrc)) return;
-        try {
-          const blob = await dataUrlToBlob(currentModalRawSrc);
-          const blobUrl = URL.createObjectURL(blob);
-          window.open(blobUrl, "_blank", "noopener");
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-        } catch (e) {}
-      });
-    }
-    const modalViewport = el("imgModalViewport");
-    if (modalViewport) {
-      const touchDist = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
-      modalViewport.addEventListener("touchstart", (e) => {
-        if (!el("imgPreviewModal") || !el("imgPreviewModal").classList.contains("open")) return;
-        const rect = modalViewport.getBoundingClientRect();
-        if (e.touches.length === 2) {
-          e.preventDefault(); modalDragActive = false; modalPinchActive = true;
-          modalPinchStartDist = touchDist(e.touches[0], e.touches[1]); modalPinchStartScale = modalScale;
-          const midX = ((e.touches[0].clientX + e.touches[1].clientX) / 2) - (rect.left + rect.width / 2);
-          const midY = ((e.touches[0].clientY + e.touches[1].clientY) / 2) - (rect.top + rect.height / 2);
-          modalPinchAnchorX = (midX - modalPanX) / modalScale; modalPinchAnchorY = (midY - modalPanY) / modalScale;
-        } else if (e.touches.length === 1) {
-          e.preventDefault(); modalPinchActive = false; modalDragActive = true;
-          modalDragStartX = e.touches[0].clientX; modalDragStartY = e.touches[0].clientY;
-          modalDragBaseX = modalPanX; modalDragBaseY = modalPanY;
-        }
-      }, { passive: false });
-      modalViewport.addEventListener("touchmove", (e) => {
-        if (!el("imgPreviewModal") || !el("imgPreviewModal").classList.contains("open")) return;
-        const rect = modalViewport.getBoundingClientRect();
-        if (e.touches.length === 2 && modalPinchActive && modalPinchStartDist > 0) {
-          e.preventDefault();
-          const curDist = touchDist(e.touches[0], e.touches[1]);
-          const nextScale = Math.min(5, Math.max(1, modalPinchStartScale * (curDist / modalPinchStartDist)));
-          const midX = ((e.touches[0].clientX + e.touches[1].clientX) / 2) - (rect.left + rect.width / 2);
-          const midY = ((e.touches[0].clientY + e.touches[1].clientY) / 2) - (rect.top + rect.height / 2);
-          modalScale = nextScale; modalPanX = midX - modalPinchAnchorX * modalScale; modalPanY = midY - modalPinchAnchorY * modalScale;
-          applyModalImageTransform();
-        } else if (e.touches.length === 1 && modalDragActive) {
-          e.preventDefault();
-          modalPanX = modalDragBaseX + (e.touches[0].clientX - modalDragStartX);
-          modalPanY = modalDragBaseY + (e.touches[0].clientY - modalDragStartY);
-          applyModalImageTransform();
-        }
-      }, { passive: false });
-      modalViewport.addEventListener("touchend", (e) => {
-        if (e.touches.length < 2) { modalPinchActive = false; modalPinchStartDist = 0; }
-        if (e.touches.length === 0) modalDragActive = false;
-        else if (e.touches.length === 1) {
-          modalDragActive = true; modalDragStartX = e.touches[0].clientX; modalDragStartY = e.touches[0].clientY;
-          modalDragBaseX = modalPanX; modalDragBaseY = modalPanY;
-        }
-      });
-      modalViewport.addEventListener("mousedown", (e) => {
-        if (e.button !== 0) return;
-        e.preventDefault(); modalDragActive = true;
-        modalDragStartX = e.clientX; modalDragStartY = e.clientY;
-        modalDragBaseX = modalPanX; modalDragBaseY = modalPanY;
-      });
-      window.addEventListener("mousemove", (e) => {
-        if (!modalDragActive) return;
-        modalPanX = modalDragBaseX + (e.clientX - modalDragStartX);
-        modalPanY = modalDragBaseY + (e.clientY - modalDragStartY);
-        applyModalImageTransform();
-      });
-      window.addEventListener("mouseup", () => { modalDragActive = false; });
-      modalViewport.addEventListener("wheel", (e) => {
-        e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.15 : 0.86;
-        modalScale = Math.min(5, Math.max(1, modalScale * factor));
-        applyModalImageTransform();
-      }, { passive: false });
-    }
-    el("closeImgModalBtn").addEventListener("click", () => {
-      cleanupModalPrintSheet();
-      el("imgPreviewModal").classList.remove("open");
-      el("imgPreviewTag").src = "";
-      modalScale = 1; modalPanX = 0; modalPanY = 0; applyModalImageTransform();
-    });
-    document.addEventListener("click", (e) => {
-      const img = e.target.closest("img.content-img, .avatar-sm, .avatar-md");
-      if (img && img.src) {
-        if (img.classList.contains("avatar-sm") && window.appState.currentUser && window.appState.currentUser.role === "admin") {
-          const badge = el("portalAvatarBadge");
-          const hasUnread = badge && badge.classList.contains("show");
-          if (hasUnread) {
-            const unread = (window.appState && window.appState.unreadSections) || {};
-            const targetSec = unread.complaints ? "complaints" : (unread.approvals ? "approvals" : null);
-            if (targetSec && typeof openSectionWindow === "function") {
-              openSectionWindow(targetSec);
-              return;
-            }
-          }
-        }
-        window.openImagePreviewModal(img.src, img.alt || "");
-      }
-    });
-    function renderMediaRecordCard(item, { isVideo = false, showDateBadge = true, colName = "", sectionKey = "" } = {}) {
-      const u = window.appState.currentUser;
-      const isAdmin = Boolean(u && u.role === "admin");
-      const hiddenFlag = isHiddenFromMembers(item);
-      const canEditDelete = Boolean(isAdmin && colName);
-      const rawSrc = String(item.src || "").trim();
-      const isDataImage = /^data:image\//i.test(rawSrc);
-      const directImgUrl = isDataImage ? rawSrc : toDirectImageUrl(rawSrc);
-      const safeHref = isSafeExternalUrl(rawSrc) ? rawSrc : "";
-      let mediaHtml = "";
-      if (isVideo) {
-        if (safeHref) mediaHtml = `<a class="btn btn-sm btn-edit" href="${safeHref}" target="_blank" rel="noopener noreferrer">${t("openVideo")}</a>`;
-      } else if (directImgUrl && (isDataImage || isSafeExternalUrl(directImgUrl))) {
-        mediaHtml = `<img class="content-img" src="${directImgUrl}" alt="${item.title || ""}" loading="lazy" decoding="async" data-img-fallback />`;
-        if (safeHref) mediaHtml += `<div class="img-fallback" data-fallback-msg style="display:none;">${t("imgNotDirect")}<br><a class="btn btn-sm btn-edit" style="margin-top:6px;" href="${safeHref}" target="_blank" rel="noopener noreferrer">${t("openLink")}</a></div>`;
-      } else if (safeHref) {
-        mediaHtml = `<a class="btn btn-sm btn-edit" href="${safeHref}" target="_blank" rel="noopener noreferrer">${t("openLink")}</a>`;
-      }
-      const statusBadgeHtml = isAdmin
-        ? `<span class="vis-status-pill ${hiddenFlag ? "hidden" : "shown"}">${hiddenFlag ? t("statusHiddenFromMembers") : t("statusShownToMembers")}</span>`
-        : "";
-      const visBtnHtml = isAdmin && colName
-        ? `<button type="button" class="btn btn-sm ${hiddenFlag ? "btn-vis-show" : "btn-vis-hide"}" data-toggle-vis>${hiddenFlag ? t("showToMembersBtn") : t("hideFromMembersBtn")}</button>`
-        : "";
-      const actionsHtml = canEditDelete
-        ? `<div class="card-action-btns">${visBtnHtml}<button type="button" class="btn btn-sm btn-edit" data-edit>${t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del>${t("deleteBtn")}</button></div>`
-        : "";
-      const card = document.createElement("div");
-      card.className = "record-card" + (isAdmin && hiddenFlag ? " is-hidden-from-members" : "");
-      card.innerHTML = `
-        <div class="record-card-top">
-          <div>${showDateBadge && item.date ? `<span class="date-badge">${formatDDMMYYYY(item.date)}</span>` : ""} ${statusBadgeHtml}</div>
-          ${actionsHtml}
-        </div>
-        <div class="record-title">${item.title || ""}</div>
-        ${mediaHtml}`;
-      const imgEl = card.querySelector("img[data-img-fallback]");
-      const fbEl = card.querySelector("[data-fallback-msg]");
-      if (imgEl && fbEl) imgEl.addEventListener("error", () => { imgEl.style.display = "none"; fbEl.style.display = "block"; });
-      if (canEditDelete) {
-        const visBtn = card.querySelector("[data-toggle-vis]");
-        if (visBtn) {
-          visBtn.addEventListener("click", async () => {
-            if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-            visBtn.disabled = true;
-            try {
-              const nextHidden = !hiddenFlag;
-              await updateDoc(doc(db, colName, item.id), { hiddenFromMembers: nextHidden });
-              if (sectionKey) invalidateSectionCache(sectionKey);
-              window.showAdminMsg(nextHidden ? t("hiddenFromMembersSuccess") : t("shownToMembersSuccess"), "success");
-              if (window.appState.activeSection && window.appState.handlers.selectSection) {
-                await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true });
-              }
-            } catch (err) {
-              visBtn.disabled = false;
-              window.showAdminMsg(err && err.message ? err.message : "Failed", "error");
-            }
-          });
-        }
-        card.querySelector("[data-edit]").addEventListener("click", () => {
-          if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-          window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-          window.appState.editWindowOpen = true;
+      container.querySelectorAll("[data-edit-media-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-edit-media-id");
+          const pool = colName === "expenses" ? cachedExpenses : colName === "langar" ? cachedLangar : cachedMediaByCategory[colName] || [];
+          const item = pool.find((x) => x.id === id);
+          if (!item) return;
+          window.appState.editReturnScrollY = window.scrollY || 0;
           window.appState.editContext = { type: "media", item, isVideo, colName };
-          window.renderAdminEditWindow(window.appState.activeSection);
+          window.appState.editWindowOpen = true;
+          syncAddWindowVisibility(window.appState.activeSection);
           window.scrollTo({ top: 0, behavior: "instant" });
         });
-        card.querySelector("[data-del]").addEventListener("click", () => {
-          if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-          window.showInlineConfirm(card, t("confirmDelete"), async () => {
-            await deleteDoc(doc(db, colName, item.id));
-            if (sectionKey) invalidateSectionCache(sectionKey);
-            window.showAdminMsg(t("deletedMsg"), "success");
-            if (window.appState.activeSection && window.appState.handlers.selectSection) {
-              await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true });
-            }
+      });
+      container.querySelectorAll("[data-del-media-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-del-media-id");
+          const card = container.querySelector(`[data-media-card="${id}"]`);
+          window.showInlineConfirm(card, window.t("confirmDelete"), async () => {
+            await deleteDoc(doc(db, colName, id));
+            invalidateSectionCache(colName);
+            window.showAdminMsg(window.t("deletedMsg"), "success");
+            await renderMediaSection(colName, isVideo, { silent: true });
           });
         });
+      });
+    }
+    async function renderMediaSection(category, isVideo, { silent = false } = {}) {
+      const area = el("contentArea");
+      const titleMap = { photos: window.t("photosTitle"), videos: window.t("videosTitle"), mahafil: window.t("mahafilTitle"), information: window.t("informationTitle"), expenses: window.t("expensesTitle"), langar: window.t("langarTitle") };
+      const secTitle = titleMap[category] || category;
+      const isAdmin = window.isAdminUser();
+      const secCacheKey = `media_${category}_${isAdmin ? "admin" : "member"}`;
+      const cachedSec = readSectionCache(secCacheKey);
+      if (!silent && cachedSec) {
+        area.innerHTML = renderMediaCards(cachedSec, isVideo, secTitle);
+        bindMediaCardEvents(area, category, isVideo);
+      } else if (!silent && !cachedSec) {
+        area.innerHTML = `<div class='item-box'>${window.t("loading")}</div>`;
       }
-      return card;
+      const list = await loadCategoryMedia(category);
+      const visibleList = isAdmin ? list : list.filter((item) => !item.hiddenFromMembers);
+      writeSectionCache(secCacheKey, visibleList);
+      if (window.appState.activeSection !== category || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
+      area.innerHTML = renderMediaCards(visibleList, isVideo, secTitle);
+      bindMediaCardEvents(area, category, isVideo);
     }
-    async function loadPublicCategory(category, hostEl, { silent = false } = {}) {
-      const cacheKey = `media_${category}_${window.isAdminUser() ? "admin" : "member"}`;
-      const renderItems = (items) => {
-        const visibleItems = items.filter(canSeeRecord);
-        visibleItems.sort((a, b) => dateSortValue(b) - dateSortValue(a));
-        hostEl.innerHTML = "";
-        if (!visibleItems.length) {
-          hostEl.innerHTML = `<div class="item-box">${t("noFolders", { title: t(category + "Title") })}</div>`;
-          return;
-        }
-        visibleItems.forEach((item) => {
-          hostEl.appendChild(renderMediaRecordCard(item, { isVideo: category === "videos", showDateBadge: true, colName: "publicMedia", sectionKey: `media_${category}` }));
-        });
-      };
-      const cached = readSectionCache(cacheKey);
-      if (cached) renderItems(cached);
-      else if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      const snap = await getDocs(query(collection(db, "publicMedia"), where("category", "==", category)));
-      const items = [];
-      snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
-      writeSectionCache(cacheKey, items);
-      renderItems(items);
-    }
-    async function loadExpenses(hostEl, { silent = false } = {}) {
-      const cacheKey = `expenses_${window.isAdminUser() ? "admin" : "member"}`;
-      const renderItems = (items) => {
-        const visibleItems = items.filter(canSeeRecord);
-        visibleItems.sort((a, b) => dateSortValue(b) - dateSortValue(a));
-        hostEl.innerHTML = "";
-        if (!visibleItems.length) {
-          hostEl.innerHTML = `<div class="item-box">${t("noImages", { title: t("expensesTitle") })}</div>`;
-          return;
-        }
-        visibleItems.forEach((item) => {
-          hostEl.appendChild(renderMediaRecordCard(item, { isVideo: false, showDateBadge: true, colName: "expenses", sectionKey: "expenses" }));
-        });
-      };
-      const cached = readSectionCache(cacheKey);
-      if (cached) renderItems(cached);
-      else if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      const snap = await getDocs(collection(db, "expenses"));
-      const items = [];
-      snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
-      writeSectionCache(cacheKey, items);
-      renderItems(items);
-    }
-    async function loadLangar(hostEl, { silent = false } = {}) {
-      const cacheKey = `langar_${window.isAdminUser() ? "admin" : "member"}`;
-      const renderItems = (items) => {
-        const visibleItems = items.filter(canSeeRecord);
-        visibleItems.sort((a, b) => dateSortValue(b) - dateSortValue(a));
-        hostEl.innerHTML = "";
-        if (!visibleItems.length) {
-          hostEl.innerHTML = `<div class="item-box">${t("noFolders", { title: t("langarTitle") })}</div>`;
-          return;
-        }
-        visibleItems.forEach((item) => {
-          hostEl.appendChild(renderMediaRecordCard(item, { isVideo: false, showDateBadge: true, colName: "langarItems", sectionKey: "langar" }));
-        });
-      };
-      const cached = readSectionCache(cacheKey);
-      if (cached) renderItems(cached);
-      else if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      const snap = await getDocs(collection(db, "langarItems"));
-      const items = [];
-      snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
-      writeSectionCache(cacheKey, items);
-      renderItems(items);
-    }
+    window.appState.handlers.saveMediaRecordEdit = async (colName, id, payload) => {
+      await updateDoc(doc(db, colName, id), payload);
+      invalidateSectionCache(colName);
+      await loadCategoryMedia(colName);
+    };
+    window.appState.handlers.fileToDataUrl = fileToDataUrl;
     window.appState.handlers.bindSectionMediaAdd = (category) => {
       const isVideo = category === "videos";
-      el("secAddMediaBtn").addEventListener("click", async () => {
-        if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
+      const addBtn = el("secAddMediaBtn");
+      if (!addBtn) return;
+      addBtn.addEventListener("click", async () => {
         const l = window.appState.lang;
-        const date = el("secMediaDate").value, title = el("secMediaTitle").value.trim();
+        const dateVal = el("secMediaDate").value;
+        const title = el("secMediaTitle").value.trim();
         let src = el("secMediaUrl").value.trim();
-        const fileInp = el("secMediaFile");
-        const file = fileInp && fileInp.files ? fileInp.files[0] : null;
-        if (file && !isVideo) src = await readFileAsDataUrl(file);
-        if (!date || !title || !src) return window.showAdminMsg(l === "en" ? "Select date and enter title and link/photo." : "تاریخ منتخب کریں اور عنوان و لنک/تصویر درج کریں۔", "error");
-        if (isVideo && !isSafeExternalUrl(src)) return window.showAdminMsg(l === "en" ? "Enter a valid video URL starting with http:// or https://" : "درست ویڈیو لنک (http:// یا https://) درج کریں۔", "error");
-        if (!isVideo && !/^data:image\//i.test(src) && !isSafeExternalUrl(src)) return window.showAdminMsg(l === "en" ? "Enter a valid image URL or choose an image file." : "درست تصویر کا لنک درج کریں یا تصویر فائل منتخب کریں۔", "error");
-        const p = parseDateParts(date);
-        if (p && p.yyyy && typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(p.yyyy);
-        el("secAddMediaBtn").disabled = true;
+        const file = !isVideo && el("secMediaFile").files ? el("secMediaFile").files[0] : null;
+        if (!dateVal || !title) return window.showAdminMsg(l === "en" ? "Select date and enter title." : "تاریخ منتخب کریں اور عنوان درج کریں۔", "error");
+        const parsedD = parseDateParts(dateVal);
+        if (parsedD && parsedD.yyyy && typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(parsedD.yyyy);
+        addBtn.disabled = true;
         try {
-          await addDoc(collection(db, "publicMedia"), { category, folder: date, date, title, src, createdAt: serverTimestamp() });
-          invalidateSectionCache(`media_${category}`);
-          window.appState.addWindowOpen = false;
-          window.showAdminMsg(l === "en" ? "Saved successfully." : "انٹری کامیابی سے محفوظ ہو گئی۔", "success");
-          if (window.appState.handlers.selectSection) await window.appState.handlers.selectSection(category, { silent: false });
-        } finally { if (el("secAddMediaBtn")) el("secAddMediaBtn").disabled = false; }
+          if (file && !isVideo) src = await fileToDataUrl(file);
+          if (!src) { addBtn.disabled = false; return window.showAdminMsg(l === "en" ? "Provide a link or choose an image file." : "لنک لکھیں یا تصویر فائل منتخب کریں۔", "error"); }
+          await addDoc(collection(db, category), { folder: dateVal, date: dateVal, title, src, createdAt: serverTimestamp() });
+          invalidateSectionCache(category);
+          addBtn.disabled = false; window.appState.addWindowOpen = false;
+          window.showAdminMsg(l === "en" ? "Saved successfully." : "کامیابی سے محفوظ ہو گیا۔", "success");
+          syncAddWindowVisibility(category); await renderMediaSection(category, isVideo, { silent: false });
+        } catch (err) { addBtn.disabled = false; window.showAdminMsg(`Error: ${err.message}`, "error"); }
       });
     };
     window.appState.handlers.bindSectionExpenseAdd = () => {
-      el("secAddExpBtn").addEventListener("click", async () => {
-        if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
+      const addBtn = el("secAddExpBtn");
+      if (!addBtn) return;
+      addBtn.addEventListener("click", async () => {
         const l = window.appState.lang;
-        const date = el("secExpDate").value, title = el("secExpTitle").value.trim();
+        const dateVal = el("secExpDate").value;
+        const title = el("secExpTitle").value.trim();
         let src = el("secExpUrl").value.trim();
-        const fileInp = el("secExpFile"), file = fileInp && fileInp.files ? fileInp.files[0] : null;
-        if (file) src = await readFileAsDataUrl(file);
-        if (!date || !title || !src) return window.showAdminMsg(l === "en" ? "Select date and enter title and photo/URL." : "تاریخ منتخب کریں اور عنوان و تصویر درج کریں۔", "error");
-        if (!/^data:image\//i.test(src) && !isSafeExternalUrl(src)) return window.showAdminMsg(l === "en" ? "Enter a valid image URL or choose an image file." : "درست تصویر کا لنک درج کریں یا تصویر فائل منتخب کریں۔", "error");
-        const p = parseDateParts(date);
-        if (p && p.yyyy && typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(p.yyyy);
-        el("secAddExpBtn").disabled = true;
+        const file = el("secExpFile").files ? el("secExpFile").files[0] : null;
+        if (!dateVal || !title) return window.showAdminMsg(l === "en" ? "Select date and enter title." : "تاریخ منتخب کریں اور عنوان درج کریں۔", "error");
+        const parsedD = parseDateParts(dateVal);
+        if (parsedD && parsedD.yyyy && typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(parsedD.yyyy);
+        addBtn.disabled = true;
         try {
-          await addDoc(collection(db, "expenses"), { date, title, src, createdAt: serverTimestamp() });
+          if (file) src = await fileToDataUrl(file);
+          if (!src) { addBtn.disabled = false; return window.showAdminMsg(l === "en" ? "Provide an image URL or choose an image file." : "تصویر کا لنک لکھیں یا تصویر فائل منتخب کریں۔", "error"); }
+          await addDoc(collection(db, "expenses"), { folder: dateVal, date: dateVal, title, src, createdAt: serverTimestamp() });
           invalidateSectionCache("expenses");
-          window.appState.addWindowOpen = false;
+          addBtn.disabled = false; window.appState.addWindowOpen = false;
           window.showAdminMsg(l === "en" ? "Expense photo saved." : "اخراجات کی تصویر محفوظ ہو گئی۔", "success");
-          if (window.appState.handlers.selectSection) await window.appState.handlers.selectSection("expenses", { silent: false });
-        } finally { if (el("secAddExpBtn")) el("secAddExpBtn").disabled = false; }
+          syncAddWindowVisibility("expenses"); await renderMediaSection("expenses", false, { silent: false });
+        } catch (err) { addBtn.disabled = false; window.showAdminMsg(`Error: ${err.message}`, "error"); }
       });
     };
-    function getLedgerEntryYear(entry) {
-      if (entry && entry.year && /^\d{4}$/.test(String(entry.year).trim())) return String(entry.year).trim();
-      const p = parseDateParts(entry && entry.date);
-      return p && p.yyyy ? p.yyyy : "";
+    function getMemberNameByPhone(phone) {
+      const found = cachedUsers.find((m) => m.phone === phone);
+      return found ? found.name : phone;
     }
-    function getLedgerEntryDetail(entry) {
-      const lang = window.appState.lang || "ur";
-      if (lang === "ur") return (entry.detailUr && String(entry.detailUr).trim()) || (entry.detailEn && String(entry.detailEn).trim()) || (entry.detail && String(entry.detail).trim()) || "-";
-      return (entry.detailEn && String(entry.detailEn).trim()) || (entry.detailUr && String(entry.detailUr).trim()) || (entry.detail && String(entry.detail).trim()) || "-";
+    window.appState.handlers.getMemberDisplayName = getMemberNameByPhone;
+    function renderFundsTableRows(list, includeMemberCol, includeActionsCol, tableKey) {
+      return list.map((f) => {
+        const memberName = f.memberName || getMemberNameByPhone(f.memberPhone);
+        const memberCell = includeMemberCol ? `<td>${memberName}</td>` : "";
+        const actionsCell = includeActionsCol ? `<td><div class="row-actions" data-fund-row="${f.id}"><button type="button" class="btn btn-sm btn-edit" data-edit-fund-id="${f.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-fund-id="${f.id}">${window.t("deleteBtn")}</button></div></td>` : "";
+        return `<tr data-fund-tr="${tableKey}_${f.id}"><td>${window.formatDDMMYYYY(f.date)}</td>${memberCell}<td>${Number(f.amount || 0).toLocaleString()}</td><td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td>${actionsCell}</tr>`;
+      }).join("");
     }
-    async function renderExpenseSheetAsDataUrl(entries, yearLabel) {
-      const l = window.appState.lang || "ur";
-      const rows = entries.filter((e) => e.type === "expense").sort((a, b) => dateSortValue(a) - dateSortValue(b));
-      const totalAmt = rows.reduce((s, r) => s + Number(r.amount || 0), 0);
-      const mid = Math.ceil(rows.length / 2);
-      const leftRows = rows.slice(0, mid), rightRows = rows.slice(mid);
-      const maxPairRows = Math.max(leftRows.length, rightRows.length, 1);
-      const isUr = l === "ur";
-      const bannerText = isUr ? `سال ${yearLabel}ء کے اخراجات` : `Expenses of Year ${yearLabel}`;
-      const dateHdr = isUr ? "تاریخ" : "Date", detailHdr = isUr ? "اخراجات کی تفصیل" : "Expense Detail", amtHdr = isUr ? "رقم" : "Amount", totalHdr = isUr ? "مجموعی اخراجات" : "Total Expenses";
-      const colW = 1400, rowH = 44, bannerH = 66, headerH = 48, totalH = 54, pad = 20;
-      const totalCanvasH = pad * 2 + bannerH + headerH + (maxPairRows * rowH) + totalH;
-      const canvas = document.createElement("canvas");
-      canvas.width = colW + pad * 2; canvas.height = totalCanvasH;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const x0 = pad, y0 = pad, halfW = colW / 2, dateW = Math.round(halfW * 0.24), amtW = Math.round(halfW * 0.20), descW = halfW - dateW - amtW;
-      const fontFamily = isUr ? '"Noto Nastaliq Urdu", "Poppins", Arial, sans-serif' : '"Poppins", Arial, sans-serif';
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3; ctx.strokeRect(x0, y0, colW, bannerH + headerH + maxPairRows * rowH + totalH);
-      ctx.fillStyle = "#0f172a"; ctx.font = `900 30px ${fontFamily}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(bannerText, x0 + colW / 2, y0 + bannerH / 2 + 2);
-      ctx.beginPath(); ctx.moveTo(x0, y0 + bannerH); ctx.lineTo(x0 + colW, y0 + bannerH); ctx.stroke();
-      const hdrTop = y0 + bannerH;
-      ctx.fillStyle = "#0f172a"; ctx.fillRect(x0, hdrTop, colW, headerH);
-      ctx.fillStyle = "#ffffff"; ctx.font = `800 18px ${fontFamily}`;
-      const drawHalfHeaders = (hx) => {
-        ctx.textAlign = "center";
-        ctx.fillText(dateHdr, hx + dateW / 2, hdrTop + headerH / 2 + 1);
-        ctx.fillText(detailHdr, hx + dateW + descW / 2, hdrTop + headerH / 2 + 1);
-        ctx.fillText(amtHdr, hx + dateW + descW + amtW / 2, hdrTop + headerH / 2 + 1);
-      };
-      drawHalfHeaders(x0); drawHalfHeaders(x0 + halfW);
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-      for (let i = 0; i < maxPairRows; i++) {
-        const ry = hdrTop + headerH + i * rowH;
-        if (i % 2 === 1) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(x0 + 1, ry + 1, colW - 2, rowH - 2); }
-        ctx.beginPath(); ctx.moveTo(x0, ry); ctx.lineTo(x0 + colW, ry); ctx.stroke();
-        const drawHalfRow = (hx, rec) => {
-          if (!rec) return;
-          const p = parseDateParts(rec.date);
-          const dStr = p ? `${p.dd}/${p.mm}/${p.yyyy}` : (rec.date || "-");
-          const descStr = getLedgerEntryDetail(rec);
-          const amtStr = Number(rec.amount || 0).toLocaleString();
-          ctx.fillStyle = "#0f172a"; ctx.font = `700 16px ${fontFamily}`;
-          ctx.textAlign = "center"; ctx.fillText(dStr, hx + dateW / 2, ry + rowH / 2 + 1);
-          ctx.textAlign = isUr ? "right" : "left";
-          ctx.fillText(descStr, isUr ? (hx + dateW + descW - 10) : (hx + dateW + 10), ry + rowH / 2 + 1);
-          ctx.textAlign = "right"; ctx.fillText(amtStr, hx + dateW + descW + amtW - 10, ry + rowH / 2 + 1);
-        };
-        drawHalfRow(x0, leftRows[i]); drawHalfRow(x0 + halfW, rightRows[i]);
-      }
-      const totY = hdrTop + headerH + maxPairRows * rowH;
-      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(x0 + 1, totY + 1, colW - 2, totalH - 2);
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(x0, totY); ctx.lineTo(x0 + colW, totY); ctx.stroke();
-      ctx.fillStyle = "#0f172a"; ctx.font = `900 22px ${fontFamily}`;
-      ctx.textAlign = isUr ? "right" : "left";
-      ctx.fillText(totalHdr, isUr ? (x0 + colW - 18) : (x0 + 18), totY + totalH / 2 + 1);
-      ctx.textAlign = "left";
-      ctx.fillText(totalAmt.toLocaleString(), x0 + 18, totY + totalH / 2 + 1);
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-      [x0 + dateW, x0 + dateW + descW, x0 + halfW, x0 + halfW + dateW, x0 + halfW + dateW + descW].forEach((vx) => {
-        ctx.beginPath(); ctx.moveTo(vx, hdrTop); ctx.lineTo(vx, totY); ctx.stroke();
-      });
-      return canvas.toDataURL("image/png");
-    }
-    async function loadAccountsLedger(hostEl, { silent = false } = {}) {
-      const u = window.appState.currentUser;
-      const isAdmin = Boolean(u && u.role === "admin");
-      const cacheKey = `accounts_ledger_${isAdmin ? "admin" : "member"}`;
-      let allEntries = [];
-      const renderLedgerUI = (entries) => {
-        allEntries = entries.filter((e) => isAdmin || !isHiddenFromMembers(e));
-        const selectedYear = window.appState.ledgerYear || "__ALL__";
-        const activeTab = window.appState.ledgerViewTab || "both_separate";
-        const yearsSet = new Set(["2026"]);
-        allEntries.forEach((e) => { const y = getLedgerEntryYear(e); if (y) yearsSet.add(y); });
-        const orderedYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
-        const filteredEntries = selectedYear === "__ALL__" ? allEntries : allEntries.filter((e) => getLedgerEntryYear(e) === selectedYear);
-        const totalIncome = filteredEntries.filter((e) => e.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
-        const totalExpense = filteredEntries.filter((e) => e.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
-        const availableBalance = totalIncome - totalExpense;
-        const yearOptionsHtml = [`<option value="__ALL__" ${selectedYear === "__ALL__" ? "selected" : ""}>${t("allYearsOption")}</option>`, ...orderedYears.map((y) => `<option value="${y}" ${selectedYear === y ? "selected" : ""}>${y}</option>`)].join("");
-        const yearHeadingLabel = selectedYear === "__ALL__" ? t("allYearsOption") : selectedYear;
-        const incomeRows = filteredEntries.filter((e) => e.type === "income").sort((a, b) => dateSortValue(a) - dateSortValue(b));
-        const expenseRows = filteredEntries.filter((e) => e.type === "expense").sort((a, b) => dateSortValue(a) - dateSortValue(b));
-        const buildSingleColumnRowsHtml = (rows, typeKey) => {
-          if (!rows.length) return `<tr><td colspan="3" style="text-align:center;">${t("noLedgerEntries")}</td></tr>`;
-          return rows.map((r) => {
-            const adminBtns = isAdmin ? `<button type="button" class="cell-edit-btn" data-ledger-edit="${r.id}" title="${t("editBtn")}">${t("editBtn")}</button><button type="button" class="cell-del-btn" data-ledger-del="${r.id}" title="${t("deleteBtn")}">${t("deleteBtn")}</button>` : "";
-            return `<tr><td style="white-space:nowrap; text-align:center;">${formatDDMMYYYY(r.date)}</td><td dir="auto">${getLedgerEntryDetail(r)}${adminBtns ? `<span style="margin-inline-start:6px;">${adminBtns}</span>` : ""}</td><td style="text-align:right; font-weight:800; white-space:nowrap;" dir="ltr">${Number(r.amount || 0).toLocaleString()}</td></tr>`;
-          }).join("");
-        };
-        const incomeTableHtml = `<div class="classic-exp-sheet" id="ledgerIncomeSheet"><div class="classic-exp-banner">${t("yearIncomeHeading", { year: yearHeadingLabel })}</div><table class="classic-exp-table"><thead><tr><th style="width:20%;">${t("colShortDate")}</th><th style="width:56%;">${t("colIncDetail")}</th><th style="width:24%;">${t("colAmountShort")}</th></tr></thead><tbody>${buildSingleColumnRowsHtml(incomeRows, "income")}<tr class="total-row"><td colspan="2">${t("totalIncSheetLabel")}</td><td style="text-align:right;" dir="ltr">${totalIncome.toLocaleString()}</td></tr></tbody></table></div>`;
-        const classicExpenseSheetHtml = `<div class="classic-exp-sheet" id="ledgerClassicExpenseSheet"><div class="classic-exp-banner">${t("yearSheetHeading", { year: yearHeadingLabel })}</div><table class="classic-exp-table"><thead><tr><th style="width:20%;">${t("colShortDate")}</th><th style="width:56%;">${t("colExpDetail")}</th><th style="width:24%;">${t("colAmountShort")}</th></tr></thead><tbody>${buildSingleColumnRowsHtml(expenseRows, "expense")}<tr class="total-row"><td colspan="2">${t("totalExpSheetLabel")}</td><td style="text-align:right;" dir="ltr">${totalExpense.toLocaleString()}</td></tr></tbody></table></div>`;
-        let activeTablesHtml = "";
-        if (activeTab === "income_only") activeTablesHtml = incomeTableHtml;
-        else if (activeTab === "expense_only") activeTablesHtml = classicExpenseSheetHtml;
-        else activeTablesHtml = `${incomeTableHtml}${classicExpenseSheetHtml}`;
-        hostEl.innerHTML = `
-          <div class="ledger-balance-card ${availableBalance < 0 ? "negative" : ""}">
-            <div class="ledger-balance-title">${t("currentBalanceLabel")} (${yearHeadingLabel})</div>
-            <div class="ledger-balance-amount">${availableBalance.toLocaleString()}</div>
-            <div class="ledger-summary-pills">
-              <span class="ledger-pill-in">${t("totalIncomeLabel")}: ${totalIncome.toLocaleString()}</span>
-              <span class="ledger-pill-out">${t("totalExpenseLabel")}: ${totalExpense.toLocaleString()}</span>
-            </div>
-          </div>
-          <div class="ledger-toolbar">
-            <div class="ledger-year-wrap">
-              <label for="ledgerYearSelect">${t("selectLedgerYear")}</label>
-              <select id="ledgerYearSelect" class="date-ltr">${yearOptionsHtml}</select>
-            </div>
-            ${isAdmin ? `<div style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" id="openAddIncomeBtn" class="btn btn-sm btn-approve">${t("addIncomeEntryBtn")}</button><button type="button" id="openAddExpenseBtn" class="btn btn-sm btn-danger">${t("addExpenseEntryBtn")}</button></div>` : ""}
-          </div>
-          <div class="ledger-view-tabs">
-            <button type="button" class="ledger-view-btn ${activeTab === "both_separate" ? "active" : ""}" data-ledger-tab="both_separate">${window.appState.lang === "ur" ? "دونوں ٹیبلز" : "Both Tables"}</button>
-            <button type="button" class="ledger-view-btn ${activeTab === "income_only" ? "active" : ""}" data-ledger-tab="income_only">${t("tabIncomeOnlyTable")}</button>
-            <button type="button" class="ledger-view-btn ${activeTab === "expense_only" ? "active" : ""}" data-ledger-tab="expense_only">${t("tabClassicExpenseSheet")}</button>
-          </div>
-          <div id="ledgerFormHost" style="display:none;"></div>
-          <div id="ledgerTablesHost">${activeTablesHtml}</div>
-          <div class="ledger-share-bar">
-            ${isAdmin ? `<button type="button" id="shareExpensesToSectionBtn" class="btn btn-edit">${t("shareExpTableBtn")}</button>` : ""}
-          </div>`;
-        const yrSel = el("ledgerYearSelect");
-        if (yrSel) {
-          if (typeof window.attachYearRangeScrollHelper === "function") {
-            window.attachYearRangeScrollHelper(yrSel);
-          }
-          yrSel.addEventListener("change", () => {
-            window.appState.ledgerYear = yrSel.value;
-            if (/^\d{4}$/.test(String(yrSel.value)) && typeof window.setStickyEntryYear === "function") {
-              window.setStickyEntryYear(yrSel.value);
-            }
-            renderLedgerUI(allEntries);
-          });
-        }
-        hostEl.querySelectorAll("[data-ledger-tab]").forEach((btn) => {
-          btn.addEventListener("click", () => { window.appState.ledgerViewTab = btn.getAttribute("data-ledger-tab"); renderLedgerUI(allEntries); });
+    function bindFundTableActions(container, list, onChanged) {
+      if (!container) return;
+      container.querySelectorAll("[data-edit-fund-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-edit-fund-id");
+          const item = list.find((x) => x.id === id);
+          if (!item) return;
+          window.appState.editReturnScrollY = window.scrollY || 0;
+          window.appState.editContext = { type: "fund", item };
+          window.appState.editWindowOpen = true;
+          syncAddWindowVisibility(window.appState.activeSection);
+          window.scrollTo({ top: 0, behavior: "instant" });
         });
-        if (isAdmin) {
-          const openLedgerAddWindow = (entryType) => {
-            const targetYear = selectedYear !== "__ALL__"
-              ? selectedYear
-              : (typeof window.getStickyEntryYear === "function" ? window.getStickyEntryYear() : String(Math.max(2026, new Date().getFullYear())));
-            if (typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(targetYear);
-            const nowParsed = parseDateParts(todayISO()) || { dd: "01", mm: "01" };
-            const clampedDay = String(Math.min(Number(nowParsed.dd), new Date(Number(targetYear), Number(nowParsed.mm), 0).getDate())).padStart(2, "0");
-            const defaultDateIso = `${targetYear}-${nowParsed.mm}-${clampedDay}`;
-            window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-            window.appState.editWindowOpen = true;
-            window.appState.editContext = {
-              type: "ledger_add",
-              entryType: entryType === "income" ? "income" : "expense",
-              defaultDate: defaultDateIso,
-              defaultYear: targetYear
-            };
-            window.renderAdminEditWindow(window.appState.activeSection);
-            window.scrollTo({ top: 0, behavior: "instant" });
-          };
-          if (el("openAddIncomeBtn")) el("openAddIncomeBtn").addEventListener("click", () => openLedgerAddWindow("income"));
-          if (el("openAddExpenseBtn")) el("openAddExpenseBtn").addEventListener("click", () => openLedgerAddWindow("expense"));
-          hostEl.querySelectorAll("[data-ledger-edit]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const id = btn.getAttribute("data-ledger-edit");
-              const found = allEntries.find((x) => x.id === id);
-              if (!found) return;
-              window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-              window.appState.editWindowOpen = true;
-              window.appState.editContext = { type: "ledger", item: found };
-              window.renderAdminEditWindow(window.appState.activeSection);
-              window.scrollTo({ top: 0, behavior: "instant" });
-            });
+      });
+      container.querySelectorAll("[data-del-fund-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-del-fund-id");
+          const tr = btn.closest("tr");
+          window.showInlineConfirm(tr ? tr.lastElementChild : container, window.t("confirmDelete"), async () => {
+            await deleteDoc(doc(db, "funds", id));
+            invalidateSectionCache("funds");
+            window.showAdminMsg(window.t("deletedMsg"), "success");
+            if (onChanged) await onChanged();
           });
-          hostEl.querySelectorAll("[data-ledger-del]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const id = btn.getAttribute("data-ledger-del");
-              const found = allEntries.find((x) => x.id === id);
-              if (!found) return;
-              const parentCell = btn.closest("td");
-              window.showInlineConfirm(parentCell || hostEl, t("confirmDelete"), async () => {
-                await deleteDoc(doc(db, "accountsLedger", found.id));
-                invalidateSectionCache("accounts_ledger");
-                window.showAdminMsg(t("deletedMsg"), "success");
-                await loadAccountsLedger(hostEl, { silent: true });
-              });
-            });
-          });
-          if (el("shareExpensesToSectionBtn")) {
-            el("shareExpensesToSectionBtn").addEventListener("click", async () => {
-              if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-              const shareBtn = el("shareExpensesToSectionBtn");
-              if (shareBtn) shareBtn.disabled = true;
-              try {
-                const expDataUrl = await renderExpenseSheetAsDataUrl(filteredEntries, yearHeadingLabel);
-                const expTitle = window.appState.lang === "ur" ? `سال ${yearHeadingLabel}ء کے اخراجات` : `Expenses of Year ${yearHeadingLabel}`;
-                const shareDate = selectedYear !== "__ALL__" && /^\d{4}$/.test(selectedYear) ? `${selectedYear}-12-31` : todayISO();
-                await addDoc(collection(db, "expenses"), { date: shareDate, title: expTitle, src: expDataUrl, createdAt: serverTimestamp() });
-                invalidateSectionCache("expenses");
-                window.showAdminMsg(t("sharedToExpensesMsg"), "success");
-              } catch (err) { window.showAdminMsg(err && err.message ? err.message : "Share failed", "error"); }
-              finally { if (el("shareExpensesToSectionBtn")) el("shareExpensesToSectionBtn").disabled = false; }
-            });
-          }
-        }
-      };
-      const cached = readSectionCache(cacheKey);
-      if (cached) renderLedgerUI(cached);
-      else if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      const snap = await getDocs(collection(db, "accountsLedger"));
-      const entries = [];
-      snap.forEach((d) => entries.push({ id: d.id, ...d.data() }));
-      writeSectionCache(cacheKey, entries);
-      renderLedgerUI(entries);
+        });
+      });
     }
-    window.appState.handlers.addLedgerRecord = async (payload) => {
-      if (!window.isAdminUser()) throw new Error(t("adminOnlyActionError"));
-      await addDoc(collection(db, "accountsLedger"), { ...payload, createdAt: serverTimestamp() });
-      invalidateSectionCache("accounts_ledger");
-    };
-    window.appState.handlers.saveLedgerRecordEdit = async (item, payload) => {
-      if (!window.isAdminUser()) throw new Error(t("adminOnlyActionError"));
-      await updateDoc(doc(db, "accountsLedger", item.id), { ...payload });
-      invalidateSectionCache("accounts_ledger");
-    };
-    window.appState.handlers.saveFundRecordEdit = async (fundId, payload) => {
-      if (!window.isAdminUser()) throw new Error(t("adminOnlyActionError"));
-      await updateDoc(doc(db, "funds", fundId), { ...payload });
+    window.appState.handlers.saveFundRecordEdit = async (id, payload) => {
+      await updateDoc(doc(db, "funds", id), payload);
       invalidateSectionCache("funds");
+      await loadFunds();
     };
-    window.appState.handlers.saveMediaRecordEdit = async (colName, docId, payload) => {
-      if (!window.isAdminUser()) throw new Error(t("adminOnlyActionError"));
-      await updateDoc(doc(db, colName, docId), { ...payload });
-      if (colName === "expenses") invalidateSectionCache("expenses");
-      else if (colName === "langarItems") invalidateSectionCache("langar");
-      else if (colName === "publicMedia") invalidateSectionCache("media_");
-    };
-    window.appState.handlers.saveComplaintReplyEdit = async (complaintId, replyText) => {
-      if (!window.isAdminUser()) throw new Error(t("adminOnlyActionError"));
-      await updateDoc(doc(db, "complaints", complaintId), { adminReply: replyText, repliedAt: serverTimestamp() });
-      invalidateSectionCache("complaints");
-    };
-    async function loadUserFunds(hostEl, { silent = false } = {}) {
-      const u = window.appState.currentUser;
-      const cacheKey = `funds_user_${u.phone}`;
-      const renderFunds = (items) => {
-        items.sort((a, b) => dateSortValue(b) - dateSortValue(a));
-        const total = items.reduce((sum, f) => sum + Number(f.amount || 0), 0);
-        if (!items.length) { hostEl.innerHTML = `<div class="item-box">${t("noFunds")}</div>`; return; }
-        let html = `<h4>${t("fundsTitle", { total: total.toLocaleString() })}</h4><div class="table-wrap"><table><thead><tr><th>${t("colDate")}</th><th>${t("colAmount")}</th><th>${t("colPurpose")}</th></tr></thead><tbody>`;
-        items.forEach((f) => { html += `<tr><td>${formatDDMMYYYY(f.date)}</td><td>${Number(f.amount || 0).toLocaleString()}</td><td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td></tr>`; });
-        html += `</tbody></table></div>`;
-        hostEl.innerHTML = html;
-      };
-      const cached = readSectionCache(cacheKey);
-      if (cached) renderFunds(cached);
-      else if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      const snap = await getDocs(query(collection(db, "funds"), where("memberPhone", "==", u.phone)));
-      const items = [];
-      snap.forEach((d) => items.push(window.normalizeFundRecord({ id: d.id, ...d.data() })));
-      writeSectionCache(cacheKey, items);
-      renderFunds(items);
-    }
-    async function loadAdminFundsAndMembers(hostEl, { silent = false } = {}) {
-      const cacheKey = "funds_members_admin_v1";
-      let membersList = [], fundsList = [];
-      const getMemberNameByPhone = (phone) => {
-        const m = membersList.find((x) => x.phone === phone);
-        return m ? m.name : phone;
-      };
-      window.appState.handlers.getMemberDisplayName = getMemberNameByPhone;
-      if (!window.appState.activeFundsMembersTab) window.appState.activeFundsMembersTab = "funds_details";
-      const renderAll = () => {
-        const activeTopTab = window.appState.activeFundsMembersTab;
-        const filterSearch = (window.appState.fundMemberSearchQuery || "").trim().toLowerCase();
-        const selectedPhone = window.appState.selectedFundMemberPhone || "__ALL__";
-        const memberDirSearch = (window.appState.memberDirectorySearchQuery || "").trim().toLowerCase();
-        const activeMemberGroup = window.appState.activeMemberGroup || "management";
-        const filteredMemberOptions = membersList.filter((m) => !filterSearch || String(m.name || "").toLowerCase().includes(filterSearch) || String(m.phone || "").toLowerCase().includes(filterSearch));
-        const hasSelectedInFiltered = selectedPhone === "__ALL__" || filteredMemberOptions.some((m) => m.phone === selectedPhone);
-        const effectiveSelectedPhone = hasSelectedInFiltered ? selectedPhone : "__ALL__";
-        const memberOptionsHtml = [`<option value="__ALL__" ${effectiveSelectedPhone === "__ALL__" ? "selected" : ""}>${t("allMembersOption")}</option>`, ...filteredMemberOptions.map((m) => `<option value="${m.phone}" ${effectiveSelectedPhone === m.phone ? "selected" : ""}>${m.name} (${m.phone})</option>`)].join("");
-        const filteredFunds = effectiveSelectedPhone === "__ALL__" ? fundsList : fundsList.filter((f) => f.memberPhone === effectiveSelectedPhone);
-        filteredFunds.sort((a, b) => dateSortValue(b) - dateSortValue(a));
-        const filteredTotal = filteredFunds.reduce((sum, f) => sum + Number(f.amount || 0), 0);
-        const selectedMemberObj = effectiveSelectedPhone === "__ALL__" ? null : membersList.find((m) => m.phone === effectiveSelectedPhone);
-        const totalBannerText = effectiveSelectedPhone === "__ALL__" ? `${t("allMembersTotalLabel")}: ${filteredTotal.toLocaleString()}` : `${t("memberTotalLabel", { name: selectedMemberObj ? selectedMemberObj.name : effectiveSelectedPhone })}: ${filteredTotal.toLocaleString()}`;
-        const addMemberFundBtnHtml = effectiveSelectedPhone !== "__ALL__" ? `<button type="button" id="openMemberFundAddBtn" class="btn btn-sm btn-primary" style="width:auto;">${t("addFundBtn")}</button>` : "";
-        let fundsRowsHtml = "";
-        if (!filteredFunds.length) fundsRowsHtml = `<tr><td colspan="5">${t("noFunds")}</td></tr>`;
-        else {
-          filteredFunds.forEach((f) => {
-            const mName = f.memberName || getMemberNameByPhone(f.memberPhone);
-            fundsRowsHtml += `<tr data-fund-id="${f.id}"><td>${formatDDMMYYYY(f.date)}</td><td>${mName}</td><td>${Number(f.amount || 0).toLocaleString()}</td><td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td><td><div class="row-actions" style="margin-top:0;"><button type="button" class="btn btn-sm btn-edit" data-fund-edit="${f.id}">${t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-fund-del="${f.id}">${t("deleteBtn")}</button></div></td></tr>`;
-          });
-        }
-        const fundsDetailsSectionHtml = `
-          <div class="filter-panel-box">
-            <div class="filter-grid-2">
-              <div class="field" style="margin-bottom:4px;"><label for="fundMemberSearchInput">${t("lblFundSearch")}</label><input id="fundMemberSearchInput" type="text" value="${(window.appState.fundMemberSearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${t("fundSearchPlaceholder")}" /></div>
-              <div class="field" style="margin-bottom:4px;"><label for="fundMemberFilterSelect">${t("lblFundSelectFilter")}</label><select id="fundMemberFilterSelect">${memberOptionsHtml}</select></div>
-            </div>
-          </div>
-          <div class="member-total-banner"><span>${totalBannerText}</span>${addMemberFundBtnHtml}</div>
-          <h4>${t("admFundsTableTitle")}</h4>
-          <div class="table-wrap"><table><thead><tr><th>${t("colDate")}</th><th>${t("colMember")}</th><th>${t("colAmount")}</th><th>${t("colPurpose")}</th><th>${t("colActions")}</th></tr></thead><tbody>${fundsRowsHtml}</tbody></table></div>`;
-        const mgmtMembers = membersList.filter((m) => m.role === "management");
-        const abroadMembers = membersList.filter((m) => m.role === "abroad");
-        const publicMembers = membersList.filter((m) => m.role === "public");
-        const groupCounts = { management: mgmtMembers.length, abroad: abroadMembers.length, public: publicMembers.length };
-        const roleLabelMap = { management: t("roleMgmtLabel"), abroad: t("roleAbroadLabel"), public: t("rolePublicLabel") };
-        const statusLabelMap = { active: t("statusActive"), pending: t("statusPending"), rejected: t("statusRejected") };
-        const currentGroupList = activeMemberGroup === "abroad" ? abroadMembers : activeMemberGroup === "public" ? publicMembers : mgmtMembers;
-        const searchedGroupList = currentGroupList.filter((m) => !memberDirSearch || String(m.name || "").toLowerCase().includes(memberDirSearch) || String(m.phone || "").toLowerCase().includes(memberDirSearch));
-        let membersRowsHtml = "";
-        if (!searchedGroupList.length) membersRowsHtml = `<tr><td colspan="5">${t("noMembersFound")}</td></tr>`;
-        else {
-          searchedGroupList.forEach((m) => {
-            const avatarSrc = m.photoUrl || "https://i.ibb.co/XrskqR8V/1795839946109.jpg";
-            membersRowsHtml += `<tr data-member-doc="${m.id}"><td><img class="avatar-sm" src="${avatarSrc}" alt="${m.name}" loading="lazy" decoding="async" /></td><td>${m.name}</td><td>${m.phone}</td><td>${statusLabelMap[m.status] || m.status}</td><td><button type="button" class="btn btn-sm btn-danger" data-remove-member="${m.id}">${t("removeMemberBtn")}</button></td></tr>`;
-          });
-        }
-        const registeredMembersSectionHtml = `
-          <h4>${t("admH5", { count: membersList.length })}</h4>
-          <div class="field"><label for="memberDirectorySearchInput">${t("lblMemberSearch")}</label><input id="memberDirectorySearchInput" type="text" value="${(window.appState.memberDirectorySearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${t("memberSearchPlaceholder")}" /></div>
-          <div class="sub-tabs">
-            <button type="button" class="sub-tab-btn ${activeMemberGroup === "management" ? "active" : ""}" data-mgroup="management">${t("subTabMgmt", { count: groupCounts.management })}</button>
-            <button type="button" class="sub-tab-btn ${activeMemberGroup === "abroad" ? "active" : ""}" data-mgroup="abroad">${t("subTabAbroad", { count: groupCounts.abroad })}</button>
-            <button type="button" class="sub-tab-btn ${activeMemberGroup === "public" ? "active" : ""}" data-mgroup="public">${t("subTabPublic", { count: groupCounts.public })}</button>
-          </div>
-          <div class="table-wrap"><table><thead><tr><th>${t("profilePhotoTitle")}</th><th>${t("regName")}</th><th>${t("colPhone")}</th><th>${t("colStatus")}</th><th>${t("colActions")}</th></tr></thead><tbody>${membersRowsHtml}</tbody></table></div>`;
-        hostEl.innerHTML = `<div class="sticky-sub-nav"><button type="button" class="sticky-sub-btn ${activeTopTab === "funds_details" ? "active" : ""}" data-fm-tab="funds_details">${t("tabFundsDetailsBtn")}</button><button type="button" class="sticky-sub-btn ${activeTopTab === "registered_members" ? "active" : ""}" data-fm-tab="registered_members">${t("tabRegisteredMembersBtn")}</button></div>${activeTopTab === "registered_members" ? registeredMembersSectionHtml : fundsDetailsSectionHtml}`;
-        const hdrZone = document.querySelector(".sticky-header-zone"), subNav = hostEl.querySelector(".sticky-sub-nav");
-        if (hdrZone && subNav) subNav.style.top = Math.max(0, hdrZone.offsetHeight - 1) + "px";
-        hostEl.querySelectorAll("[data-fm-tab]").forEach((btn) => {
-          btn.addEventListener("click", () => { window.appState.activeFundsMembersTab = btn.getAttribute("data-fm-tab"); renderAll(); window.scrollTo({ top: 0, behavior: "instant" }); });
-        });
-        const fundSearchInp = el("fundMemberSearchInput");
-        if (fundSearchInp) {
-          fundSearchInp.addEventListener("input", () => {
-            window.appState.fundMemberSearchQuery = fundSearchInp.value;
-            const curVal = fundSearchInp.value, curPos = fundSearchInp.selectionStart;
-            renderAll();
-            const nextInp = el("fundMemberSearchInput");
-            if (nextInp) { nextInp.focus(); if (typeof curPos === "number") nextInp.setSelectionRange(curPos, curPos); }
-          });
-        }
-        const fundSel = el("fundMemberFilterSelect");
-        if (fundSel) {
-          fundSel.addEventListener("change", () => {
-            window.appState.selectedFundMemberPhone = fundSel.value;
-            if (fundSel.value && fundSel.value !== "__ALL__") {
-              const chosenMember = membersList.find((m) => m.phone === fundSel.value);
-              const targetRole = chosenMember && (chosenMember.role === "management" || chosenMember.role === "abroad" || chosenMember.role === "public") ? chosenMember.role : "management";
-              window.appState.activeMemberGroup = targetRole;
-              window.appState.memberDirectorySearchQuery = chosenMember ? chosenMember.name : fundSel.value;
-            }
-            renderAll();
-          });
-        }
-        if (el("openMemberFundAddBtn")) {
-          el("openMemberFundAddBtn").addEventListener("click", () => {
-            if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-            if (!effectiveSelectedPhone || effectiveSelectedPhone === "__ALL__") return;
-            window.appState.selectedFundMemberPhone = effectiveSelectedPhone;
-            window.openMemberFundAddWindow();
-          });
-        }
-        hostEl.querySelectorAll("[data-fund-edit]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-            const id = btn.getAttribute("data-fund-edit");
-            const item = fundsList.find((x) => x.id === id);
-            if (!item) return;
-            window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-            window.appState.editWindowOpen = true;
-            window.appState.editContext = { type: "fund", item };
-            window.renderAdminEditWindow(window.appState.activeSection);
-            window.scrollTo({ top: 0, behavior: "instant" });
-          });
-        });
-        hostEl.querySelectorAll("[data-fund-del]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-            const id = btn.getAttribute("data-fund-del");
-            const row = btn.closest("tr");
-            window.showInlineConfirm(row || hostEl, t("confirmDelete"), async () => {
-              await deleteDoc(doc(db, "funds", id));
-              invalidateSectionCache("funds");
-              window.showAdminMsg(t("deletedMsg"), "success");
-              await loadAdminFundsAndMembers(hostEl, { silent: true });
-            });
-          });
-        });
-        const memberDirInp = el("memberDirectorySearchInput");
-        if (memberDirInp) {
-          memberDirInp.addEventListener("input", () => {
-            window.appState.memberDirectorySearchQuery = memberDirInp.value;
-            const curPos = memberDirInp.selectionStart;
-            renderAll();
-            const nextInp = el("memberDirectorySearchInput");
-            if (nextInp) { nextInp.focus(); if (typeof curPos === "number") nextInp.setSelectionRange(curPos, curPos); }
-          });
-        }
-        hostEl.querySelectorAll("[data-mgroup]").forEach((btn) => { btn.addEventListener("click", () => { window.appState.activeMemberGroup = btn.getAttribute("data-mgroup"); renderAll(); }); });
-        hostEl.querySelectorAll("[data-remove-member]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-            const docId = btn.getAttribute("data-remove-member");
-            const mObj = membersList.find((x) => x.id === docId);
-            if (!mObj) return;
-            const row = btn.closest("tr");
-            window.showInlineConfirm(row || hostEl, t("confirmRemoveMember", { name: mObj.name }), async () => {
-              await deleteDoc(doc(db, "users", docId));
-              invalidateSectionCache("funds_members");
-              window.showAdminMsg(t("memberRemovedMsg"), "success");
-              await loadAdminFundsAndMembers(hostEl, { silent: true });
-            });
-          });
-        });
-      };
-      const applySnapshotData = (usersSnap, fundsSnap) => {
-        membersList = [];
-        usersSnap.forEach((d) => { const data = d.data(); if (data.role !== "admin") membersList.push({ id: d.id, ...data }); });
-        fundsList = [];
-        fundsSnap.forEach((d) => fundsList.push(window.normalizeFundRecord({ id: d.id, ...d.data() })));
-      };
-      const cached = readSectionCache(cacheKey);
-      if (cached && cached.members && cached.funds) { membersList = cached.members; fundsList = cached.funds; renderAll(); }
-      else if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      const [usersSnap, fundsSnap] = await Promise.all([getDocs(collection(db, "users")), getDocs(collection(db, "funds"))]);
-      applySnapshotData(usersSnap, fundsSnap);
-      writeSectionCache(cacheKey, { members: membersList, funds: fundsList });
-      renderAll();
-    }
-    window.appState.handlers.bindSectionFundAdd = (fixedMemberPhone = "") => {
-      const hasFixedMember = Boolean(fixedMemberPhone && fixedMemberPhone !== "__ALL__");
+    window.appState.handlers.bindSectionFundAdd = (memberPhone) => {
+      const addFundBtn = el("addFundBtn");
+      if (!addFundBtn) return;
       const monthlyCtrl = window.setupMonthlyPurposeController({ purposeSelectId: "fundPurpose", containerId: "addFundMonthlyContainer", prefix: "addFund", syncDateInputId: "fundDate" });
       const otherCtrl = window.setupOtherPurposeController({ purposeSelectId: "fundPurpose", containerId: "addFundOtherContainer", inputId: "addFundOtherInput" });
-      el("addFundBtn").addEventListener("click", async () => {
-        if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
+      addFundBtn.addEventListener("click", async () => {
         const l = window.appState.lang;
-        const phone = hasFixedMember ? fixedMemberPhone : el("fundMember").value;
-        const date = el("fundDate").value, amount = Number(el("fundAmount").value), purpose = el("fundPurpose").value.trim();
-        if (!phone || !date || !amount || !purpose) return window.showAdminMsg(l === "en" ? "Select member, date, amount, and purpose." : "ممبر، تاریخ، رقم اور مقصد منتخب کریں۔", "error");
+        const dateVal = el("fundDate").value;
+        const amount = Number(el("fundAmount").value);
+        const purpose = el("fundPurpose").value.trim();
+        if (!memberPhone || !dateVal || !amount || !purpose) return window.showAdminMsg(l === "en" ? "Please select date and enter amount and purpose." : "براہِ کرم تاریخ منتخب کریں اور رقم و مقصد درج کریں۔", "error");
         const monthlyData = monthlyCtrl.getSelection();
-        if (window.isMonthlyPurposeValue(purpose) && (!monthlyData.fundMonths.length || !monthlyData.fundYear)) return window.showAdminMsg(t("selectMonthRequired"), "error");
+        if (window.isMonthlyPurposeValue(purpose) && (!monthlyData.fundMonths.length || !monthlyData.fundYear)) return window.showAdminMsg(window.t("selectMonthRequired"), "error");
         let purposeUr = "", purposeEn = "";
         if (window.isOtherPurposeValue(purpose)) {
           const customText = otherCtrl.getText();
-          if (!customText) return window.showAdminMsg(t("otherPurposeRequired"), "error");
+          if (!customText) return window.showAdminMsg(window.t("otherPurposeRequired"), "error");
           const tr = await window.translateCustomPurpose(customText);
           purposeUr = tr.purposeUr; purposeEn = tr.purposeEn;
         }
-        const p = parseDateParts(date);
-        const entryYear = p && p.yyyy ? String(p.yyyy) : (typeof window.getStickyEntryYear === "function" ? window.getStickyEntryYear() : String(Math.max(2026, new Date().getFullYear())));
-        if (typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(entryYear);
-        const memberName = window.appState.handlers.getMemberDisplayName ? window.appState.handlers.getMemberDisplayName(phone) : phone;
-        el("addFundBtn").disabled = true;
+        const parsedFundDate = parseDateParts(dateVal);
+        if (parsedFundDate && parsedFundDate.yyyy && typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(parsedFundDate.yyyy);
+        addFundBtn.disabled = true;
         try {
+          const memberName = getMemberNameByPhone(memberPhone);
           await addDoc(collection(db, "funds"), {
-            memberPhone: phone, memberName, date, amount, purpose, purposeUr, purposeEn,
+            memberPhone, memberName, date: dateVal, amount, purpose, purposeUr, purposeEn,
             fundMonths: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundMonths : [],
             fundYear: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundYear : "",
             createdAt: serverTimestamp()
           });
           invalidateSectionCache("funds");
-          el("fundAmount").value = ""; el("fundPurpose").value = "";
-          monthlyCtrl.reset(); otherCtrl.reset();
-          window.appState.addWindowOpen = false;
-          window.showAdminMsg(l === "en" ? "Fund saved successfully." : "فنڈ کامیابی سے محفوظ ہو گیا۔", "success");
-          if (window.appState.handlers.selectSection) await window.appState.handlers.selectSection("funds_members", { silent: false });
-        } finally { if (el("addFundBtn")) el("addFundBtn").disabled = false; }
+          addFundBtn.disabled = false; window.appState.addWindowOpen = false;
+          window.showAdminMsg(l === "en" ? "Fund saved." : "فنڈ محفوظ ہو گیا۔", "success");
+          syncAddWindowVisibility("funds_members"); await renderFundsMembersSection({ silent: false });
+        } catch (err) { addFundBtn.disabled = false; window.showAdminMsg(`Error: ${err.message}`, "error"); }
       });
     };
-    async function loadApprovals(hostEl, { silent = false } = {}) {
-      const cacheKey = "approvals_v1";
-      const renderList = (list) => {
-        hostEl.innerHTML = `<h4>${t("admH1")}</h4>`;
-        if (!list.length) { hostEl.innerHTML += `<div class="item-box">${t("noPending")}</div>`; return; }
-        const roleLabelMap = { management: t("roleMgmtLabel"), abroad: t("roleAbroadLabel"), public: t("rolePublicLabel") };
-        list.forEach((u) => {
-          const box = document.createElement("div");
-          box.className = "item-box";
-          box.innerHTML = `<div><strong>${u.name}</strong> (${u.phone})</div><div>${t("colRole")}: ${roleLabelMap[u.role] || u.role}</div><div class="req-actions"><button type="button" class="btn btn-sm btn-approve" data-act="approve">${t("approveBtn")}</button><button type="button" class="btn btn-sm btn-reject" data-act="reject">${t("rejectBtn")}</button></div>`;
-          box.querySelector('[data-act="approve"]').addEventListener("click", async () => {
-            if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-            await updateDoc(doc(db, "users", u.id), { status: "active" });
-            invalidateSectionCache("approvals"); invalidateSectionCache("funds_members");
-            loadApprovals(hostEl, { silent: true });
-          });
-          box.querySelector('[data-act="reject"]').addEventListener("click", async () => {
-            if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-            await updateDoc(doc(db, "users", u.id), { status: "rejected" });
-            invalidateSectionCache("approvals"); invalidateSectionCache("funds_members");
-            loadApprovals(hostEl, { silent: true });
-          });
-          hostEl.appendChild(box);
-        });
-      };
-      const cached = readSectionCache(cacheKey);
-      if (cached) renderList(cached);
-      else if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      const snap = await getDocs(query(collection(db, "users"), where("status", "==", "pending")));
-      const list = [];
-      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-      writeSectionCache(cacheKey, list);
-      renderList(list);
+    async function renderFundsMembersSection({ silent = false } = {}) {
+      const area = el("contentArea");
+      const cacheKey = "funds_members_bundle";
+      const cachedBundle = readSectionCache(cacheKey);
+      if (!silent && cachedBundle) {
+        cachedUsers = cachedBundle.users || cachedUsers;
+        cachedFunds = (cachedBundle.funds || cachedFunds).map(window.normalizeFundRecord);
+        paintFundsMembersContent(area);
+      } else if (!silent && !cachedBundle) {
+        area.innerHTML = `<div class='item-box'>${window.t("loading")}</div>`;
+      }
+      await Promise.all([loadUsers(), loadFunds()]);
+      writeSectionCache(cacheKey, { users: cachedUsers, funds: cachedFunds });
+      if (window.appState.activeSection !== "funds_members" || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
+      paintFundsMembersContent(area);
     }
-    async function loadComplaints(hostEl, { silent = false } = {}) {
-      const u = window.appState.currentUser;
-      const isAdmin = u.role === "admin";
-      const cacheKey = isAdmin ? "complaints_admin_v1" : `complaints_user_${u.phone}`;
-      const renderComplaintsUI = (list) => {
-        hostEl.innerHTML = "";
-        if (!isAdmin) {
-          const formBox = document.createElement("div");
-          formBox.className = "entry-box";
-          formBox.innerHTML = `<h4>${t("complaintSectionTitle")}</h4><div class="field"><label>${t("lblComplaintSubject")}</label><input id="compSubject" type="text" placeholder="${t("lblComplaintSubject")}" /></div><div class="field"><label>${t("lblComplaintMsg")}</label><textarea id="compMessage" rows="3" placeholder="${t("lblComplaintMsg")}"></textarea></div><button type="button" id="submitComplaintBtn" class="btn btn-primary">${t("submitComplaintBtn")}</button>`;
-          hostEl.appendChild(formBox);
-          formBox.querySelector("#submitComplaintBtn").addEventListener("click", async () => {
-            const subject = el("compSubject").value.trim(), message = el("compMessage").value.trim();
-            if (!subject || !message) return window.showAdminMsg(window.appState.lang === "en" ? "Enter subject and complaint details." : "براہِ کرم شکایت کا موضوع اور تفصیل لکھیں۔", "error");
-            el("submitComplaintBtn").disabled = true;
-            try {
-              await addDoc(collection(db, "complaints"), { userPhone: u.phone, userName: u.name, userRole: u.role, subject, message, adminReply: "", status: "open", createdAt: serverTimestamp() });
-              invalidateSectionCache("complaints");
-              el("compSubject").value = ""; el("compMessage").value = "";
-              window.showAdminMsg(t("complaintSubmittedMsg"), "success");
-              await loadComplaints(hostEl, { silent: true });
-            } finally { if (el("submitComplaintBtn")) el("submitComplaintBtn").disabled = false; }
+    function paintFundsMembersContent(area) {
+      const isFundsTab = window.appState.activeFundsMembersTab === "funds";
+      const isMembersTab = window.appState.activeFundsMembersTab === "members";
+      area.innerHTML = `
+        <div class="sticky-sub-nav">
+          <button type="button" id="topTabFundsDetails" class="sticky-sub-btn ${isFundsTab ? "active" : ""}">${window.t("tabFundsDetailsBtn")}</button>
+          <button type="button" id="topTabRegisteredMembers" class="sticky-sub-btn ${isMembersTab ? "active" : ""}">${window.t("tabRegisteredMembersBtn")}</button>
+        </div>
+        <div id="fundsMembersSubHost"></div>`;
+      const hdrZone = document.querySelector(".sticky-header-zone");
+      const subNav = area.querySelector(".sticky-sub-nav");
+      if (hdrZone && subNav) subNav.style.top = Math.max(0, hdrZone.offsetHeight - 1) + "px";
+      const subHost = el("fundsMembersSubHost");
+      const renderFundsDetailsView = () => {
+        const q = (window.appState.fundMemberSearchQuery || "").trim().toLowerCase();
+        const filteredMembers = cachedUsers.filter((m) => !q || (m.name || "").toLowerCase().includes(q) || (m.phone || "").toLowerCase().includes(q));
+        let selPhone = window.appState.selectedFundMemberPhone || "__ALL__";
+        if (selPhone !== "__ALL__" && !filteredMembers.some((m) => m.phone === selPhone)) {
+          selPhone = "__ALL__";
+          window.appState.selectedFundMemberPhone = "__ALL__";
+        }
+        const memberOpts = [`<option value="__ALL__" ${selPhone === "__ALL__" ? "selected" : ""}>${window.t("allMembersOption")}</option>`, ...filteredMembers.map((m) => `<option value="${m.phone}" ${m.phone === selPhone ? "selected" : ""}>${m.name} (${m.phone})</option>`)].join("");
+        const visibleFunds = selPhone === "__ALL__" ? cachedFunds : cachedFunds.filter((f) => f.memberPhone === selPhone);
+        const totalAmt = visibleFunds.reduce((s, f) => s + Number(f.amount || 0), 0);
+        const selectedMemberObj = selPhone === "__ALL__" ? null : cachedUsers.find((m) => m.phone === selPhone);
+        const totalLabelText = selectedMemberObj ? window.t("memberTotalLabel", { name: selectedMemberObj.name }) : window.t("allMembersTotalLabel");
+        subHost.innerHTML = `
+          <div class="filter-panel-box">
+            <div class="filter-grid-2">
+              <div class="field" style="margin-bottom:0;"><label for="fundMemberSearchInp">${window.t("lblFundSearch")}</label><input id="fundMemberSearchInp" type="text" value="${(window.appState.fundMemberSearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${window.t("fundSearchPlaceholder")}" /></div>
+              <div class="field" style="margin-bottom:0;"><label for="fundMemberFilterSel">${window.t("lblFundSelectFilter")}</label><select id="fundMemberFilterSel">${memberOpts}</select></div>
+            </div>
+          </div>
+          <div class="member-total-banner"><span>${totalLabelText}: <strong>${totalAmt.toLocaleString()}</strong></span>${selPhone !== "__ALL__" ? `<button type="button" id="openMemberFundAddBtn" class="btn btn-sm btn-primary" style="width:auto;">${window.t("addBtn")}</button>` : ""}</div>
+          <h4>${window.t("admFundsTableTitle")}</h4>
+          <div id="adminFundsList">${!visibleFunds.length ? `<div class='item-box'>${window.t("noFunds")}</div>` : `<div class="table-wrap"><table><thead><tr><th>${window.t("colDate")}</th><th>${window.t("colMember")}</th><th>${window.t("colAmount")}</th><th>${window.t("colPurpose")}</th><th>${window.t("colActions")}</th></tr></thead><tbody>${renderFundsTableRows(visibleFunds, true, true, "admFunds")}</tbody></table></div>`}</div>`;
+        const searchInp = el("fundMemberSearchInp");
+        if (searchInp) {
+          searchInp.addEventListener("input", () => {
+            window.appState.fundMemberSearchQuery = searchInp.value;
+            renderFundsDetailsView();
+            const reInp = el("fundMemberSearchInp");
+            if (reInp) { reInp.focus(); const len = reInp.value.length; reInp.setSelectionRange(len, len); }
           });
         }
-        const listHeading = document.createElement("h4");
-        listHeading.textContent = isAdmin ? t("allComplaintsTitle") : t("myComplaintsTitle");
-        hostEl.appendChild(listHeading);
-        if (!list.length) { const empty = document.createElement("div"); empty.className = "item-box"; empty.textContent = t("noComplaints"); hostEl.appendChild(empty); return; }
-        list.forEach((c) => {
-          const box = document.createElement("div");
-          box.className = "item-box";
-          const replyHtml = c.adminReply ? `<div class="reply-box"><strong>${t("lblAdminReply")}:</strong> ${c.adminReply}</div>` : (!isAdmin ? `<div class="reply-box" style="background:#f8fafc; border-color:#cbd5e1; color:#475569;">${t("awaitingReply")}</div>` : "");
-          let adminReplyBoxHtml = "";
-          if (isAdmin) {
-            adminReplyBoxHtml = `<div class="field" style="margin-top:8px;"><label>${t("lblAdminReply")}</label><textarea data-reply-input rows="2" placeholder="${t("lblAdminReply")}">${c.adminReply || ""}</textarea></div><div class="row-actions"><button type="button" class="btn btn-sm btn-approve" data-save-reply>${t("saveReplyBtn")}</button>${c.adminReply ? `<button type="button" class="btn btn-sm btn-edit" data-edit-reply>${t("editBtn")}</button>` : ""}<button type="button" class="btn btn-sm btn-danger" data-del-complaint>${t("deleteBtn")}</button></div>`;
-          }
-          box.innerHTML = `<div class="item-top"><strong>${c.subject || ""}</strong><span class="folder-tag">${c.userName || c.userPhone}</span></div><div style="font-size:12px; color:#475569; margin-bottom:6px;">${c.userPhone || ""}</div><div>${c.message || ""}</div>${replyHtml}${adminReplyBoxHtml}`;
-          if (isAdmin) {
-            box.querySelector("[data-save-reply]").addEventListener("click", async () => {
-              if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-              const replyText = box.querySelector("[data-reply-input]").value.trim();
-              await updateDoc(doc(db, "complaints", c.id), { adminReply: replyText, repliedAt: serverTimestamp() });
-              invalidateSectionCache("complaints");
-              window.showAdminMsg(t("replySavedMsg"), "success");
-              await loadComplaints(hostEl, { silent: true });
+        const filterSel = el("fundMemberFilterSel");
+        if (filterSel) {
+          filterSel.addEventListener("change", () => {
+            window.appState.selectedFundMemberPhone = filterSel.value || "__ALL__";
+            renderFundsDetailsView();
+          });
+        }
+        const addMemberFundBtn = el("openMemberFundAddBtn");
+        if (addMemberFundBtn) addMemberFundBtn.addEventListener("click", () => { window.openMemberFundAddWindow(); });
+        bindFundTableActions(el("adminFundsList"), visibleFunds, async () => { await renderFundsMembersSection({ silent: true }); });
+      };
+      const renderRegisteredMembersView = () => {
+        const mgmtList = cachedUsers.filter((m) => m.role === "management");
+        const abroadList = cachedUsers.filter((m) => m.role === "abroad");
+        const publicList = cachedUsers.filter((m) => m.role === "public");
+        const activeGrp = window.appState.activeMemberGroup || "management";
+        const grpMap = { management: mgmtList, abroad: abroadList, public: publicList };
+        const baseList = grpMap[activeGrp] || mgmtList;
+        const mq = (window.appState.memberDirectorySearchQuery || "").trim().toLowerCase();
+        const currentList = baseList.filter((m) => !mq || (m.name || "").toLowerCase().includes(mq) || (m.phone || "").toLowerCase().includes(mq));
+        const statusMap = { active: window.t("statusActive"), pending: window.t("statusPending"), rejected: window.t("statusRejected") };
+        const roleMap = { public: window.t("rolePublicLabel"), management: window.t("roleMgmtLabel"), abroad: window.t("roleAbroadLabel") };
+        subHost.innerHTML = `
+          <h4>${window.t("admH5", { count: cachedUsers.length })}</h4>
+          <div class="field" style="margin-bottom:10px;"><label for="memberDirectorySearchInp">${window.t("lblMemberSearch")}</label><input id="memberDirectorySearchInp" type="text" value="${(window.appState.memberDirectorySearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${window.t("memberSearchPlaceholder")}" /></div>
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn ${activeGrp === "management" ? "active" : ""}" data-mgroup="management">${window.t("subTabMgmt", { count: mgmtList.length })}</button>
+            <button type="button" class="sub-tab-btn ${activeGrp === "abroad" ? "active" : ""}" data-mgroup="abroad">${window.t("subTabAbroad", { count: abroadList.length })}</button>
+            <button type="button" class="sub-tab-btn ${activeGrp === "public" ? "active" : ""}" data-mgroup="public">${window.t("subTabPublic", { count: publicList.length })}</button>
+          </div>
+          <div id="allUsersList">${!currentList.length ? `<div class='item-box'>${window.t("noMembersFound")}</div>` : `<div class="table-wrap"><table><thead><tr><th>${window.t("regName")}</th><th>${window.t("colPhone")}</th><th>${window.t("colRole")}</th><th>${window.t("colStatus")}</th><th>${window.t("colActions")}</th></tr></thead><tbody>${currentList.map((m) => {
+            const avatarSrc = m.photoUrl || "https://i.ibb.co/XrskqR8V/1795839946109.jpg";
+            return `<tr data-member-row="${m.id}"><td><div style="display:flex;align-items:center;gap:8px;"><img src="${avatarSrc}" alt="${m.name || ""}" class="avatar-sm" style="width:36px;height:36px;" data-preview-src="${avatarSrc}" data-preview-title="${(m.name || "").replace(/"/g, "&quot;")}" /><span>${m.name || ""}</span></div></td><td>${m.phone || ""}</td><td>${roleMap[m.role] || m.role}</td><td>${statusMap[m.status] || m.status}</td><td><button type="button" class="btn btn-sm btn-danger" data-remove-member-id="${m.id}" data-remove-member-name="${(m.name || "").replace(/"/g, "&quot;")}">${window.t("removeMemberBtn")}</button></td></tr>`;
+          }).join("")}</tbody></table></div>`}</div>`;
+        const mSearchInp = el("memberDirectorySearchInp");
+        if (mSearchInp) {
+          mSearchInp.addEventListener("input", () => {
+            window.appState.memberDirectorySearchQuery = mSearchInp.value;
+            renderRegisteredMembersView();
+            const reInp = el("memberDirectorySearchInp");
+            if (reInp) { reInp.focus(); const len = reInp.value.length; reInp.setSelectionRange(len, len); }
+          });
+        }
+        subHost.querySelectorAll("[data-mgroup]").forEach((btn) => {
+          btn.addEventListener("click", () => { window.appState.activeMemberGroup = btn.getAttribute("data-mgroup"); renderRegisteredMembersView(); });
+        });
+        subHost.querySelectorAll("img[data-preview-src]").forEach((imgTag) => {
+          imgTag.addEventListener("click", () => { window.openImagePreview(imgTag.getAttribute("data-preview-src"), imgTag.getAttribute("data-preview-title") || ""); });
+        });
+        subHost.querySelectorAll("[data-remove-member-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const memberId = btn.getAttribute("data-remove-member-id");
+            const memberName = btn.getAttribute("data-remove-member-name") || "";
+            const row = btn.closest("tr");
+            window.showInlineConfirm(row ? row.lastElementChild : subHost, window.t("confirmRemoveMember", { name: memberName }), async () => {
+              await deleteDoc(doc(db, "users", memberId));
+              invalidateSectionCache("funds_members");
+              window.showAdminMsg(window.t("memberRemovedMsg"), "success");
+              await renderFundsMembersSection({ silent: true });
             });
-            const editReplyBtn = box.querySelector("[data-edit-reply]");
-            if (editReplyBtn) {
-              editReplyBtn.addEventListener("click", () => {
-                if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-                window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-                window.appState.editWindowOpen = true;
-                window.appState.editContext = { type: "complaint_reply", item: c };
-                window.renderAdminEditWindow(window.appState.activeSection);
-                window.scrollTo({ top: 0, behavior: "instant" });
-              });
-            }
-            box.querySelector("[data-del-complaint]").addEventListener("click", () => {
-              if (!window.isAdminUser()) return window.showAdminMsg(t("adminOnlyActionError"), "error");
-              window.showInlineConfirm(box, t("confirmDelete"), async () => {
-                await deleteDoc(doc(db, "complaints", c.id));
-                invalidateSectionCache("complaints");
-                window.showAdminMsg(t("deletedMsg"), "success");
-                await loadComplaints(hostEl, { silent: true });
-              });
-            });
-          }
-          hostEl.appendChild(box);
+          });
         });
       };
-      const cached = readSectionCache(cacheKey);
-      if (cached) renderComplaintsUI(cached);
-      else if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      const snap = isAdmin ? await getDocs(collection(db, "complaints")) : await getDocs(query(collection(db, "complaints"), where("userPhone", "==", u.phone)));
-      const list = [];
-      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-      list.sort((a, b) => {
-        const ta = a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0;
-        const tb = b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0;
-        return tb - ta;
-      });
-      writeSectionCache(cacheKey, list);
-      renderComplaintsUI(list);
+      if (el("topTabFundsDetails")) {
+        el("topTabFundsDetails").addEventListener("click", () => {
+          window.appState.activeFundsMembersTab = "funds";
+          el("topTabFundsDetails").classList.add("active"); el("topTabRegisteredMembers").classList.remove("active");
+          renderFundsDetailsView();
+        });
+      }
+      if (el("topTabRegisteredMembers")) {
+        el("topTabRegisteredMembers").addEventListener("click", () => {
+          window.appState.activeFundsMembersTab = "members";
+          el("topTabRegisteredMembers").classList.add("active"); el("topTabFundsDetails").classList.remove("active");
+          renderRegisteredMembersView();
+        });
+      }
+      if (isFundsTab) renderFundsDetailsView();
+      else if (isMembersTab) renderRegisteredMembersView();
+      else subHost.innerHTML = "";
     }
-    async function loadProfileSection(hostEl) {
+    async function renderMemberFundsSection({ silent = false } = {}) {
+      const area = el("contentArea");
+      const phone = window.appState.currentUser.phone;
+      const cacheKey = `member_funds_${phone}`;
+      const cachedList = readSectionCache(cacheKey);
+      if (!silent && Array.isArray(cachedList)) {
+        const myCached = cachedList.map(window.normalizeFundRecord);
+        const totalCached = myCached.reduce((s, f) => s + Number(f.amount || 0), 0);
+        area.innerHTML = `<h4>${window.t("fundsTitle", { total: totalCached.toLocaleString() })}</h4>${!myCached.length ? `<div class='item-box'>${window.t("noFunds")}</div>` : `<div class="table-wrap"><table><thead><tr><th>${window.t("colDate")}</th><th>${window.t("colAmount")}</th><th>${window.t("colPurpose")}</th></tr></thead><tbody>${renderFundsTableRows(myCached, false, false, "memFunds")}</tbody></table></div>`}`;
+      } else if (!silent && !cachedList) {
+        area.innerHTML = `<div class='item-box'>${window.t("loading")}</div>`;
+      }
+      await loadFunds();
+      const myFunds = cachedFunds.filter((f) => f.memberPhone === phone);
+      writeSectionCache(cacheKey, myFunds);
+      if (window.appState.activeSection !== "funds" || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
+      const total = myFunds.reduce((s, f) => s + Number(f.amount || 0), 0);
+      area.innerHTML = `<h4>${window.t("fundsTitle", { total: total.toLocaleString() })}</h4>${!myFunds.length ? `<div class='item-box'>${window.t("noFunds")}</div>` : `<div class="table-wrap"><table><thead><tr><th>${window.t("colDate")}</th><th>${window.t("colAmount")}</th><th>${window.t("colPurpose")}</th></tr></thead><tbody>${renderFundsTableRows(myFunds, false, false, "memFunds")}</tbody></table></div>`}`;
+    }
+    function getAvailableLedgerYears(list) {
+      const yearSet = new Set();
+      (list || []).forEach((item) => {
+        const p = parseDateParts(item.date);
+        const yr = p ? p.yyyy : String(item.year || "").trim();
+        if (/^\d{4}$/.test(yr)) yearSet.add(yr);
+      });
+      const nowYear = Math.max(2026, new Date().getFullYear());
+      for (let y = nowYear; y >= nowYear - 5; y -= 1) yearSet.add(String(y));
+      return Array.from(yearSet).sort((a, b) => Number(a) - Number(b));
+    }
+    function formatLedgerShortDate(rawDate) {
+      const p = parseDateParts(rawDate);
+      if (!p) return rawDate || "-";
+      const mNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const mShort = mNames[Number(p.mm) - 1] || p.mm;
+      return `${Number(p.dd)}-${mShort}`;
+    }
+    function formatLedgerDisplayDate(rawDate) {
+      const p = parseDateParts(rawDate);
+      if (!p) return rawDate || "-";
+      const mNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const mShort = mNames[Number(p.mm) - 1] || p.mm;
+      return `${Number(p.dd)}-${mShort}-${p.yyyy}`;
+    }
+    function getLedgerDetailText(item) {
+      const lang = window.appState.lang || "ur";
+      if (lang === "ur") return (item.detailUr && item.detailUr.trim()) || (item.detail && item.detail.trim()) || (item.detailEn && item.detailEn.trim()) || "-";
+      return (item.detailEn && item.detailEn.trim()) || (item.detail && item.detail.trim()) || (item.detailUr && item.detailUr.trim()) || "-";
+    }
+    async function renderLedgerSheetImage({ viewTab, selectedYear, rowsForSheet, totalInc, totalExp, isClassicExp, isIncomeOnly }) {
+      const lang = window.appState.lang || "ur";
+      const isUr = lang === "ur";
+      const yrLabel = selectedYear === "__ALL__" ? window.t("allYearsOption") : `${selectedYear}`;
+      const sheetHeading = isIncomeOnly ? (selectedYear === "__ALL__" ? window.t("totalIncomeLabel") : window.t("yearIncomeHeading", { year: selectedYear })) : isClassicExp ? (selectedYear === "__ALL__" ? window.t("totalExpenseLabel") : window.t("yearSheetHeading", { year: selectedYear })) : `${window.t("accountsLedgerTitle")} (${yrLabel})`;
+      const incList = rowsForSheet.filter((r) => r.type === "income");
+      const expList = rowsForSheet.filter((r) => r.type === "expense");
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const W = 1280;
+      const colDateW = 140; const colAmtW = 165;
+      const halfW = (W - 60) / 2; const halfDetailW = Math.max(180, halfW - colDateW - colAmtW);
+      const fullDetailW = Math.max(300, (W - 40) - colDateW - colAmtW);
+      const padX = 20; const rowH = 44; const hdrH = 44; const bannerH = 56;
+      const fontFamily = isUr ? '"Noto Nastaliq Urdu", "Poppins", Arial, sans-serif' : '"Poppins", Arial, sans-serif';
+      const wrapTextLines = (text, maxWidth, fontSize) => {
+        ctx.font = `700 ${fontSize}px ${fontFamily}`;
+        const str = String(text || "-").trim() || "-";
+        const words = str.split(/\s+/);
+        const lines = []; let current = "";
+        for (const w of words) {
+          const candidate = current ? `${current} ${w}` : w;
+          if (ctx.measureText(candidate).width <= maxWidth - 14) current = candidate;
+          else {
+            if (current) lines.push(current);
+            if (ctx.measureText(w).width > maxWidth - 14) {
+              let chunk = "";
+              for (const ch of w) {
+                const c2 = chunk + ch;
+                if (ctx.measureText(c2).width <= maxWidth - 14) chunk = c2;
+                else { lines.push(chunk); chunk = ch; }
+              }
+              current = chunk;
+            } else current = w;
+          }
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : ["-"];
+      };
+      let totalRowsH = 0; const rowHeights = [];
+      if (isClassicExp || isIncomeOnly) {
+        const list = isIncomeOnly ? incList : expList;
+        for (let i = 0; i < Math.max(1, list.length); i += 1) {
+          const item = list[i];
+          if (!item) { rowHeights.push(rowH); totalRowsH += rowH; continue; }
+          const lines = wrapTextLines(getLedgerDetailText(item), fullDetailW, 18);
+          const h = Math.max(rowH, lines.length * 26 + 12);
+          rowHeights.push(h); totalRowsH += h;
+        }
+      } else {
+        const count = Math.max(1, incList.length, expList.length);
+        for (let i = 0; i < count; i += 1) {
+          const leftItem = incList[i]; const rightItem = expList[i];
+          const lLines = leftItem ? wrapTextLines(getLedgerDetailText(leftItem), halfDetailW, 16) : ["-"];
+          const rLines = rightItem ? wrapTextLines(getLedgerDetailText(rightItem), halfDetailW, 16) : ["-"];
+          const h = Math.max(rowH, lLines.length * 24 + 10, rLines.length * 24 + 10);
+          rowHeights.push(h); totalRowsH += h;
+        }
+      }
+      const H = 24 + bannerH + hdrH + totalRowsH + rowH + 28;
+      canvas.width = W; canvas.height = H;
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3; ctx.strokeRect(16, 16, W - 32, H - 32);
+      ctx.fillStyle = "#0f172a"; ctx.font = `900 26px ${fontFamily}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(sheetHeading, W / 2, 16 + bannerH / 2);
+      ctx.beginPath(); ctx.moveTo(16, 16 + bannerH); ctx.lineTo(W - 16, 16 + bannerH); ctx.stroke();
+      const tableTop = 16 + bannerH;
+      const drawCellBox = (x, y, w, h, lines, align = "center", bg = null, bold = false, color = "#0f172a", fontSize = 17) => {
+        if (bg) { ctx.fillStyle = bg; ctx.fillRect(x, y, w, h); }
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, w, h);
+        ctx.fillStyle = color; ctx.font = `${bold ? 900 : 700} ${fontSize}px ${fontFamily}`; ctx.textAlign = align; ctx.textBaseline = "middle";
+        const lineStep = fontSize + 7;
+        const startY = y + h / 2 - ((lines.length - 1) * lineStep) / 2;
+        lines.forEach((ln, idx) => {
+          const tx = align === "center" ? x + w / 2 : align === "right" ? x + w - 10 : x + 10;
+          ctx.fillText(String(ln), tx, startY + idx * lineStep);
+        });
+      };
+      let curY = tableTop;
+      if (isClassicExp || isIncomeOnly) {
+        const list = isIncomeOnly ? incList : expList;
+        const detailHdr = isIncomeOnly ? window.t("colIncDetail") : window.t("colExpDetail");
+        const totalLbl = isIncomeOnly ? window.t("totalIncSheetLabel") : window.t("totalExpSheetLabel");
+        const sumVal = isIncomeOnly ? totalInc : totalExp;
+        const xDate = padX; const xDetail = xDate + colDateW; const xAmt = xDetail + fullDetailW;
+        drawCellBox(xDate, curY, colDateW, hdrH, [window.t("colShortDate")], "center", "#0f172a", true, "#ffffff", 18);
+        drawCellBox(xDetail, curY, fullDetailW, hdrH, [detailHdr], isUr ? "right" : "left", "#0f172a", true, "#ffffff", 18);
+        drawCellBox(xAmt, curY, colAmtW, hdrH, [window.t("colAmountShort")], "center", "#0f172a", true, "#ffffff", 18);
+        curY += hdrH;
+        if (!list.length) {
+          drawCellBox(xDate, curY, colDateW, rowH, ["-"], "center", "#ffffff", false, "#0f172a", 17);
+          drawCellBox(xDetail, curY, fullDetailW, rowH, [window.t("noLedgerEntries")], "center", "#ffffff", false, "#0f172a", 17);
+          drawCellBox(xAmt, curY, colAmtW, rowH, ["0"], "center", "#ffffff", false, "#0f172a", 17);
+          curY += rowH;
+        } else {
+          list.forEach((item, idx) => {
+            const rh = rowHeights[idx] || rowH;
+            const dLines = wrapTextLines(getLedgerDetailText(item), fullDetailW, 18);
+            drawCellBox(xDate, curY, colDateW, rh, [formatLedgerShortDate(item.date)], "center", "#ffffff", false, "#0f172a", 16);
+            drawCellBox(xDetail, curY, fullDetailW, rh, dLines, isUr ? "right" : "left", "#ffffff", false, "#0f172a", 18);
+            drawCellBox(xAmt, curY, colAmtW, rh, [Number(item.amount || 0).toLocaleString()], "center", "#ffffff", true, "#0f172a", 17);
+            curY += rh;
+          });
+        }
+        drawCellBox(xDate, curY, colDateW + fullDetailW, rowH, [totalLbl], "center", "#cbd5e1", true, "#0f172a", 19);
+        drawCellBox(xAmt, curY, colAmtW, rowH, [Number(sumVal || 0).toLocaleString()], "center", "#cbd5e1", true, "#0f172a", 19);
+      } else {
+        const leftX = padX; const rightX = padX + halfW + 20;
+        const lDateX = leftX; const lDetX = lDateX + colDateW; const lAmtX = lDetX + halfDetailW;
+        const rDateX = rightX; const rDetX = rDateX + colDateW; const rAmtX = rDetX + halfDetailW;
+        drawCellBox(lDateX, curY, colDateW, hdrH, [window.t("colShortDate")], "center", "#166534", true, "#ffffff", 16);
+        drawCellBox(lDetX, curY, halfDetailW, hdrH, [window.t("colIncDetail")], isUr ? "right" : "left", "#166534", true, "#ffffff", 16);
+        drawCellBox(lAmtX, curY, colAmtW, hdrH, [window.t("colAmountShort")], "center", "#166534", true, "#ffffff", 16);
+        drawCellBox(rDateX, curY, colDateW, hdrH, [window.t("colShortDate")], "center", "#991b1b", true, "#ffffff", 16);
+        drawCellBox(rDetX, curY, halfDetailW, hdrH, [window.t("colExpDetail")], isUr ? "right" : "left", "#991b1b", true, "#ffffff", 16);
+        drawCellBox(rAmtX, curY, colAmtW, hdrH, [window.t("colAmountShort")], "center", "#991b1b", true, "#ffffff", 16);
+        curY += hdrH;
+        const count = Math.max(1, incList.length, expList.length);
+        for (let i = 0; i < count; i += 1) {
+          const rh = rowHeights[i] || rowH;
+          const lItem = incList[i]; const rItem = expList[i];
+          const lDetLines = lItem ? wrapTextLines(getLedgerDetailText(lItem), halfDetailW, 16) : ["-"];
+          const rDetLines = rItem ? wrapTextLines(getLedgerDetailText(rItem), halfDetailW, 16) : ["-"];
+          drawCellBox(lDateX, curY, colDateW, rh, [lItem ? formatLedgerShortDate(lItem.date) : "-"], "center", "#ffffff", false, "#0f172a", 15);
+          drawCellBox(lDetX, curY, halfDetailW, rh, lDetLines, isUr ? "right" : "left", "#ffffff", false, "#0f172a", 16);
+          drawCellBox(lAmtX, curY, colAmtW, rh, [lItem ? Number(lItem.amount || 0).toLocaleString() : "-"], "center", "#ffffff", Boolean(lItem), "#0f172a", 16);
+          drawCellBox(rDateX, curY, colDateW, rh, [rItem ? formatLedgerShortDate(rItem.date) : "-"], "center", "#ffffff", false, "#0f172a", 15);
+          drawCellBox(rDetX, curY, halfDetailW, rh, rDetLines, isUr ? "right" : "left", "#ffffff", false, "#0f172a", 16);
+          drawCellBox(rAmtX, curY, colAmtW, rh, [rItem ? Number(rItem.amount || 0).toLocaleString() : "-"], "center", "#ffffff", Boolean(rItem), "#0f172a", 16);
+          curY += rh;
+        }
+        drawCellBox(lDateX, curY, colDateW + halfDetailW, rowH, [window.t("totalIncSheetLabel")], "center", "#dcfce7", true, "#14532d", 17);
+        drawCellBox(lAmtX, curY, colAmtW, rowH, [Number(totalInc || 0).toLocaleString()], "center", "#dcfce7", true, "#14532d", 18);
+        drawCellBox(rDateX, curY, colDateW + halfDetailW, rowH, [window.t("totalExpSheetLabel")], "center", "#fee2e2", true, "#7f1d1d", 17);
+        drawCellBox(rAmtX, curY, colAmtW, rowH, [Number(totalExp || 0).toLocaleString()], "center", "#fee2e2", true, "#7f1d1d", 18);
+      }
+      return canvas.toDataURL("image/png");
+    }
+    function printSingleSheetImage(dataUrl) {
+      if (!dataUrl) return;
+      let overlay = document.getElementById("printSheetOverlay");
+      if (!overlay) {
+        overlay = document.createElement("div"); overlay.id = "printSheetOverlay"; overlay.style.display = "none";
+        const img = document.createElement("img"); img.alt = "Print Sheet";
+        overlay.appendChild(img); document.body.appendChild(overlay);
+      }
+      const pImg = overlay.querySelector("img");
+      pImg.onload = () => {
+        document.body.classList.add("print-single-image-mode");
+        const cleanup = () => {
+          document.body.classList.remove("print-single-image-mode");
+          overlay.style.display = "none";
+          window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        overlay.style.display = "flex";
+        setTimeout(() => { window.print(); setTimeout(cleanup, 1200); }, 120);
+      };
+      pImg.src = dataUrl;
+    }
+    function dataUrlToBlob(dataUrl) {
+      const parts = String(dataUrl || "").split(",");
+      const mimeMatch = parts[0] && parts[0].match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : "image/png";
+      const binary = atob(parts[1] || "");
+      const len = binary.length; const u8 = new Uint8Array(len);
+      for (let i = 0; i < len; i += 1) u8[i] = binary.charCodeAt(i);
+      return new Blob([u8], { type: mime });
+    }
+    async function saveOrShareSheetImage(dataUrl, fileName, titleText) {
+      const statusMsgEl = el("imgModalStatusMsg");
+      const setStatus = (txt) => { if (statusMsgEl) statusMsgEl.textContent = txt || ""; };
+      if (!dataUrl) return;
+      try {
+        const blob = dataUrlToBlob(dataUrl);
+        const file = new File([blob], fileName, { type: blob.type || "image/png" });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          setStatus(window.appState.lang === "en" ? "Opening share sheet..." : "شیئر مینو کھل رہا ہے...");
+          await navigator.share({ files: [file], title: titleText || fileName });
+          setStatus(window.appState.lang === "en" ? "Shared / Saved." : "شیئر / سیو ہو گیا۔");
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") { setStatus(window.appState.lang === "en" ? "Cancelled." : "منسوخ کر دیا گیا۔"); return; }
+      }
+      try {
+        const link = document.createElement("a"); link.href = dataUrl; link.download = fileName;
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+        setStatus(window.appState.lang === "en" ? "Saved to Downloads." : "ڈاؤن لوڈز میں سیو ہو گئی ہے۔");
+      } catch (e) { setStatus(window.appState.lang === "en" ? "Use Open Image or Print." : "تصویر کھولیں یا پرنٹ استعمال کریں۔"); }
+    }
+    function openSheetImageInNewTab(dataUrl) {
+      const statusMsgEl = el("imgModalStatusMsg");
+      if (!dataUrl) return;
+      try {
+        const blob = dataUrlToBlob(dataUrl);
+        const blobUrl = URL.createObjectURL(blob);
+        const win = window.open(blobUrl, "_blank");
+        if (!win) { if (statusMsgEl) statusMsgEl.textContent = window.appState.lang === "en" ? "Allow pop-ups to open image in browser." : "براؤزر میں تصویر کھولنے کے لیے پاپ اپ کی اجازت دیں۔"; }
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      } catch (e) {}
+    }
+    window.appState.handlers.addLedgerRecord = async (payload) => {
+      await addDoc(collection(db, LEDGER_COLLECTION), {
+        type: payload.type, date: payload.date, year: payload.year, detail: payload.detail,
+        detailUr: payload.detailUr || payload.detail, detailEn: payload.detailEn || payload.detail,
+        amount: Number(payload.amount || 0), createdAt: serverTimestamp()
+      });
+      invalidateSectionCache(LEDGER_COLLECTION);
+      await loadLedger();
+    };
+    window.appState.handlers.saveLedgerRecordEdit = async (oldItem, payload) => {
+      await updateDoc(doc(db, LEDGER_COLLECTION, oldItem.id), {
+        type: payload.type, date: payload.date, year: payload.year, detail: payload.detail,
+        detailUr: payload.detailUr || payload.detail, detailEn: payload.detailEn || payload.detail,
+        amount: Number(payload.amount || 0)
+      });
+      invalidateSectionCache(LEDGER_COLLECTION);
+      await loadLedger();
+    };
+    async function renderAccountsLedgerSection({ silent = false } = {}) {
+      const area = el("contentArea");
+      const isAdmin = window.isAdminUser();
+      const cacheKey = "accounts_ledger_all";
+      const cachedList = readSectionCache(cacheKey);
+      if (!silent && Array.isArray(cachedList)) {
+        cachedLedger = cachedList.map(normalizeLedgerItem).filter(isCompleteLedgerRecord);
+        paintAccountsLedgerContent(area, isAdmin);
+      } else if (!silent && !cachedList) {
+        area.innerHTML = `<div class='item-box'>${window.t("loading")}</div>`;
+      }
+      await loadLedger();
+      writeSectionCache(cacheKey, cachedLedger);
+      if (window.appState.activeSection !== "accounts_ledger" || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
+      paintAccountsLedgerContent(area, isAdmin);
+    }
+    function paintAccountsLedgerContent(area, isAdmin) {
+      const lang = window.appState.lang || "ur";
+      const isUr = lang === "ur";
+      const overallIncome = cachedLedger.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
+      const overallExpense = cachedLedger.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
+      const currentBalance = overallIncome - overallExpense;
+      const years = getAvailableLedgerYears(cachedLedger);
+      let selectedYear = window.appState.ledgerYear || "__ALL__";
+      if (selectedYear !== "__ALL__" && !years.includes(selectedYear)) { selectedYear = "__ALL__"; window.appState.ledgerYear = "__ALL__"; }
+      const yearRows = selectedYear === "__ALL__" ? cachedLedger : cachedLedger.filter((r) => {
+        const p = parseDateParts(r.date);
+        const yr = p ? p.yyyy : String(r.year || "").trim();
+        return yr === selectedYear;
+      });
+      const incRows = yearRows.filter((r) => r.type === "income");
+      const expRows = yearRows.filter((r) => r.type === "expense");
+      const yearIncTotal = incRows.reduce((s, r) => s + Number(r.amount || 0), 0);
+      const yearExpTotal = expRows.reduce((s, r) => s + Number(r.amount || 0), 0);
+      const viewTab = window.appState.ledgerViewTab || "both_separate";
+      const isClassicExp = viewTab === "classic_expense_sheet";
+      const isIncomeOnly = viewTab === "income_only_table";
+      const maxPairLen = Math.max(1, incRows.length, expRows.length);
+      const renderEditDelBtns = (item) => isAdmin ? `<span class="row-actions" style="display:inline-flex;gap:2px;margin:0;vertical-align:middle;"><button type="button" class="cell-edit-btn" data-edit-ledger-id="${item.id}" title="${window.t("editBtn")}">✎</button><button type="button" class="cell-del-btn" data-del-ledger-id="${item.id}" title="${window.t("deleteBtn")}">✕</button></span>` : "";
+      let tableHtml = "";
+      if (isClassicExp || isIncomeOnly) {
+        const list = isIncomeOnly ? incRows : expRows;
+        const bannerText = isIncomeOnly ? (selectedYear === "__ALL__" ? window.t("totalIncomeLabel") : window.t("yearIncomeHeading", { year: selectedYear })) : (selectedYear === "__ALL__" ? window.t("totalExpenseLabel") : window.t("yearSheetHeading", { year: selectedYear }));
+        const detailColName = isIncomeOnly ? window.t("colIncDetail") : window.t("colExpDetail");
+        const totalLabel = isIncomeOnly ? window.t("totalIncSheetLabel") : window.t("totalExpSheetLabel");
+        const sumAmount = isIncomeOnly ? yearIncTotal : yearExpTotal;
+        const rowsHtml = !list.length ? `<tr><td colspan="3" style="text-align:center;">${window.t("noLedgerEntries")}</td></tr>` : list.map((item) => `<tr><td style="text-align:center;white-space:nowrap;">${formatLedgerShortDate(item.date)}</td><td dir="auto">${getLedgerDetailText(item)}</td><td style="text-align:center;white-space:nowrap;"><strong>${Number(item.amount || 0).toLocaleString()}</strong>${renderEditDelBtns(item)}</td></tr>`).join("");
+        tableHtml = `<div class="classic-exp-sheet"><div class="classic-exp-banner">${bannerText}</div><div class="table-wrap" style="margin:0;"><table class="classic-exp-table"><thead><tr><th style="width:18%;">${window.t("colShortDate")}</th><th style="width:57%;text-align:${isUr ? "right" : "left"};">${detailColName}</th><th style="width:25%;">${window.t("colAmountShort")}</th></tr></thead><tbody>${rowsHtml}<tr class="total-row"><td colspan="2" style="text-align:center;">${totalLabel}</td><td style="text-align:center;">${Number(sumAmount || 0).toLocaleString()}</td></tr></tbody></table></div></div>`;
+      } else {
+        const sheetHeading = selectedYear === "__ALL__" ? window.t("accountsLedgerTitle") : `${window.t("accountsLedgerTitle")} (${selectedYear})`;
+        const pairRowsHtml = [];
+        for (let i = 0; i < maxPairLen; i += 1) {
+          const lItem = incRows[i]; const rItem = expRows[i];
+          pairRowsHtml.push(`<tr><td style="text-align:center;white-space:nowrap;">${lItem ? formatLedgerShortDate(lItem.date) : "-"}</td><td dir="auto">${lItem ? getLedgerDetailText(lItem) : "-"}</td><td class="sbs-divider" style="text-align:center;white-space:nowrap;">${lItem ? `<strong>${Number(lItem.amount || 0).toLocaleString()}</strong>${renderEditDelBtns(lItem)}` : "-"}</td><td style="text-align:center;white-space:nowrap;">${rItem ? formatLedgerShortDate(rItem.date) : "-"}</td><td dir="auto">${rItem ? getLedgerDetailText(rItem) : "-"}</td><td style="text-align:center;white-space:nowrap;">${rItem ? `<strong>${Number(rItem.amount || 0).toLocaleString()}</strong>${renderEditDelBtns(rItem)}` : "-"}</td></tr>`);
+        }
+        tableHtml = `<div class="side-by-side-wrap"><div class="side-by-side-title">${sheetHeading}</div><table class="sbs-table"><thead><tr><th colspan="3" class="sbs-in-hdr sbs-divider">${window.t("incomeHeaderCol")}</th><th colspan="3" class="sbs-out-hdr">${window.t("expenseHeaderCol")}</th></tr><tr><th style="width:11%;">${window.t("colShortDate")}</th><th style="width:24%;">${window.t("colIncDetail")}</th><th class="sbs-divider" style="width:15%;">${window.t("colAmountShort")}</th><th style="width:11%;">${window.t("colShortDate")}</th><th style="width:24%;">${window.t("colExpDetail")}</th><th style="width:15%;">${window.t("colAmountShort")}</th></tr></thead><tbody>${pairRowsHtml.join("")}<tr class="sbs-total-row"><td colspan="2" style="text-align:center;">${window.t("totalIncSheetLabel")}</td><td class="sbs-divider" style="text-align:center;">${Number(yearIncTotal || 0).toLocaleString()}</td><td colspan="2" style="text-align:center;">${window.t("totalExpSheetLabel")}</td><td style="text-align:center;">${Number(yearExpTotal || 0).toLocaleString()}</td></tr></tbody></table></div>`;
+      }
+      const yearOptionsHtml = [`<option value="__ALL__" ${selectedYear === "__ALL__" ? "selected" : ""}>${window.t("allYearsOption")}</option>`, ...years.map((y) => `<option value="${y}" ${selectedYear === y ? "selected" : ""}>${y}</option>`)].join("");
+      const adminEntryBarHtml = isAdmin ? `<div class="ledger-share-bar" style="margin-top:0;margin-bottom:10px;"><button type="button" id="openAddIncomeBtn" class="btn btn-sm btn-approve">${window.t("addIncomeEntryBtn")}</button><button type="button" id="openAddExpenseBtn" class="btn btn-sm btn-danger">${window.t("addExpenseEntryBtn")}</button></div>` : "";
+      const shareActionBarHtml = `<div class="ledger-share-bar"><button type="button" id="shareSheetImageBtn" class="btn btn-sm btn-edit">${window.t("shareExpTableBtn")}</button></div>`;
+      area.innerHTML = `
+        <div class="ledger-balance-card ${currentBalance < 0 ? "negative" : ""}"><div class="ledger-balance-title">${window.t("currentBalanceLabel")}</div><div class="ledger-balance-amount">${currentBalance < 0 ? "-" : ""}${Math.abs(currentBalance).toLocaleString()}</div><div class="ledger-summary-pills"><span class="ledger-pill-in">${window.t("totalIncomeLabel")}: ${overallIncome.toLocaleString()}</span><span class="ledger-pill-out">${window.t("totalExpenseLabel")}: ${overallExpense.toLocaleString()}</span></div></div>
+        <div class="ledger-toolbar"><div class="ledger-year-wrap"><label for="ledgerYearSelect">${window.t("selectLedgerYear")}</label><select id="ledgerYearSelect" class="date-ltr">${yearOptionsHtml}</select></div></div>
+        <div class="ledger-view-tabs"><button type="button" class="ledger-view-btn ${viewTab === "both_separate" ? "active" : ""}" data-lview="both_separate">${window.t("secAccountsLedger")}</button><button type="button" class="ledger-view-btn ${viewTab === "income_only_table" ? "active" : ""}" data-lview="income_only_table">${window.t("tabIncomeOnlyTable")}</button><button type="button" class="ledger-view-btn ${viewTab === "classic_expense_sheet" ? "active" : ""}" data-lview="classic_expense_sheet">${window.t("tabClassicExpenseSheet")}</button></div>
+        ${adminEntryBarHtml}<div id="ledgerTableContainer">${tableHtml}</div>${shareActionBarHtml}`;
+      const yrSel = el("ledgerYearSelect");
+      if (yrSel) {
+        window.attachYearRangeScrollHelper(yrSel);
+        yrSel.addEventListener("change", () => {
+          window.appState.ledgerYear = yrSel.value || "__ALL__";
+          if (/^\d{4}$/.test(window.appState.ledgerYear) && typeof window.setStickyEntryYear === "function") {
+            window.setStickyEntryYear(window.appState.ledgerYear);
+          }
+          paintAccountsLedgerContent(area, isAdmin);
+        });
+      }
+      area.querySelectorAll("[data-lview]").forEach((btn) => {
+        btn.addEventListener("click", () => { window.appState.ledgerViewTab = btn.getAttribute("data-lview") || "both_separate"; paintAccountsLedgerContent(area, isAdmin); });
+      });
+      const openAddFormByType = (entryType) => {
+        if (!isAdmin) return;
+        const activeYear = selectedYear !== "__ALL__" ? selectedYear : (typeof window.getStickyEntryYear === "function" ? window.getStickyEntryYear() : String(Math.max(2026, new Date().getFullYear())));
+        if (typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(activeYear);
+        const nowParsed = parseDateParts(todayISO()) || { dd: "01", mm: "01" };
+        const clampedDay = String(Math.min(Number(nowParsed.dd), daysInMonth(Number(activeYear), Number(nowParsed.mm)))).padStart(2, "0");
+        const defaultDate = `${activeYear}-${nowParsed.mm}-${clampedDay}`;
+        window.appState.editReturnScrollY = window.scrollY || 0;
+        window.appState.editContext = { type: "ledger_add", entryType, defaultDate, defaultYear: activeYear };
+        window.appState.editWindowOpen = true;
+        syncAddWindowVisibility(window.appState.activeSection);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+      if (el("openAddIncomeBtn")) el("openAddIncomeBtn").addEventListener("click", () => openAddFormByType("income"));
+      if (el("openAddExpenseBtn")) el("openAddExpenseBtn").addEventListener("click", () => openAddFormByType("expense"));
+      if (el("shareSheetImageBtn")) {
+        el("shareSheetImageBtn").addEventListener("click", async () => {
+          const btn = el("shareSheetImageBtn"); btn.disabled = true;
+          try {
+            const imgDataUrl = await renderLedgerSheetImage({ viewTab, selectedYear, rowsForSheet: yearRows, totalInc: yearIncTotal, totalExp: yearExpTotal, isClassicExp, isIncomeOnly });
+            const yrTag = selectedYear === "__ALL__" ? "All_Years" : selectedYear;
+            const kindTag = isIncomeOnly ? "Income" : isClassicExp ? "Expenses" : "Accounts_Ledger";
+            const fileName = `Milad_Dhoke_Maken_${kindTag}_${yrTag}.png`;
+            const titleText = `${kindTag.replace(/_/g, " ")} (${yrTag})`;
+            window.openImagePreview(imgDataUrl, titleText, {
+              printLabel: lang === "en" ? "Print" : "پرنٹ", onPrint: (url) => printSingleSheetImage(url),
+              directSaveLabel: lang === "en" ? "Save / Share" : "سیو / شیئر", onDirectSave: (url) => saveOrShareSheetImage(url, fileName, titleText),
+              openImageLabel: lang === "en" ? "Open Image" : "تصویر کھولیں", onOpenImage: (url) => openSheetImageInNewTab(url)
+            });
+          } finally { btn.disabled = false; }
+        });
+      }
+      if (isAdmin) {
+        area.querySelectorAll("[data-edit-ledger-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-edit-ledger-id");
+            const item = cachedLedger.find((x) => x.id === id);
+            if (!item) return;
+            window.appState.editReturnScrollY = window.scrollY || 0;
+            window.appState.editContext = { type: "ledger", item };
+            window.appState.editWindowOpen = true;
+            syncAddWindowVisibility(window.appState.activeSection);
+            window.scrollTo({ top: 0, behavior: "instant" });
+          });
+        });
+        area.querySelectorAll("[data-del-ledger-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-del-ledger-id");
+            const cell = btn.closest("td");
+            window.showInlineConfirm(cell || area, window.t("confirmDelete"), async () => {
+              await deleteDoc(doc(db, LEDGER_COLLECTION, id));
+              invalidateSectionCache(LEDGER_COLLECTION);
+              window.showAdminMsg(window.t("deletedMsg"), "success");
+              await renderAccountsLedgerSection({ silent: true });
+            });
+          });
+        });
+      }
+    }
+    async function renderApprovalsSection({ silent = false } = {}) {
+      const area = el("contentArea");
+      const cacheKey = "approvals_pending";
+      const cachedPending = readSectionCache(cacheKey);
+      if (!silent && Array.isArray(cachedPending)) {
+        paintApprovalsContent(area, cachedPending);
+      } else if (!silent && !cachedPending) {
+        area.innerHTML = `<div class='item-box'>${window.t("loading")}</div>`;
+      }
+      await loadUsers();
+      const pending = cachedUsers.filter((u) => u.role !== "public" && u.status === "pending");
+      writeSectionCache(cacheKey, pending);
+      if (window.appState.activeSection !== "approvals" || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
+      paintApprovalsContent(area, pending);
+    }
+    function paintApprovalsContent(area, pending) {
+      const roleMap = { public: window.t("rolePublicLabel"), management: window.t("roleMgmtLabel"), abroad: window.t("roleAbroadLabel") };
+      area.innerHTML = `<h4>${window.t("admH1")}</h4><div id="pendingList">${!pending.length ? `<div class='item-box'>${window.t("noPending")}</div>` : pending.map((u) => `<div class="item-box" data-pending-card="${u.id}"><div><strong>${u.name}</strong> (${u.phone})</div><div style="font-size:12px;color:#475569;">${window.t("colRole")}: ${roleMap[u.role] || u.role}</div><div class="req-actions"><button type="button" class="btn btn-sm btn-approve" data-approve-id="${u.id}">${window.t("approveBtn")}</button><button type="button" class="btn btn-sm btn-reject" data-reject-id="${u.id}">${window.t("rejectBtn")}</button></div></div>`).join("")}</div>`;
+      area.querySelectorAll("[data-approve-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-approve-id");
+          await updateDoc(doc(db, "users", id), { status: "active" });
+          invalidateSectionCache("approvals");
+          invalidateSectionCache("funds_members");
+          window.showAdminMsg(window.appState.lang === "en" ? "Approved." : "منظور ہو گیا۔", "success");
+          await renderApprovalsSection({ silent: true });
+        });
+      });
+      area.querySelectorAll("[data-reject-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-reject-id");
+          await updateDoc(doc(db, "users", id), { status: "rejected" });
+          invalidateSectionCache("approvals");
+          invalidateSectionCache("funds_members");
+          window.showAdminMsg(window.appState.lang === "en" ? "Rejected." : "مسترد کر دیا گیا۔", "success");
+          await renderApprovalsSection({ silent: true });
+        });
+      });
+    }
+    window.appState.handlers.saveComplaintReplyEdit = async (id, replyText) => {
+      await updateDoc(doc(db, "complaints", id), { adminReply: replyText });
+      invalidateSectionCache("complaints");
+      await loadComplaints();
+    };
+    async function renderComplaintsSection({ silent = false } = {}) {
+      const area = el("contentArea");
       const u = window.appState.currentUser;
       const isAdmin = u.role === "admin";
-      const currentPhoto = u.photoUrl || (isAdmin ? window.getCachedAdminPhoto() : "");
-      hostEl.innerHTML = `
-        <div class="entry-box">
-          <h4>${t("profilePhotoTitle")}</h4>
-          <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
-            <img id="profilePreviewImg" class="avatar-md" src="${currentPhoto || "https://i.ibb.co/XrskqR8V/1795839946109.jpg"}" alt="${u.name}" style="${currentPhoto ? "" : "display:none;"}" />
-            <div><div><strong>${u.name}</strong></div><div style="font-size:12px; color:#475569;">${u.phone}</div></div>
-          </div>
-          <div class="field"><label>${t("lblProfilePhoto")}</label><input id="profilePhotoFile" type="file" accept="image/*" /></div>
-          <div id="profileCropEditor"></div>
-          <button type="button" id="saveProfilePhotoBtn" class="btn btn-primary">${t("savePhotoBtn")}</button>
-        </div>
-        <div class="entry-box">
-          <h4>${t("changePassTitle")}</h4>
-          <div class="field"><label>${t("lblCurrentPass")}</label><input id="curPassInput" type="password" placeholder="${t("lblCurrentPass")}" /></div>
-          <div class="field"><label>${t("lblNewPass")}</label><input id="newPassInput" type="password" placeholder="${t("lblNewPass")}" /></div>
-          <div class="field"><label>${t("lblConfirmPass")}</label><input id="confirmNewPassInput" type="password" placeholder="${t("lblConfirmPass")}" /></div>
-          <button type="button" id="changePassBtn" class="btn btn-primary">${t("changePassBtn")}</button>
-        </div>`;
-      const profileCropCtrl = createAvatarCropController("profileCropEditor", "profilePhotoFile");
+      const cacheKey = `complaints_${isAdmin ? "admin" : u.phone}`;
+      const cachedList = readSectionCache(cacheKey);
+      if (!silent && Array.isArray(cachedList)) {
+        paintComplaintsContent(area, u, isAdmin, cachedList);
+      } else if (!silent && !cachedList) {
+        area.innerHTML = `<div class='item-box'>${window.t("loading")}</div>`;
+      }
+      await loadComplaints();
+      const list = isAdmin ? cachedComplaints : cachedComplaints.filter((c) => c.userPhone === u.phone);
+      writeSectionCache(cacheKey, list);
+      if (window.appState.activeSection !== "complaints" || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
+      paintComplaintsContent(area, u, isAdmin, list);
+    }
+    function paintComplaintsContent(area, u, isAdmin, list) {
+      const roleMap = { admin: window.t("roleAdminLabel"), public: window.t("rolePublicLabel"), management: window.t("roleMgmtLabel"), abroad: window.t("roleAbroadLabel") };
+      const formHtml = !isAdmin ? `<div class="entry-box"><h4>${window.t("complaintSectionTitle")}</h4><div class="field"><label for="complaintSubject">${window.t("lblComplaintSubject")}</label><input id="complaintSubject" type="text" placeholder="${window.t("lblComplaintSubject")}" /></div><div class="field"><label for="complaintMessage">${window.t("lblComplaintMsg")}</label><textarea id="complaintMessage" rows="3" placeholder="${window.t("lblComplaintMsg")}"></textarea></div><button type="button" id="submitComplaintBtn" class="btn btn-primary">${window.t("submitComplaintBtn")}</button></div>` : "";
+      const listTitle = isAdmin ? window.t("allComplaintsTitle") : window.t("myComplaintsTitle");
+      const cardsHtml = !list.length ? `<div class="item-box">${window.t("noComplaints")}</div>` : list.map((c) => {
+        const replyBlock = c.adminReply ? `<div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong><div>${c.adminReply}</div></div>` : `<div class="reply-box" style="opacity:0.75;">${window.t("awaitingReply")}</div>`;
+        const adminReplyBox = isAdmin ? `<div class="row-actions" style="margin-top:8px;"><button type="button" class="btn btn-sm btn-edit" data-edit-reply-id="${c.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-complaint-id="${c.id}">${window.t("deleteBtn")}</button></div>` : "";
+        return `<div class="item-box" data-complaint-card="${c.id}"><div class="item-top"><strong>${c.subject || ""}</strong><span class="folder-tag">${c.userName || ""} (${roleMap[c.userRole] || c.userRole || ""})</span></div><div style="font-size:12px;color:#64748b;margin-bottom:6px;">${c.userPhone || ""}</div><div>${c.message || ""}</div>${replyBlock}${adminReplyBox}</div>`;
+      }).join("");
+      area.innerHTML = `${formHtml}<h4>${listTitle}</h4><div id="complaintsListHost">${cardsHtml}</div>`;
+      const submitBtn = el("submitComplaintBtn");
+      if (submitBtn) {
+        submitBtn.addEventListener("click", async () => {
+          const subject = el("complaintSubject").value.trim();
+          const message = el("complaintMessage").value.trim();
+          if (!subject || !message) return window.showAdminMsg(window.appState.lang === "en" ? "Please enter subject and complaint details." : "براہِ کرم شکایت کا موضوع اور تفصیل لکھیں۔", "error");
+          submitBtn.disabled = true;
+          try {
+            await addDoc(collection(db, "complaints"), { userPhone: u.phone, userName: u.name, userRole: u.role, subject, message, adminReply: "", createdAt: serverTimestamp() });
+            invalidateSectionCache("complaints");
+            window.showAdminMsg(window.t("complaintSubmittedMsg"), "success");
+            await renderComplaintsSection({ silent: true });
+          } catch (err) { submitBtn.disabled = false; window.showAdminMsg(`Error: ${err.message}`, "error"); }
+        });
+      }
+      if (isAdmin) {
+        area.querySelectorAll("[data-edit-reply-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-edit-reply-id");
+            const item = cachedComplaints.find((x) => x.id === id);
+            if (!item) return;
+            window.appState.editReturnScrollY = window.scrollY || 0;
+            window.appState.editContext = { type: "complaint_reply", item };
+            window.appState.editWindowOpen = true;
+            syncAddWindowVisibility(window.appState.activeSection);
+            window.scrollTo({ top: 0, behavior: "instant" });
+          });
+        });
+        area.querySelectorAll("[data-del-complaint-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-del-complaint-id");
+            const card = area.querySelector(`[data-complaint-card="${id}"]`);
+            window.showInlineConfirm(card, window.t("confirmDelete"), async () => {
+              await deleteDoc(doc(db, "complaints", id));
+              invalidateSectionCache("complaints");
+              window.showAdminMsg(window.t("deletedMsg"), "success");
+              await renderComplaintsSection({ silent: true });
+            });
+          });
+        });
+      }
+    }
+    async function renderProfileSection() {
+      const area = el("contentArea");
+      const u = window.appState.currentUser;
+      const isBuiltInAdmin = u.role === "admin";
+      const avatarSrc = u.photoUrl || (isBuiltInAdmin ? getCachedAdminPhoto() : "") || "https://i.ibb.co/XrskqR8V/1795839946109.jpg";
+      area.innerHTML = `<div class="entry-box"><h4>${window.t("profilePhotoTitle")}</h4><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><img id="profileCurrentImg" class="avatar-md" src="${avatarSrc}" alt="${u.name}" /><div><div><strong>${u.name}</strong></div><div style="font-size:12px;color:#475569;">${u.phone}</div></div></div><div class="field"><label for="profilePhotoInput">${window.t("lblProfilePhoto")}</label><input id="profilePhotoInput" type="file" accept="image/*" /></div><div id="profileCropEditor"></div><button type="button" id="saveProfilePhotoBtn" class="btn btn-primary">${window.t("savePhotoBtn")}</button></div><div class="entry-box"><h4>${window.t("changePassTitle")}</h4><div class="field"><label for="curPassInput">${window.t("lblCurrentPass")}</label><input id="curPassInput" type="password" /></div><div class="field"><label for="newPassInput">${window.t("lblNewPass")}</label><input id="newPassInput" type="password" /></div><div class="field"><label for="confirmNewPassInput">${window.t("lblConfirmPass")}</label><input id="confirmNewPassInput" type="password" /></div><button type="button" id="changePassBtn" class="btn btn-primary">${window.t("changePassBtn")}</button></div>`;
+      if (el("profileCurrentImg")) {
+        el("profileCurrentImg").addEventListener("click", () => { if (avatarSrc) window.openImagePreview(avatarSrc, u.name || ""); });
+      }
+      const profCropCtrl = createAvatarCropController("profileCropEditor", "profilePhotoInput");
       el("saveProfilePhotoBtn").addEventListener("click", async () => {
-        const fileInp = el("profilePhotoFile"), file = fileInp && fileInp.files ? fileInp.files[0] : null;
-        if (!file && !profileCropCtrl.hasImage()) return window.showAdminMsg(window.appState.lang === "en" ? "Please choose a photo first." : "براہِ کرم پہلے تصویر منتخب کریں۔", "error");
+        const file = el("profilePhotoInput").files && el("profilePhotoInput").files[0];
+        if (!profCropCtrl.hasImage() && !file) return window.showAdminMsg(window.appState.lang === "en" ? "Please choose a photo first." : "براہِ کرم پہلے تصویر منتخب کریں۔", "error");
         el("saveProfilePhotoBtn").disabled = true;
         try {
-          const photoDataUrl = profileCropCtrl.hasImage() ? profileCropCtrl.exportCroppedDataUrl(360, 0.78) : await readFileAsDataUrl(file);
-          if (isAdmin) {
-            window.setCachedAdminPhoto(photoDataUrl);
-            try { await setDoc(doc(db, "adminProfile", "main"), { phone: u.phone, name: u.name, photoUrl: photoDataUrl, updatedAt: serverTimestamp() }, { merge: true }); } catch (e) {}
-          } else { await updateDoc(doc(db, "users", u.id), { photoUrl: photoDataUrl }); }
+          const photoDataUrl = profCropCtrl.hasImage() ? profCropCtrl.exportCroppedDataUrl(360, 0.78) : await fileToDataUrl(file);
+          if (isBuiltInAdmin) {
+            setCachedAdminPhoto(photoDataUrl);
+            await setDoc(doc(db, "users", ADMIN_PROFILE_DOC_ID), { name: BUILT_IN_ADMIN.name, phone: BUILT_IN_ADMIN.phone, role: "admin", status: "active", photoUrl: photoDataUrl, password: getAdminPassword(), updatedAt: serverTimestamp() }, { merge: true });
+          } else if (u.id) {
+            await updateDoc(doc(db, "users", u.id), { photoUrl: photoDataUrl });
+          }
           u.photoUrl = photoDataUrl; window.saveUserSession(u); window.updatePortalHeader();
-          if (el("profilePreviewImg")) { el("profilePreviewImg").src = photoDataUrl; el("profilePreviewImg").style.display = "block"; }
-          profileCropCtrl.reset(); window.showAdminMsg(t("photoSavedMsg"), "success");
-        } finally { if (el("saveProfilePhotoBtn")) el("saveProfilePhotoBtn").disabled = false; }
+          if (el("profileCurrentImg")) el("profileCurrentImg").src = photoDataUrl;
+          profCropCtrl.reset(); el("saveProfilePhotoBtn").disabled = false;
+          window.showAdminMsg(window.t("photoSavedMsg"), "success");
+        } catch (err) { el("saveProfilePhotoBtn").disabled = false; window.showAdminMsg(`Error: ${err.message}`, "error"); }
       });
       el("changePassBtn").addEventListener("click", async () => {
-        const curPass = el("curPassInput").value, newPass = el("newPassInput").value, confirmPass = el("confirmNewPassInput").value;
-        if (!curPass || !newPass || !confirmPass) return window.showAdminMsg(window.appState.lang === "en" ? "Fill all password fields." : "پاس ورڈ کے تمام خانے پُر کریں۔", "error");
-        if (newPass.length < 6) return window.showAdminMsg(window.appState.lang === "en" ? "New password must be at least 6 characters." : "نیا پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔", "error");
-        if (newPass !== confirmPass) return window.showAdminMsg(t("passMismatch"), "error");
+        const curPass = el("curPassInput").value; const newPass = el("newPassInput").value; const confPass = el("confirmNewPassInput").value;
+        const expectedPass = isBuiltInAdmin ? getAdminPassword() : u.password;
+        if (!curPass || curPass !== expectedPass) return window.showAdminMsg(window.t("wrongCurrentPass"), "error");
+        if (!newPass || newPass.length < 6) return window.showAdminMsg(window.appState.lang === "en" ? "New password must be at least 6 characters." : "نیا پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔", "error");
+        if (newPass !== confPass) return window.showAdminMsg(window.t("passMismatch"), "error");
         el("changePassBtn").disabled = true;
         try {
-          if (isAdmin) {
-            const activeAdminPass = window.getAdminPassword ? window.getAdminPassword() : "Qn@104876";
-            if (curPass !== activeAdminPass) return window.showAdminMsg(t("wrongCurrentPass"), "error");
-            if (window.setAdminPasswordOverride) window.setAdminPasswordOverride(newPass);
-            try { await setDoc(doc(db, "adminProfile", "main"), { phone: u.phone, name: u.name, password: newPass, updatedAt: serverTimestamp() }, { merge: true }); } catch (e) {}
-          } else {
-            const snap = await getDoc(doc(db, "users", u.id));
-            if (!snap.exists() || snap.data().password !== curPass) return window.showAdminMsg(t("wrongCurrentPass"), "error");
+          if (isBuiltInAdmin) {
+            setAdminPasswordOverride(newPass);
+            await setDoc(doc(db, "users", ADMIN_PROFILE_DOC_ID), { name: BUILT_IN_ADMIN.name, phone: BUILT_IN_ADMIN.phone, role: "admin", status: "active", password: newPass, photoUrl: u.photoUrl || getCachedAdminPhoto() || "", updatedAt: serverTimestamp() }, { merge: true });
+          } else if (u.id) {
             await updateDoc(doc(db, "users", u.id), { password: newPass });
+            u.password = newPass;
           }
           el("curPassInput").value = ""; el("newPassInput").value = ""; el("confirmNewPassInput").value = "";
-          window.showAdminMsg(t("passChangedMsg"), "success");
-        } finally { if (el("changePassBtn")) el("changePassBtn").disabled = false; }
+          el("changePassBtn").disabled = false; window.showAdminMsg(window.t("passChangedMsg"), "success");
+        } catch (err) { el("changePassBtn").disabled = false; window.showAdminMsg(`Error: ${err.message}`, "error"); }
       });
     }
-    window.appState.handlers.selectSection = async (sectionKey, { silent = false } = {}) => {
+    async function selectSection(sectionKey, { silent = false } = {}) {
       const u = window.appState.currentUser;
       if (!u) return;
-      const hostEl = el("contentArea");
-      if (!silent) hostEl.innerHTML = `<div class="item-box">${t("loading")}</div>`;
-      if (PUBLIC_VIEW_CATEGORIES.includes(sectionKey)) await loadPublicCategory(sectionKey, hostEl, { silent });
-      else if (sectionKey === "expenses") await loadExpenses(hostEl, { silent });
-      else if (sectionKey === "langar") await loadLangar(hostEl, { silent });
-      else if (sectionKey === "funds") await loadUserFunds(hostEl, { silent });
-      else if (sectionKey === "funds_members") await loadAdminFundsAndMembers(hostEl, { silent });
-      else if (sectionKey === "accounts_ledger") await loadAccountsLedger(hostEl, { silent });
-      else if (sectionKey === "approvals") await loadApprovals(hostEl, { silent });
-      else if (sectionKey === "complaints") await loadComplaints(hostEl, { silent });
-      else if (sectionKey === "profile") await loadProfileSection(hostEl);
-    };
-    window.appState.handlers.syncAdminProfile = async () => {
-      const u = window.appState.currentUser;
-      if (!u || u.role !== "admin") return;
-      try {
-        const snap = await getDoc(doc(db, "adminProfile", "main"));
-        if (snap.exists()) {
-          const data = snap.data();
-          if (data.password && data.password.length >= 6 && window.setAdminPasswordOverride) window.setAdminPasswordOverride(data.password);
-          if (data.photoUrl) { u.photoUrl = data.photoUrl; if (window.setCachedAdminPhoto) window.setCachedAdminPhoto(data.photoUrl); window.saveUserSession(u); window.updatePortalHeader(); }
-        }
-      } catch (e) {}
-    };
-    window.appState.handlers.checkAlerts = async ({ notifyNewOnly = false } = {}) => {
+      if (sectionKey === "funds_members") await renderFundsMembersSection({ silent });
+      else if (sectionKey === "funds") await renderMemberFundsSection({ silent });
+      else if (sectionKey === "accounts_ledger") await renderAccountsLedgerSection({ silent });
+      else if (sectionKey === "expenses") await renderMediaSection("expenses", false, { silent });
+      else if (sectionKey === "langar") await renderMediaSection("langar", false, { silent });
+      else if (sectionKey === "approvals") await renderApprovalsSection({ silent });
+      else if (sectionKey === "photos") await renderMediaSection("photos", false, { silent });
+      else if (sectionKey === "videos") await renderMediaSection("videos", true, { silent });
+      else if (sectionKey === "mahafil") await renderMediaSection("mahafil", false, { silent });
+      else if (sectionKey === "information") await renderMediaSection("information", false, { silent });
+      else if (sectionKey === "complaints") await renderComplaintsSection({ silent });
+      else if (sectionKey === "profile") await renderProfileSection();
+    }
+    window.appState.handlers.selectSection = selectSection;
+    window.appState.handlers.refreshOnReopen = async () => {
       const u = window.appState.currentUser;
       if (!u) return;
-      const seenMap = window.loadSeenAlertMap ? window.loadSeenAlertMap(u) : {};
-      const isFirstLoadForUser = Object.keys(seenMap).length === 0;
-      const nextUnread = {}, nextSigs = {}, newlyChangedSections = [];
-      const evaluateSection = (secKey, sig) => {
-        nextSigs[secKey] = sig;
-        if (window.appState.activeSection === secKey) { seenMap[secKey] = sig; nextUnread[secKey] = false; return; }
-        if (!seenMap[secKey]) {
-          seenMap[secKey] = sig; nextUnread[secKey] = false;
-          if (!isFirstLoadForUser && notifyNewOnly) newlyChangedSections.push(secKey);
-        } else if (seenMap[secKey] !== sig) {
-          nextUnread[secKey] = true;
-          if (notifyNewOnly) newlyChangedSections.push(secKey);
-        } else { nextUnread[secKey] = false; }
-      };
-      if (u.role === "admin") {
-        const [compSnap, appSnap] = await Promise.all([getDocs(collection(db, "complaints")), getDocs(query(collection(db, "users"), where("status", "==", "pending")))]);
-        let latestCompTs = 0;
-        compSnap.forEach((d) => { const item = d.data(); const ts = item.createdAt && typeof item.createdAt.toMillis === "function" ? item.createdAt.toMillis() : 0; if (ts > latestCompTs) latestCompTs = ts; });
-        evaluateSection("complaints", `${compSnap.size}_${latestCompTs}`);
-        evaluateSection("approvals", `${appSnap.size}`);
-      } else {
-        const [mediaSnap, expSnap, langarSnap, compSnap] = await Promise.all([
-          getDocs(collection(db, "publicMedia")), getDocs(collection(db, "expenses")),
-          getDocs(collection(db, "langarItems")), getDocs(query(collection(db, "complaints"), where("userPhone", "==", u.phone)))
-        ]);
-        const byCat = { photos: [], videos: [], mahafil: [], information: [] };
-        mediaSnap.forEach((d) => { const item = d.data(); if (!isHiddenFromMembers(item) && byCat[item.category]) byCat[item.category].push(item); });
-        ["photos", "videos", "mahafil", "information"].forEach((cat) => {
-          const arr = byCat[cat];
-          const maxTs = arr.reduce((m, it) => Math.max(m, it.createdAt && typeof it.createdAt.toMillis === "function" ? it.createdAt.toMillis() : 0), 0);
-          evaluateSection(cat, `${arr.length}_${maxTs}`);
-        });
-        const visExp = []; expSnap.forEach((d) => { const it = d.data(); if (!isHiddenFromMembers(it)) visExp.push(it); });
-        evaluateSection("expenses", `${visExp.length}`);
-        const visLangar = []; langarSnap.forEach((d) => { const it = d.data(); if (!isHiddenFromMembers(it)) visLangar.push(it); });
-        evaluateSection("langar", `${visLangar.length}`);
-        let replyCount = 0;
-        compSnap.forEach((d) => { if (d.data().adminReply) replyCount += 1; });
-        evaluateSection("complaints", `${compSnap.size}_${replyCount}`);
-        if (u.role === "management") {
-          const fundSnap = await getDocs(query(collection(db, "funds"), where("memberPhone", "==", u.phone)));
-          evaluateSection("funds", `${fundSnap.size}`);
-        }
+      if (u.role === "admin") await syncAdminProfileFromCloud().catch(() => {});
+      await checkAndNotifyNewAlerts({ notifyNewOnly: true }).catch(() => {});
+      if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen && !hasOpenInlineForm()) {
+        await selectSection(window.appState.activeSection, { silent: true }).catch(() => {});
       }
-      window.appState.latestSignatures = nextSigs;
-      window.appState.unreadSections = nextUnread;
-      if (window.saveSeenAlertMap) window.saveSeenAlertMap(u, seenMap);
-      if (typeof window.renderRoleMenu === "function") window.renderRoleMenu();
-      if (typeof window.updateAvatarNotifBadge === "function") window.updateAvatarNotifBadge();
     };
-    window.appState.handlers.loginUser = async (phone, password, selectedDocId = "") => {
-      const l = window.appState.lang;
-      const snap = await getDocs(query(collection(db, "users"), where("phone", "==", phone)));
-      const matches = [];
-      snap.forEach((d) => { const data = d.data(); if (data.password === password) matches.push({ id: d.id, ...data }); });
-      if (!matches.length) return window.showAuthMsg(l === "en" ? "Invalid phone number or password." : "فون نمبر یا پاس ورڈ غلط ہے۔", "error");
-      let chosen = matches[0];
-      if (matches.length > 1) {
-        if (!selectedDocId) {
-          const picker = el("multiAccountPicker"), sel = el("loginAccountSelect");
-          const roleLabelMap = { admin: t("roleAdminLabel"), management: t("roleMgmtLabel"), abroad: t("roleAbroadLabel"), public: t("rolePublicLabel") };
-          sel.innerHTML = matches.map((m) => `<option value="${m.id}">${m.name} - ${roleLabelMap[m.role] || m.role}</option>`).join("");
-          picker.style.display = "block";
-          return window.showAuthMsg(t("chooseAccountToLogin"), "error");
+    (async function bootApp() {
+      const saved = window.loadSavedSession();
+      if (saved) {
+        if (saved.role === "admin") {
+          const cachedPhoto = getCachedAdminPhoto();
+          if (cachedPhoto && !saved.photoUrl) {
+            saved.photoUrl = cachedPhoto;
+            window.appState.currentUser = saved;
+            window.updatePortalHeader();
+          }
+          await syncAdminProfileFromCloud();
         }
-        chosen = matches.find((m) => m.id === selectedDocId) || matches[0];
+        await checkAndNotifyNewAlerts({ notifyNewOnly: true }).catch(() => {});
       }
-      if (chosen.status === "pending") return window.showAuthMsg(l === "en" ? "Your account is pending admin approval." : "آپ کا اکاؤنٹ ایڈمن کی منظوری کے انتظار میں ہے۔", "error");
-      if (chosen.status === "rejected") return window.showAuthMsg(l === "en" ? "Your account request was rejected." : "آپ کی اکاؤنٹ درخواست مسترد کر دی گئی ہے۔", "error");
-      window.appState.currentUser = chosen; window.saveUserSession(chosen); window.openPortal({ preserveSection: false });
-    };
-    async function handleRegistrationSubmit() {
-      const l = window.appState.lang;
-      const name = el("regName").value.trim(), phone = normalizePhone(el("regPhone").value), pass = el("regPass").value, confirmPass = el("regConfirmPass").value, role = el("regRole").value;
-      const fileInp = el("regPhotoInput"), file = fileInp && fileInp.files ? fileInp.files[0] : null;
-      if (!name || !phone || !pass || !confirmPass || !role) return window.showAuthMsg(l === "en" ? "Please fill in all required fields." : "براہِ کرم تمام ضروری خانے پُر کریں۔", "error");
-      if (!isValidPhone(phone)) return window.showAuthMsg(l === "en" ? "Enter a valid phone number." : "درست فون نمبر لکھیں۔", "error");
-      if (pass.length < 6) return window.showAuthMsg(l === "en" ? "Password must be at least 6 characters." : "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔", "error");
-      if (pass !== confirmPass) return window.showAuthMsg(t("passMismatch"), "error");
-      if (phone === "03345049441" && role === "public") return window.showAuthMsg(t("publicNotAllowedExisting"), "error");
-      const existingSnap = await getDocs(query(collection(db, "users"), where("phone", "==", phone)));
-      const existingDocs = []; existingSnap.forEach((d) => existingDocs.push({ id: d.id, ...d.data() }));
-      if (existingDocs.length > 0 && role === "public") return window.showAuthMsg(t("publicNotAllowedExisting"), "error");
-      if (existingDocs.some((d) => d.role === role)) return window.showAuthMsg(t("roleAlreadyExists"), "error");
-      let photoUrl = "";
-      if (window.regCropCtrl && window.regCropCtrl.hasImage()) photoUrl = window.regCropCtrl.exportCroppedDataUrl(360, 0.78);
-      else if (file) photoUrl = await readFileAsDataUrl(file);
-      const status = role === "public" ? "active" : "pending";
-      const newUserDoc = { name, phone, password: pass, role, status, photoUrl, createdAt: serverTimestamp() };
-      const docRef = await addDoc(collection(db, "users"), newUserDoc);
-      invalidateSectionCache("approvals"); invalidateSectionCache("funds_members");
-      el("regName").value = ""; el("regPhone").value = ""; el("regPass").value = ""; el("regConfirmPass").value = ""; el("regRole").value = "";
-      if (window.regCropCtrl) window.regCropCtrl.reset();
-      if (status === "active") {
-        window.appState.currentUser = { id: docRef.id, ...newUserDoc }; window.saveUserSession(window.appState.currentUser);
-        window.showAuthMsg(l === "en" ? "Account created successfully." : "اکاؤنٹ کامیابی سے بن گیا ہے۔", "success");
-        window.openPortal({ preserveSection: false });
-      } else {
-        window.showAuthMsg(l === "en" ? "Request submitted. Account will activate after admin approval." : "درخواست جمع ہو گئی ہے۔ ایڈمن کی منظوری کے بعد اکاؤنٹ فعال ہو جائے گا۔", "success");
-        el("tabLogin").click();
-      }
-    }
-    el("registerForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = el("registerBtn");
-      if (btn) btn.disabled = true;
-      try { await handleRegistrationSubmit(); }
-      catch (err) { window.showAuthMsg(`Registration Error: ${err && err.message ? err.message : String(err)}`, "error"); }
-      finally { if (btn) btn.disabled = false; }
-    });
-    el("registerBtn").addEventListener("click", async () => {
-      if (el("registerForm").style.display === "none") return;
-      const btn = el("registerBtn");
-      if (btn) btn.disabled = true;
-      try { await handleRegistrationSubmit(); }
-      catch (err) { window.showAuthMsg(`Registration Error: ${err && err.message ? err.message : String(err)}`, "error"); }
-      finally { if (btn) btn.disabled = false; }
-    });
-    if (window.appState.currentUser) {
-      if (window.appState.currentUser.role === "admin") {
-        window.appState.handlers.syncAdminProfile().then(() => {
-          if (window.appState.handlers.checkAlerts) window.appState.handlers.checkAlerts({ notifyNewOnly: true });
-        });
-      } else if (window.appState.handlers.checkAlerts) window.appState.handlers.checkAlerts({ notifyNewOnly: true });
-    }
+    })();
   </script>
 </body>
 </html>

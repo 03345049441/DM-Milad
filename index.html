@@ -984,8 +984,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
 
     #portalLangBtn, #langBtn {
-      background: linear-gradient(180deg, #33453c 0%, #24332c 100%) !important;
-      color: #ffffff !important;
+      background: linear-gradient(135deg, #bae6fd 0%, #ddd6fe 100%) !important;
+      color: #1e1b4b !important;
+      border: 1.5px solid #c4b5fd !important;
       border-radius: 999px !important;
       font-weight: 900 !important;
     }
@@ -1356,7 +1357,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     #roleMenu .menu-btn:last-child:nth-child(odd) {
       grid-column: 1 / -1 !important;
       justify-content: center !important;
+      text-align: center !important;
       min-height: 82px !important;
+    }
+    #roleMenu .menu-btn:last-child:nth-child(odd) .menu-label-text {
+      flex: 0 1 auto !important;
+      text-align: center !important;
     }
 
     #roleMenu .menu-btn .menu-icon-badge {

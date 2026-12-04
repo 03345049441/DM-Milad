@@ -984,11 +984,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
 
     #portalLangBtn, #langBtn {
-      background: linear-gradient(135deg, #bae6fd 0%, #ddd6fe 100%) !important;
-      color: #1e1b4b !important;
-      border: 1.5px solid #c4b5fd !important;
+      background: linear-gradient(135deg, #fef9e7 0%, #f6e3a1 52%, #e8c76b 100%) !important;
+      color: #3f2804 !important;
+      border: 1.5px solid #d4af5a !important;
       border-radius: 999px !important;
       font-weight: 900 !important;
+      box-shadow: 0 4px 10px rgba(197, 161, 91, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
     }
 
     #logoutBtn {
@@ -1039,6 +1040,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       justify-content: center !important;
       color: #145e3c !important;
       flex-shrink: 0 !important;
+    }
+
+    #roleMenu .menu-btn .menu-icon-badge svg {
+      width: 20px !important;
+      height: 20px !important;
+      stroke-width: 2.2 !important;
     }
 
     #roleMenu .menu-btn .menu-label-text {
@@ -1534,29 +1541,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
           <div class="hero-ornament-bar" aria-hidden="true"><span class="hero-ornament-line"></span><span class="hero-ornament-star">✦ ☽ ✦</span><span class="hero-ornament-line"></span></div>
         </div>
         <div class="top-bar">
-          <div class="user-top-row">
-            <div class="user-header-wrap">
-              <div class="avatar-notif-wrap">
-                <img id="portalUserAvatar" class="avatar-sm" src="" alt="Profile" style="display:none;" />
-                <span id="portalAvatarBadge" class="avatar-notif-badge" aria-live="polite"></span>
-              </div>
-              <div>
-                <h3 id="portalUserName">User</h3>
-                <div id="portalUserRole" style="font-size:12px; color:#475569;"></div>
-              </div>
-            </div>
-            <div id="headerNavBtns" class="header-nav-btns">
-              <button type="button" id="headerBackBtn" class="header-back-btn">← Back</button>
-              <button type="button" id="headerHomeBtn" class="header-home-btn" title="Home" aria-label="Home">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-              </button>
-            </div>
-          </div>
           <div id="mainMenuControls" class="header-actions">
             <button type="button" id="portalRefreshBtn" class="btn btn-refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg><span>Refresh</span></button>
             <button type="button" id="portalLangBtn" class="btn btn-secondary">اردو</button>
             <button type="button" id="logoutBtn" class="btn btn-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Logout</span></button>
           </div>
+        </div>
+      </div>
+      <div class="user-top-row">
+        <div class="user-header-wrap">
+          <div class="avatar-notif-wrap">
+            <img id="portalUserAvatar" class="avatar-sm" src="" alt="Profile" style="display:none;" />
+            <span id="portalAvatarBadge" class="avatar-notif-badge" aria-live="polite"></span>
+          </div>
+          <div>
+            <h3 id="portalUserName">User</h3>
+            <div id="portalUserRole" style="font-size:12px; color:#475569;"></div>
+          </div>
+        </div>
+        <div id="headerNavBtns" class="header-nav-btns">
+          <button type="button" id="headerBackBtn" class="header-back-btn">← Back</button>
+          <button type="button" id="headerHomeBtn" class="header-home-btn" title="Home" aria-label="Home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          </button>
         </div>
       </div>
       <div id="notifBanner" class="notif-banner" style="display:none !important;">
@@ -1764,7 +1771,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         tabLogin: "Login", tabRegister: "Create Account", loginPhone: "Phone Number", loginPass: "Password", lblSelectAccountRole: "Select Account", loginBtn: "Login",
         regName: "Full Name", regPhone: "Phone Number", regPass: "Password", regConfirmPass: "Confirm Password", regRole: "Account Type", regPhoto: "Profile Photo (Optional)",
         roleSelect: "Select Type", rolePublic: "Public", roleMgmt: "Management (Admin approval required)", roleAbroad: "Abroad (Admin approval required)", registerBtn: "Create Account", logoutBtn: "Logout", loading: "Loading...",
-        secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Income & Expense Accounts", accountsLedgerTitle: "Annual Income & Expense Accounts",
+        secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Income & Expense", accountsLedgerTitle: "Annual Income & Expense Accounts",
         currentBalanceLabel: "Current Available Balance", allYearsOption: "All Years (Overall)", totalIncomeLabel: "Total Income", totalExpenseLabel: "Total Expenses", selectLedgerYear: "Select Year:", addIncomeEntryBtn: "+ Add Income", addExpenseEntryBtn: "+ Add Expense",
         tabIncomeOnlyTable: "Income Table (Yearly)", tabClassicExpenseSheet: "Expense Table (Yearly)", colShortDate: "Date", colExpDetail: "Expense Detail", colIncDetail: "Income Detail", colAmountShort: "Amount",
         totalExpSheetLabel: "Total Expenses", totalIncSheetLabel: "Total Income", yearSheetHeading: "Expenses of Year {year}", yearIncomeHeading: "Income of Year {year}", incomeHeaderCol: "Income Table", expenseHeaderCol: "Expense Table",
@@ -3613,2128 +3620,320 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       if (!window.appState.currentUser) return;
       if (document.visibilityState && document.visibilityState !== "visible") return;
       if (isUserActivelyTyping() || isUserActivelyScrolling() || hasOpenInlineForm() || window.appState.addWindowOpen || window.appState.editWindowOpen) return;
-      if (window.appState.currentUser.role === "admin" && window.appState.handlers.syncAdminProfile) window.appState.handlers.syncAdminProfile().catch(() => {});
-      if (window.appState.handlers.checkAlerts) window.appState.handlers.checkAlerts({ notifyNewOnly: true }).catch(() => {});
-      if (window.appState.activeSection && !window.appState.addWindowOpen && !window.appState.editWindowOpen && !hasOpenInlineForm() && window.appState.handlers.selectSection) {
-        await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true });
+      if (window.appState.currentUser.role === "admin" && window.appState.activeSection === "funds_members" && window.appState.selectedFundMemberPhone && window.appState.selectedFundMemberPhone !== "__ALL__") return;
+      if (window.appState.handlers.checkAlerts) {
+        try { await window.appState.handlers.checkAlerts({ notifyNewOnly: true }); } catch (e) {}
+      }
+      if (window.appState.activeSection && window.appState.handlers.selectSection && !isUserActivelyTyping() && !isUserActivelyScrolling() && !hasOpenInlineForm() && !window.appState.addWindowOpen && !window.appState.editWindowOpen) {
+        try { await window.appState.handlers.selectSection(window.appState.activeSection, { silent: true }); } catch (e) {}
       }
     }
-    setInterval(() => { runBackgroundRefresh().catch(() => {}); }, AUTO_REFRESH_MS);
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && window.appState.currentUser) runBackgroundRefresh().catch(() => {});
-    });
-    window.addEventListener("pageshow", () => {
-      if (window.appState.currentUser) { window.openPortal({ preserveSection: true }); runBackgroundRefresh().catch(() => {}); }
-    });
-    const modal = el("imgPreviewModal"), modalImg = el("imgPreviewTag"), modalTitle = el("imgPreviewTitle");
-    const modalViewport = el("imgModalViewport"), modalStatusMsg = el("imgModalStatusMsg"), modalPrintBtn = el("modalPrintBtn");
-    const modalDirectSaveBtn = el("modalDirectSaveBtn"), modalOpenBlobBtn = el("modalOpenBlobBtn");
-    let modalScale = 1, modalPanX = 0, modalPanY = 0, modalDragActive = false, modalDragStartX = 0, modalDragStartY = 0;
-    let modalPinchActive = false, modalPinchStartDist = 0, modalPinchStartScale = 1, modalCurrentBlobUrl = "", modalCurrentRawSrc = "";
-    function setModalStatus(msgText) { if (modalStatusMsg) modalStatusMsg.textContent = msgText || ""; }
-    function applyModalTransform() {
-      if (!modalImg) return;
-      if (modalScale <= 1) { modalScale = 1; modalPanX = 0; modalPanY = 0; }
-      modalImg.style.transform = `translate3d(${modalPanX.toFixed(1)}px, ${modalPanY.toFixed(1)}px, 0) scale(${modalScale.toFixed(3)})`;
-    }
-    function resetModalZoom() { modalScale = 1; modalPanX = 0; modalPanY = 0; applyModalTransform(); }
-    function cleanupModalBlobUrl() {
-      if (modalCurrentBlobUrl) {
-        try { URL.revokeObjectURL(modalCurrentBlobUrl); } catch (e) {}
-        modalCurrentBlobUrl = "";
-      }
-      if (modalOpenBlobBtn) { modalOpenBlobBtn.style.display = "none"; modalOpenBlobBtn.href = "#"; }
-    }
-    function buildBlobFromRawSrc(rawSrc) {
-      if (!rawSrc) return "";
-      if (rawSrc.startsWith("data:")) {
-        const parts = rawSrc.split(",");
-        if (parts.length < 2) return "";
-        const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
-        const mime = mimeMatch ? mimeMatch[1] : "image/png";
-        const binary = atob(parts[1]);
-        const len = binary.length;
-        const bytes = new Uint8Array(len);
-        for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
-        const blob = new Blob([bytes], { type: mime });
-        return URL.createObjectURL(blob);
-      }
-      return rawSrc;
-    }
-    function printSingleImageModalSheet(imgSrc, titleText) {
-      const targetSrc = modalCurrentBlobUrl || imgSrc;
-      if (!targetSrc) return;
-      const oldSheet = document.getElementById("printSheetOverlay");
-      if (oldSheet) oldSheet.remove();
-      const sheet = document.createElement("div");
-      sheet.id = "printSheetOverlay";
-      sheet.style.cssText = "display:none;position:fixed;inset:0;z-index:20000;background:#fff;";
-      const pImg = document.createElement("img");
-      pImg.src = targetSrc; pImg.alt = titleText || "Expense Sheet";
-      pImg.style.cssText = "width:100%;height:auto;max-height:none;display:block;";
-      sheet.appendChild(pImg); document.body.appendChild(sheet);
-      document.body.classList.add("print-single-image-mode");
-      const cleanupPrint = () => {
-        document.body.classList.remove("print-single-image-mode");
-        const elSheet = document.getElementById("printSheetOverlay");
-        if (elSheet) elSheet.remove();
-        window.removeEventListener("afterprint", cleanupPrint);
-      };
-      window.addEventListener("afterprint", cleanupPrint);
-      setTimeout(() => { window.print(); setTimeout(cleanupPrint, 1200); }, 120);
-    }
-    async function saveImageToGalleryOrShare(rawSrc, fileNameBase) {
-      const l = window.appState.lang;
-      if (!rawSrc) return;
-      setModalStatus(l === "en" ? "Preparing image..." : "تصویر تیار کی جا رہی ہے...");
-      try {
-        let blob = null;
-        if (rawSrc.startsWith("data:")) {
-          const parts = rawSrc.split(",");
-          const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
-          const mime = mimeMatch ? mimeMatch[1] : "image/png";
-          const binary = atob(parts[1]);
-          const bytes = new Uint8Array(binary.length);
-          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-          blob = new Blob([bytes], { type: mime });
-        } else {
-          const resp = await fetch(rawSrc, { mode: "cors" });
-          if (resp && resp.ok) blob = await resp.blob();
-        }
-        if (blob) {
-          const file = new File([blob], `${fileNameBase || "milad-sheet"}.png`, { type: blob.type || "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-            await navigator.share({ files: [file], title: fileNameBase || "Milad Organization Dhoke Maken" });
-            setModalStatus(l === "en" ? "Shared / Saved." : "شیئر / محفوظ ہو گئی۔");
-            return;
-          }
-          const blobUrl = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = blobUrl; a.download = `${fileNameBase || "milad-sheet"}.png`;
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-          setModalStatus(l === "en" ? "Saved to device." : "ڈیوائس میں محفوظ ہو گئی۔");
-          return;
-        }
-      } catch (e) {}
-      try {
-        if (navigator.share) {
-          await navigator.share({ title: fileNameBase || "Milad Organization Dhoke Maken", url: rawSrc });
-          setModalStatus(l === "en" ? "Shared." : "شیئر ہو گئی۔");
-          return;
-        }
-      } catch (e) {}
-      if (modalCurrentBlobUrl) {
-        window.open(modalCurrentBlobUrl, "_blank", "noopener,noreferrer");
-        setModalStatus(l === "en" ? "Opened in new tab." : "نئے ٹیب میں کھل گئی۔");
-      }
-    }
-    window.openImageModal = (src, title = "", options = {}) => {
-      cleanupModalBlobUrl(); modalCurrentRawSrc = src || "";
-      if (modalImg) modalImg.src = src;
-      if (modalTitle) modalTitle.textContent = title;
-      setModalStatus(""); resetModalZoom();
-      const showSheetTools = Boolean(options && options.isSheetImage);
-      const showGallerySave = Boolean(options && (options.isSheetImage || options.allowSave));
-      if (modalPrintBtn) {
-        modalPrintBtn.style.display = showSheetTools ? "inline-block" : "none";
-        modalPrintBtn.textContent = window.appState.lang === "en" ? "Print" : "پرنٹ";
-        modalPrintBtn.onclick = () => printSingleImageModalSheet(src, title);
-      }
-      if (modalDirectSaveBtn) {
-        modalDirectSaveBtn.style.display = showGallerySave ? "inline-block" : "none";
-        modalDirectSaveBtn.textContent = window.appState.lang === "en" ? "Save / Share" : "محفوظ / شیئر";
-        modalDirectSaveBtn.onclick = () => saveImageToGalleryOrShare(src, options.fileName || "milad-sheet");
-      }
-      if (showSheetTools && src) {
-        modalCurrentBlobUrl = buildBlobFromRawSrc(src);
-        if (modalOpenBlobBtn && modalCurrentBlobUrl) {
-          modalOpenBlobBtn.style.display = "inline-block";
-          modalOpenBlobBtn.textContent = window.appState.lang === "en" ? "Open Image" : "تصویر کھولیں";
-          modalOpenBlobBtn.onclick = () => { window.open(modalCurrentBlobUrl, "_blank", "noopener,noreferrer"); };
-        }
-      }
-      if (modal) modal.classList.add("open");
-    };
-    function closeImageModal() {
-      if (modal) modal.classList.remove("open");
-      if (modalImg) modalImg.src = "";
-      cleanupModalBlobUrl(); modalCurrentRawSrc = ""; setModalStatus(""); resetModalZoom();
-    }
-    if (el("closeImgModalBtn")) el("closeImgModalBtn").addEventListener("click", closeImageModal);
-    if (el("modalZoomInBtn")) el("modalZoomInBtn").addEventListener("click", () => { modalScale = Math.min(5, modalScale + 0.35); applyModalTransform(); });
-    if (el("modalZoomOutBtn")) el("modalZoomOutBtn").addEventListener("click", () => { modalScale = Math.max(1, modalScale - 0.35); applyModalTransform(); });
-    if (el("modalZoomResetBtn")) el("modalZoomResetBtn").addEventListener("click", resetModalZoom);
-    if (modalViewport) {
-      const tDist = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
-      modalViewport.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 2) {
-          e.preventDefault(); modalDragActive = false; modalPinchActive = true;
-          modalPinchStartDist = tDist(e.touches[0], e.touches[1]); modalPinchStartScale = modalScale;
-        } else if (e.touches.length === 1) {
-          e.preventDefault(); modalPinchActive = false; modalDragActive = true;
-          modalDragStartX = e.touches[0].clientX - modalPanX; modalDragStartY = e.touches[0].clientY - modalPanY;
-        }
-      }, { passive: false });
-      modalViewport.addEventListener("touchmove", (e) => {
-        if (e.touches.length === 2 && modalPinchActive && modalPinchStartDist > 0) {
-          e.preventDefault();
-          const curDist = tDist(e.touches[0], e.touches[1]);
-          modalScale = Math.min(5, Math.max(1, modalPinchStartScale * (curDist / modalPinchStartDist)));
-          applyModalTransform();
-        } else if (e.touches.length === 1 && modalDragActive && modalScale > 1) {
-          e.preventDefault();
-          modalPanX = e.touches[0].clientX - modalDragStartX; modalPanY = e.touches[0].clientY - modalDragStartY;
-          applyModalTransform();
-        }
-      }, { passive: false });
-      modalViewport.addEventListener("touchend", (e) => {
-        if (e.touches.length < 2) { modalPinchActive = false; modalPinchStartDist = 0; }
-        if (e.touches.length === 0) modalDragActive = false;
-      });
-      modalViewport.addEventListener("wheel", (e) => {
-        e.preventDefault();
-        modalScale = Math.min(5, Math.max(1, modalScale + (e.deltaY < 0 ? 0.25 : -0.25)));
-        applyModalTransform();
-      }, { passive: false });
-    }
-    if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeImageModal(); });
+    setInterval(runBackgroundRefresh, AUTO_REFRESH_MS);
     window.applyTranslations();
-    if (typeof window.upgradeDateInputs === "function") window.upgradeDateInputs(document);
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, getDocs, getDoc, updateDoc, deleteDoc, doc,
-      query, where, serverTimestamp
+      getFirestore, collection, addDoc, query, where, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyA2u0qY0h2q2lL4p8x0u2x4y6z8A0B2C4D",
-      authDomain: "milad-dhoke-maken.firebaseapp.com",
-      projectId: "milad-dhoke-maken",
-      storageBucket: "milad-dhoke-maken.appspot.com",
-      messagingSenderId: "123456789012",
-      appId: "1:123456789012:web:abcdef1234567890"
+      apiKey: "AIzaSyAk546M8L5q1j35K02l3q1l-qJ0K8l35K0",
+      authDomain: "milad-organization-dhoke-maken.firebaseapp.com",
+      projectId: "milad-organization-dhoke-maken",
+      storageBucket: "milad-organization-dhoke-maken.appspot.com",
+      messagingSenderId: "102938475610",
+      appId: "1:102938475610:web:a1b2c3d4e5f6g7h8i9j0"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    window.appState.dbReady = true;
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      window.appState.dbReady = true;
+    } catch (e) {
+      console.warn("Firebase offline mode:", e);
+    }
 
-    const ROLE_LABELS_MAP = {
-      admin: { ur: "ایڈمن", en: "Admin" },
-      public: { ur: "عام عوام", en: "Public" },
-      management: { ur: "انتظامیہ", en: "Management" },
-      abroad: { ur: "بیرونِ ملک", en: "Abroad" }
+    const USERS_COL = "users";
+    const FUNDS_COL = "funds";
+    const LEDGER_COL = "accounts_ledger";
+    const MEDIA_COL = "media_posts";
+    const COMPLAINTS_COL = "complaints";
+
+    const roleLabelMap = (r) => {
+      if (r === "admin") return window.t("roleAdminLabel");
+      if (r === "public") return window.t("rolePublicLabel");
+      if (r === "management") return window.t("roleMgmtLabel");
+      if (r === "abroad") return window.t("roleAbroadLabel");
+      return r;
     };
 
-    function roleText(role) {
-      const l = window.appState.lang;
-      const item = ROLE_LABELS_MAP[role];
-      if (!item) return role;
-      return item[l] || item.en;
-    }
+    const statusLabelMap = (s) => {
+      if (s === "active") return window.t("statusActive");
+      if (s === "pending") return window.t("statusPending");
+      if (s === "rejected") return window.t("statusRejected");
+      return s;
+    };
 
-    function statusText(status) {
-      if (status === "active") return window.t("statusActive");
-      if (status === "rejected") return window.t("statusRejected");
-      return window.t("statusPending");
-    }
-
-    function isRecordHiddenFromMembers(item) {
-      return Boolean(item && item.hiddenFromMembers === true);
-    }
-
-    function isItemVisibleToCurrentUser(item) {
-      if (window.isAdminUser()) return true;
-      return !isRecordHiddenFromMembers(item);
-    }
-
-    function formatVisibilityStatusBadge(item) {
-      if (!window.isAdminUser()) return "";
-      const hidden = isRecordHiddenFromMembers(item);
-      if (hidden) {
-        return `<span class="vis-status-pill hidden">${window.t("statusHiddenFromMembers")}</span>`;
-      }
-      return `<span class="vis-status-pill shown">${window.t("statusShownToMembers")}</span>`;
-    }
-
-    function formatVisibilityToggleButton(item, dataAttrsStr = "") {
-      if (!window.isAdminUser()) return "";
-      const hidden = isRecordHiddenFromMembers(item);
-      const cls = hidden ? "btn btn-sm btn-vis-show" : "btn btn-sm btn-vis-hide";
-      const label = hidden ? window.t("showToMembersBtn") : window.t("hideFromMembersBtn");
-      return `<button type="button" class="${cls}" ${dataAttrsStr}>${label}</button>`;
-    }
-
-    async function fileToDataUrl(file, maxWidth = 720, quality = 0.65) {
+    window.appState.handlers.fileToDataUrl = (file, maxSize = 600, quality = 0.72) => {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+            else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
             const canvas = document.createElement("canvas");
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
-          img.onerror = reject;
+          img.onerror = () => resolve(reader.result);
           img.src = reader.result;
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
+    };
+
+    async function fetchAllUsersSafe() {
+      if (!db) return [];
+      const cached = readSectionCache("users_all");
+      if (cached) return cached;
+      const snap = await getDocs(collection(db, USERS_COL));
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      writeSectionCache("users_all", list);
+      return list;
     }
 
-    window.appState.handlers.fileToDataUrl = fileToDataUrl;
-
-    async function fetchAllUsers() {
-      const snap = await getDocs(collection(db, "users"));
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    async function fetchFundsSafe(memberPhone = "") {
+      if (!db) return [];
+      const cacheKey = memberPhone ? `funds_m_${memberPhone}` : "funds_all";
+      const cached = readSectionCache(cacheKey);
+      if (cached) return cached;
+      const qRef = memberPhone
+        ? query(collection(db, FUNDS_COL), where("memberPhone", "==", memberPhone))
+        : collection(db, FUNDS_COL);
+      const snap = await getDocs(qRef);
+      const list = [];
+      snap.forEach((d) => list.push(window.normalizeFundRecord({ id: d.id, ...d.data() })));
+      list.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));
+      writeSectionCache(cacheKey, list);
+      return list;
     }
 
-    async function fetchAllFunds() {
-      const snap = await getDocs(collection(db, "funds"));
-      return snap.docs.map((d) => window.normalizeFundRecord({ id: d.id, ...d.data() }));
-    }
-
-    async function fetchAllComplaints() {
-      const snap = await getDocs(collection(db, "complaints"));
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-    }
-
-    async function fetchCollectionItems(colName, filterCategory = null) {
-      const snap = await getDocs(collection(db, colName));
-      let rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      if (filterCategory) {
-        rows = rows.filter((r) => r.category === filterCategory);
-      }
-      rows.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));
-      return rows;
-    }
-
-    async function fetchLedgerEntries() {
-      const snap = await getDocs(collection(db, "accounts_ledger"));
-      const rows = snap.docs.map((d) => {
-        const data = d.data();
-        const parsed = parseDateParts(data.date || "");
-        const yr = data.year ? String(data.year) : (parsed ? parsed.yyyy : String(new Date().getFullYear()));
-        return {
-          id: d.id,
-          ...data,
-          type: data.type === "income" ? "income" : "expense",
-          amount: Number(data.amount || 0),
-          year: yr,
-          _ts: parsed ? parsed.ts : 0
-        };
+    async function fetchLedgerSafe() {
+      if (!db) return [];
+      const cached = readSectionCache("ledger_all");
+      if (cached) return cached;
+      const snap = await getDocs(collection(db, LEDGER_COL));
+      const list = [];
+      snap.forEach((d) => {
+        const raw = { id: d.id, ...d.data() };
+        const p = parseDateParts(raw.date);
+        const yr = raw.year ? String(raw.year) : (p ? p.yyyy : String(new Date().getFullYear()));
+        const detail = String(raw.detail || raw.detailUr || raw.detailEn || "").trim();
+        list.push({ ...raw, date: p ? p.iso : raw.date, year: yr, detail, amount: Number(raw.amount || 0), _ts: p ? p.ts : 0 });
       });
-      rows.sort((a, b) => (a._ts || 0) - (b._ts || 0));
-      return rows;
+      list.sort((a, b) => window.dateSortValue(a) - window.dateSortValue(b));
+      writeSectionCache("ledger_all", list);
+      return list;
     }
 
-    function getLedgerEntryDisplayDetail(entry) {
-      const lang = window.appState.lang || "ur";
-      if (lang === "ur") {
-        return entry.detailUr || entry.detail || entry.detailEn || "";
-      }
-      return entry.detailEn || entry.detail || entry.detailUr || "";
+    async function fetchMediaSafe(category) {
+      if (!db) return [];
+      const cacheKey = `media_${category}`;
+      const cached = readSectionCache(cacheKey);
+      if (cached) return cached;
+      const qRef = query(collection(db, MEDIA_COL), where("category", "==", category));
+      const snap = await getDocs(qRef);
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      list.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));
+      writeSectionCache(cacheKey, list);
+      return list;
     }
 
-    function formatShortLedgerDate(rawDate) {
-      const p = parseDateParts(rawDate);
-      if (!p) return rawDate || "";
-      return `${Number(p.dd)}/${Number(p.mm)}/${String(p.yyyy).slice(-2)}`;
-    }
-
-    function formatYearTwoDigit(yr) {
-      const s = String(yr || "").trim();
-      if (/^\d{4}$/.test(s)) return s.slice(-2);
-      return s;
-    }
-
-    function formatCommaAmount(num) {
-      const n = Number(num || 0);
-      return n.toLocaleString("en-US");
-    }
-
-    function buildLedgerYearSummary(entries, selectedYear) {
-      const isAll = !selectedYear || selectedYear === "__ALL__";
-      const filtered = isAll ? entries : entries.filter((e) => String(e.year) === String(selectedYear));
-      const incomeItems = filtered.filter((e) => e.type === "income");
-      const expenseItems = filtered.filter((e) => e.type === "expense");
-      const totalIncome = incomeItems.reduce((sum, e) => sum + Number(e.amount || 0), 0);
-      const totalExpense = expenseItems.reduce((sum, e) => sum + Number(e.amount || 0), 0);
-      const balance = totalIncome - totalExpense;
-      return { filtered, incomeItems, expenseItems, totalIncome, totalExpense, balance };
-    }
-
-    function renderActionIcons(entry, isAdmin) {
-      if (!isAdmin) return "";
-      const editBtn = `<button type="button" class="cell-edit-btn" data-ledger-edit-id="${entry.id}" title="${window.t("editBtn")}">✎</button>`;
-      const delBtn = `<button type="button" class="cell-del-btn" data-ledger-del-id="${entry.id}" title="${window.t("deleteBtn")}">🗑</button>`;
-      return `<span style="white-space:nowrap; margin-inline-start:4px;">${editBtn}${delBtn}</span>`;
-    }
-
-    function renderIncomeOnlyTableHtml(incomeItems, totalIncome, yearLabel, isAdmin) {
-      const l = window.appState.lang;
-      const headingText = yearLabel === "__ALL__"
-        ? (l === "en" ? "All Years Income Table" : "تمام سالوں کی آمدن کا ٹیبل")
-        : window.t("yearIncomeHeading", { year: formatYearTwoDigit(yearLabel) });
-
-      let rowsHtml = "";
-      if (!incomeItems.length) {
-        rowsHtml = `<tr><td colspan="3" style="text-align:center; padding:12px;">${window.t("noLedgerEntries")}</td></tr>`;
-      } else {
-        rowsHtml = incomeItems.map((inc) => `
-          <tr>
-            <td style="text-align:center; direction:ltr; white-space:nowrap;">${formatShortLedgerDate(inc.date)}</td>
-            <td dir="auto">${getLedgerEntryDisplayDetail(inc)}${renderActionIcons(inc, isAdmin)}</td>
-            <td style="text-align:end; direction:ltr; white-space:nowrap; font-weight:800;">${formatCommaAmount(inc.amount)}</td>
-          </tr>`).join("");
-      }
-
-      return `
-        <div class="classic-exp-sheet" id="ledgerIncomeSheetCapture">
-          <div class="classic-exp-banner">${headingText}</div>
-          <div class="table-wrap">
-            <table class="classic-exp-table">
-              <thead>
-                <tr>
-                  <th style="width:18%;">${window.t("colShortDate")}</th>
-                  <th style="width:58%;">${window.t("colIncDetail")}</th>
-                  <th style="width:24%;">${window.t("colAmountShort")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
-                <tr class="total-row">
-                  <td colspan="2" style="text-align:center;">${window.t("totalIncSheetLabel")}</td>
-                  <td style="text-align:end; direction:ltr;">${formatCommaAmount(totalIncome)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>`;
-    }
-
-    function renderClassicExpenseSheetHtml(expenseItems, totalExpense, yearLabel, isAdmin) {
-      const l = window.appState.lang;
-      const headingText = yearLabel === "__ALL__"
-        ? (l === "en" ? "All Years Expense Sheet" : "تمام سالوں کے اخراجات")
-        : window.t("yearSheetHeading", { year: formatYearTwoDigit(yearLabel) });
-      const mid = Math.ceil(expenseItems.length / 2);
-      const leftRows = expenseItems.slice(0, mid);
-      const rightRows = expenseItems.slice(mid);
-      const rowCount = Math.max(leftRows.length, rightRows.length, 1);
-
-      const buildHalfTable = (rowsSlice) => {
-        let bodyHtml = "";
-        for (let i = 0; i < rowCount; i++) {
-          const item = rowsSlice[i];
-          if (item) {
-            bodyHtml += `
-              <tr>
-                <td style="text-align:center; direction:ltr; white-space:nowrap;">${formatShortLedgerDate(item.date)}</td>
-                <td dir="auto">${getLedgerEntryDisplayDetail(item)}${renderActionIcons(item, isAdmin)}</td>
-                <td style="text-align:end; direction:ltr; white-space:nowrap;">${formatCommaAmount(item.amount)}</td>
-              </tr>`;
-          } else {
-            bodyHtml += `
-              <tr>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-              </tr>`;
-          }
-        }
-        return `
-          <table class="classic-exp-table">
-            <thead>
-              <tr>
-                <th style="width:18%;">${window.t("colShortDate")}</th>
-                <th style="width:56%;">${window.t("colExpDetail")}</th>
-                <th style="width:26%;">${window.t("colAmountShort")}</th>
-              </tr>
-            </thead>
-            <tbody>${bodyHtml}</tbody>
-          </table>`;
-      };
-
-      return `
-        <div class="classic-exp-sheet" id="ledgerExpenseSheetCapture">
-          <div class="classic-exp-banner">${headingText}</div>
-          <div class="classic-exp-cols-grid">
-            <div class="classic-exp-half">${buildHalfTable(leftRows)}</div>
-            <div class="classic-exp-half">${buildHalfTable(rightRows)}</div>
-          </div>
-          <table class="classic-exp-table" style="border-top:2px solid #0f172a;">
-            <tbody>
-              <tr class="total-row">
-                <td style="width:72%; text-align:center;">${window.t("totalExpSheetLabel")}</td>
-                <td style="width:28%; text-align:end; direction:ltr;">${formatCommaAmount(totalExpense)}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>`;
-    }
-
-    function renderSideBySideLedgerHtml(incomeItems, expenseItems, totalIncome, totalExpense, yearLabel, isAdmin) {
-      const l = window.appState.lang;
-      const headingText = yearLabel === "__ALL__"
-        ? (l === "en" ? "All Years — Income & Expense Tables" : "تمام سال — آمدن و اخراجات کے ٹیبلز")
-        : (l === "en" ? `Year ${yearLabel} — Income & Expense Tables` : `سال ${yearLabel}ء — آمدن و اخراجات کے ٹیبلز`);
-      const maxLen = Math.max(incomeItems.length, expenseItems.length, 1);
-      let rowsHtml = "";
-      for (let i = 0; i < maxLen; i++) {
-        const inc = incomeItems[i];
-        const exp = expenseItems[i];
-        rowsHtml += `
-          <tr>
-            <td style="text-align:center; direction:ltr; white-space:nowrap;">${inc ? formatShortLedgerDate(inc.date) : ""}</td>
-            <td dir="auto">${inc ? `${getLedgerEntryDisplayDetail(inc)}${renderActionIcons(inc, isAdmin)}` : ""}</td>
-            <td class="sbs-divider" style="text-align:end; direction:ltr; white-space:nowrap;">${inc ? formatCommaAmount(inc.amount) : ""}</td>
-            <td style="text-align:center; direction:ltr; white-space:nowrap;">${exp ? formatShortLedgerDate(exp.date) : ""}</td>
-            <td dir="auto">${exp ? `${getLedgerEntryDisplayDetail(exp)}${renderActionIcons(exp, isAdmin)}` : ""}</td>
-            <td style="text-align:end; direction:ltr; white-space:nowrap;">${exp ? formatCommaAmount(exp.amount) : ""}</td>
-          </tr>`;
-      }
-
-      return `
-        <div class="side-by-side-wrap" id="ledgerBothSheetCapture">
-          <div class="side-by-side-title">${headingText}</div>
-          <table class="sbs-table">
-            <thead>
-              <tr>
-                <th colspan="3" class="sbs-in-hdr sbs-divider">${window.t("incomeHeaderCol")}</th>
-                <th colspan="3" class="sbs-out-hdr">${window.t("expenseHeaderCol")}</th>
-              </tr>
-              <tr>
-                <th class="sbs-sub-in" style="width:11%;">${window.t("colShortDate")}</th>
-                <th class="sbs-sub-in" style="width:24%;">${window.t("colIncDetail")}</th>
-                <th class="sbs-sub-in sbs-divider" style="width:15%;">${window.t("colAmountShort")}</th>
-                <th class="sbs-sub-out" style="width:11%;">${window.t("colShortDate")}</th>
-                <th class="sbs-sub-out" style="width:24%;">${window.t("colExpDetail")}</th>
-                <th class="sbs-sub-out" style="width:15%;">${window.t("colAmountShort")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rowsHtml}
-              <tr class="sbs-total-row">
-                <td colspan="2" style="text-align:center;">${window.t("totalIncSheetLabel")}</td>
-                <td class="sbs-divider" style="text-align:end; direction:ltr;">${formatCommaAmount(totalIncome)}</td>
-                <td colspan="2" style="text-align:center;">${window.t("totalExpSheetLabel")}</td>
-                <td style="text-align:end; direction:ltr;">${formatCommaAmount(totalExpense)}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>`;
-    }
-
-    function renderLedgerTableToCanvas(items, headerTitle, detailColLabel, totalLabel, totalAmount, isTwoColumnExpense = false) {
-      const l = window.appState.lang;
-      const isRtl = l === "ur";
-      const dpr = 2;
-
-      const wrapTextLines = (ctx, text, maxW) => {
-        const str = String(text || "");
-        if (!str) return [""];
-        const words = str.split(/\s+/);
-        const lines = [];
-        let cur = "";
-        for (const w of words) {
-          const test = cur ? `${cur} ${w}` : w;
-          if (ctx.measureText(test).width <= maxW || !cur) {
-            cur = test;
-          } else {
-            lines.push(cur);
-            cur = w;
-          }
-        }
-        if (cur) lines.push(cur);
-        return lines.length ? lines : [""];
-      };
-
-      const measureCtx = document.createElement("canvas").getContext("2d");
-      const fontFamily = isRtl ? '"Noto Nastaliq Urdu", Arial, sans-serif' : '"Poppins", Arial, sans-serif';
-      const lineHeight = isRtl ? 26 : 20;
-      const padY = isRtl ? 14 : 9;
-
-      let leftSlice = items;
-      let rightSlice = [];
-      let rowCount = Math.max(items.length, 1);
-
-      if (isTwoColumnExpense) {
-        const mid = Math.ceil(items.length / 2);
-        leftSlice = items.slice(0, mid);
-        rightSlice = items.slice(mid);
-        rowCount = Math.max(leftSlice.length, rightSlice.length, 1);
-      }
-
-      const halfWidth = 540;
-      const totalWidth = isTwoColumnExpense ? halfWidth * 2 : 760;
-      const dateW = isTwoColumnExpense ? 92 : 110;
-      const amtW = isTwoColumnExpense ? 118 : 145;
-      const descW = (isTwoColumnExpense ? halfWidth : totalWidth) - dateW - amtW - 24;
-
-      measureCtx.font = `700 ${isRtl ? 14 : 13}px ${fontFamily}`;
-
-      const rowHeights = [];
-      for (let r = 0; r < rowCount; r++) {
-        let maxLines = 1;
-        if (isTwoColumnExpense) {
-          const lItem = leftSlice[r];
-          const rItem = rightSlice[r];
-          if (lItem) maxLines = Math.max(maxLines, wrapTextLines(measureCtx, getLedgerEntryDisplayDetail(lItem), descW).length);
-          if (rItem) maxLines = Math.max(maxLines, wrapTextLines(measureCtx, getLedgerEntryDisplayDetail(rItem), descW).length);
-        } else {
-          const item = items[r];
-          if (item) maxLines = Math.max(maxLines, wrapTextLines(measureCtx, getLedgerEntryDisplayDetail(item), descW).length);
-        }
-        rowHeights.push(Math.max(isRtl ? 40 : 32, maxLines * lineHeight + padY));
-      }
-
-      const bannerH = isRtl ? 52 : 42;
-      const colHdrH = isRtl ? 42 : 34;
-      const totalRowH = isRtl ? 48 : 38;
-      const bodyH = rowHeights.reduce((a, b) => a + b, 0);
-      const canvasHeight = bannerH + colHdrH + bodyH + totalRowH + 8;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = totalWidth * dpr;
-      canvas.height = canvasHeight * dpr;
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, totalWidth, canvasHeight);
-
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(2, 2, totalWidth - 4, canvasHeight - 4);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(2, 2, totalWidth - 4, bannerH);
-      ctx.beginPath();
-      ctx.moveTo(2, bannerH + 2);
-      ctx.lineTo(totalWidth - 2, bannerH + 2);
-      ctx.stroke();
-
-      ctx.fillStyle = "#0f172a";
-      ctx.font = `900 ${isRtl ? 20 : 18}px ${fontFamily}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.direction = isRtl ? "rtl" : "ltr";
-      ctx.fillText(headerTitle, totalWidth / 2, bannerH / 2 + 2);
-
-      const drawSingleTableBlock = (startX, blockW, sliceData, yStart) => {
-        const dColW = isTwoColumnExpense ? 92 : 110;
-        const aColW = isTwoColumnExpense ? 118 : 145;
-        const mColW = blockW - dColW - aColW;
-
-        const c1X = isRtl ? (startX + blockW - dColW) : startX;
-        const c2X = isRtl ? (startX + aColW) : (startX + dColW);
-        const c3X = isRtl ? startX : (startX + dColW + mColW);
-
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(startX, yStart, blockW, colHdrH);
-
-        ctx.strokeStyle = "#334155";
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(startX, yStart, blockW, colHdrH);
-        ctx.beginPath();
-        ctx.moveTo(isRtl ? c2X + mColW : c2X, yStart);
-        ctx.lineTo(isRtl ? c2X + mColW : c2X, yStart + colHdrH);
-        ctx.moveTo(isRtl ? c2X : c3X, yStart);
-        ctx.lineTo(isRtl ? c2X : c3X, yStart + colHdrH);
-        ctx.stroke();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `900 ${isRtl ? 14 : 13}px ${fontFamily}`;
-        ctx.textBaseline = "middle";
-
-        ctx.textAlign = "center";
-        ctx.direction = "ltr";
-        ctx.fillText(window.t("colShortDate"), c1X + dColW / 2, yStart + colHdrH / 2);
-
-        ctx.textAlign = isRtl ? "right" : "left";
-        ctx.direction = isRtl ? "rtl" : "ltr";
-        ctx.fillText(detailColLabel, isRtl ? (c2X + mColW - 10) : (c2X + 10), yStart + colHdrH / 2);
-
-        ctx.textAlign = "right";
-        ctx.direction = "ltr";
-        ctx.fillText(window.t("colAmountShort"), c3X + aColW - 10, yStart + colHdrH / 2);
-
-        let curY = yStart + colHdrH;
-        for (let r = 0; r < rowCount; r++) {
-          const rh = rowHeights[r];
-          const item = sliceData[r];
-
-          ctx.strokeStyle = "#0f172a";
-          ctx.lineWidth = 1.2;
-          ctx.strokeRect(startX, curY, blockW, rh);
-
-          const vLine1 = isRtl ? (c2X + mColW) : c2X;
-          const vLine2 = isRtl ? c2X : c3X;
-          ctx.beginPath();
-          ctx.moveTo(vLine1, curY);
-          ctx.lineTo(vLine1, curY + rh);
-          ctx.moveTo(vLine2, curY);
-          ctx.lineTo(vLine2, curY + rh);
-          ctx.stroke();
-
-          if (item) {
-            ctx.fillStyle = "#0f172a";
-            ctx.font = `700 ${isRtl ? 14 : 13}px ${fontFamily}`;
-
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.direction = "ltr";
-            ctx.fillText(formatShortLedgerDate(item.date), c1X + dColW / 2, curY + rh / 2);
-
-            const descText = getLedgerEntryDisplayDetail(item);
-            const lines = wrapTextLines(ctx, descText, mColW - 20);
-            ctx.textAlign = isRtl ? "right" : "left";
-            ctx.direction = isRtl ? "rtl" : "ltr";
-            ctx.textBaseline = "top";
-            const totalTextH = lines.length * lineHeight;
-            let textY = curY + Math.max(4, (rh - totalTextH) / 2);
-            for (const ln of lines) {
-              ctx.fillText(ln, isRtl ? (c2X + mColW - 10) : (c2X + 10), textY);
-              textY += lineHeight;
-            }
-
-            ctx.textAlign = "right";
-            ctx.textBaseline = "middle";
-            ctx.direction = "ltr";
-            ctx.font = `800 ${isRtl ? 14 : 13}px ${fontFamily}`;
-            ctx.fillText(formatCommaAmount(item.amount), c3X + aColW - 10, curY + rh / 2);
-          }
-
-          curY += rh;
-        }
-      };
-
-      const bodyStartY = bannerH + 2;
-      if (isTwoColumnExpense) {
-        drawSingleTableBlock(2, halfWidth - 2, leftSlice, bodyStartY);
-        drawSingleTableBlock(halfWidth, halfWidth - 2, rightSlice, bodyStartY);
-        ctx.strokeStyle = "#0f172a";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(halfWidth, bodyStartY);
-        ctx.lineTo(halfWidth, bodyStartY + colHdrH + bodyH);
-        ctx.stroke();
-      } else {
-        drawSingleTableBlock(2, totalWidth - 4, items, bodyStartY);
-      }
-
-      const totY = bodyStartY + colHdrH + bodyH;
-      const totAmtColW = isTwoColumnExpense ? 118 : 145;
-      const totLabelX = isRtl ? (totalWidth - 2 - totAmtColW) / 2 : (totalWidth - 2 - totAmtColW) / 2;
-      const totAmtX = isRtl ? (2 + totAmtColW - 10) : (totalWidth - 2 - 10);
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.fillRect(2, totY, totalWidth - 4, totalRowH);
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(2, totY, totalWidth - 4, totalRowH);
-
-      const totSplitX = isRtl ? (2 + totAmtColW) : (totalWidth - 2 - totAmtColW);
-      ctx.beginPath();
-      ctx.moveTo(totSplitX, totY);
-      ctx.lineTo(totSplitX, totY + totalRowH);
-      ctx.stroke();
-
-      ctx.fillStyle = "#0f172a";
-      ctx.font = `900 ${isRtl ? 16 : 15}px ${fontFamily}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.direction = isRtl ? "rtl" : "ltr";
-      ctx.fillText(totalLabel, totLabelX, totY + totalRowH / 2);
-
-      ctx.textAlign = "right";
-      ctx.direction = "ltr";
-      ctx.fillText(formatCommaAmount(totalAmount), totAmtX, totY + totalRowH / 2);
-
-      return canvas;
-    }
-
-    async function shareCanvasAsImage(canvas, fileName, titleText) {
-      const l = window.appState.lang;
-      if (!canvas) return;
-      const dataUrl = canvas.toDataURL("image/png");
-      window.openImageModal(dataUrl, titleText || fileName, { isSheetImage: true, fileName });
-      try {
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-        if (blob) {
-          const file = new File([blob], `${fileName}.png`, { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-            await navigator.share({
-              files: [file],
-              title: titleText || fileName
-            });
-            window.showAdminMsg(l === "en" ? "Shared successfully." : "کامیابی سے شیئر ہو گیا۔", "success");
-            return;
-          }
-        }
-      } catch (e) {}
-    }
-
-    async function shareExpensesTableToExpensesSection(expenseItems, yearLabel) {
-      const l = window.appState.lang;
-      if (!window.isAdminUser()) {
-        return window.showAdminMsg(window.t("adminOnlyActionError"), "error");
-      }
-      if (!Array.isArray(expenseItems) || expenseItems.length === 0) {
-        return window.showAdminMsg(window.t("noLedgerEntries"), "error");
-      }
-      const totalExp = expenseItems.reduce((sum, e) => sum + Number(e.amount || 0), 0);
-      const headingText = yearLabel === "__ALL__"
-        ? (l === "en" ? "All Years Expense Sheet" : "تمام سالوں کے اخراجات")
-        : window.t("yearSheetHeading", { year: formatYearTwoDigit(yearLabel) });
-      const canvas = renderLedgerTableToCanvas(
-        expenseItems,
-        headingText,
-        window.t("colExpDetail"),
-        window.t("totalExpSheetLabel"),
-        totalExp,
-        true
-      );
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-      const isoDate = (yearLabel && yearLabel !== "__ALL__") ? `${yearLabel}-12-31` : todayISO();
-      await addDoc(collection(db, "expenses"), {
-        date: isoDate,
-        title: `${headingText} (${l === "en" ? "Total" : "ٹوٹل"}: ${formatCommaAmount(totalExp)})`,
-        src: dataUrl,
-        createdAt: serverTimestamp()
+    async function fetchComplaintsSafe() {
+      if (!db) return [];
+      const cached = readSectionCache("complaints_all");
+      if (cached) return cached;
+      const snap = await getDocs(collection(db, COMPLAINTS_COL));
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      list.sort((a, b) => {
+        const ta = a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0;
+        const tb = b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0;
+        return tb - ta;
       });
-      invalidateSectionCache("expenses");
-      window.showAdminMsg(window.t("sharedToExpensesMsg"), "success");
+      writeSectionCache("complaints_all", list);
+      return list;
     }
-
-    async function computeLatestSignatures(user) {
-      const sigs = {};
-      if (!user) return sigs;
-      try {
-        const [usersList, fundsList, complaintsList, expList, langarList, mediaList, ledgerList] = await Promise.all([
-          fetchAllUsers(),
-          fetchAllFunds(),
-          fetchAllComplaints(),
-          fetchCollectionItems("expenses"),
-          fetchCollectionItems("langar"),
-          fetchCollectionItems("media"),
-          fetchLedgerEntries()
-        ]);
-        const photosList = mediaList.filter((m) => m.category === "photos");
-        const videosList = mediaList.filter((m) => m.category === "videos");
-        const mahafilList = mediaList.filter((m) => m.category === "mahafil");
-        const infoList = mediaList.filter((m) => m.category === "information");
-
-        const pendingUsers = usersList.filter((u) => (u.role === "management" || u.role === "abroad") && (!u.status || u.status === "pending"));
-        sigs.approvals = `${pendingUsers.length}:${pendingUsers.map((u) => u.id).sort().join(",")}`;
-
-        const activeMembers = usersList.filter((u) => u.role === "management" || u.role === "abroad");
-        sigs.funds_members = `${fundsList.length}:${activeMembers.length}:${fundsList.reduce((a, b) => a + Number(b.amount || 0), 0)}`;
-
-        const myFunds = fundsList.filter((f) => window.normalizePhone(f.memberPhone) === window.normalizePhone(user.phone));
-        sigs.funds = `${myFunds.length}:${myFunds.reduce((a, b) => a + Number(b.amount || 0), 0)}`;
-
-        const visibleExp = expList.filter(isItemVisibleToCurrentUser);
-        sigs.expenses = `${visibleExp.length}:${visibleExp.map((x) => `${x.id}_${x.title || ""}`).join("|")}`;
-
-        const visibleLangar = langarList.filter(isItemVisibleToCurrentUser);
-        sigs.langar = `${visibleLangar.length}:${visibleLangar.map((x) => `${x.id}_${x.title || ""}`).join("|")}`;
-
-        const visiblePhotos = photosList.filter(isItemVisibleToCurrentUser);
-        sigs.photos = `${visiblePhotos.length}:${visiblePhotos.map((x) => `${x.id}_${x.title || ""}`).join("|")}`;
-
-        const visibleVideos = videosList.filter(isItemVisibleToCurrentUser);
-        sigs.videos = `${visibleVideos.length}:${visibleVideos.map((x) => `${x.id}_${x.title || ""}`).join("|")}`;
-
-        const visibleMahafil = mahafilList.filter(isItemVisibleToCurrentUser);
-        sigs.mahafil = `${visibleMahafil.length}:${visibleMahafil.map((x) => `${x.id}_${x.title || ""}`).join("|")}`;
-
-        const visibleInfo = infoList.filter(isItemVisibleToCurrentUser);
-        sigs.information = `${visibleInfo.length}:${visibleInfo.map((x) => `${x.id}_${x.title || ""}`).join("|")}`;
-
-        sigs.accounts_ledger = `${ledgerList.length}:${ledgerList.reduce((a, b) => a + Number(b.amount || 0), 0)}`;
-
-        const relevantComplaints = user.role === "admin"
-          ? complaintsList
-          : complaintsList.filter((c) => window.normalizePhone(c.userPhone) === window.normalizePhone(user.phone));
-        sigs.complaints = `${relevantComplaints.length}:${relevantComplaints.map((c) => `${c.id}_${c.adminReply || ""}`).join("|")}`;
-      } catch (e) {}
-      return sigs;
-    }
-
-    async function checkAlerts({ notifyNewOnly = false } = {}) {
-      const u = window.appState.currentUser;
-      if (!u) return;
-      const latestSigs = await computeLatestSignatures(u);
-      window.appState.latestSignatures = latestSigs;
-
-      const seenMap = loadSeenAlertMap(u);
-      const isFirstVisitForUser = Object.keys(seenMap).length === 0;
-      const unreadMap = { ...(window.appState.unreadSections || {}) };
-      const newlyArrivedSections = [];
-
-      Object.entries(latestSigs).forEach(([secKey, sigVal]) => {
-        if (!sigVal) return;
-        if (window.appState.activeSection === secKey) {
-          seenMap[secKey] = sigVal;
-          unreadMap[secKey] = false;
-          return;
-        }
-        if (isFirstVisitForUser) {
-          seenMap[secKey] = sigVal;
-          unreadMap[secKey] = false;
-        } else if (seenMap[secKey] && seenMap[secKey] !== sigVal) {
-          unreadMap[secKey] = true;
-          newlyArrivedSections.push(secKey);
-        } else if (!seenMap[secKey]) {
-          seenMap[secKey] = sigVal;
-        }
-      });
-
-      saveSeenAlertMap(u, seenMap);
-      window.appState.unreadSections = unreadMap;
-      renderMenuButtonsOnly();
-      if (typeof window.updateAvatarNotifBadge === "function") window.updateAvatarNotifBadge();
-
-      if (notifyNewOnly && newlyArrivedSections.length > 0) {
-        const l = window.appState.lang;
-        const sectionsList = window.getSectionsForRole(u.role);
-        const labelOf = (k) => (sectionsList.find((s) => s.key === k) || {}).label || k;
-
-        if (u.role === "admin") {
-          const hasComplaint = newlyArrivedSections.includes("complaints");
-          const hasApproval = newlyArrivedSections.includes("approvals");
-          if (hasComplaint && hasApproval) {
-            triggerSystemNotification(window.t("appHeading"), window.t("adminBothAlerts"), "approvals");
-            showAlertBanner(window.t("adminBothAlerts"), "approvals");
-          } else if (hasComplaint) {
-            triggerSystemNotification(window.t("appHeading"), window.t("adminNewComplaintAlert"), "complaints");
-            showAlertBanner(window.t("adminNewComplaintAlert"), "complaints");
-          } else if (hasApproval) {
-            triggerSystemNotification(window.t("appHeading"), window.t("adminNewApprovalAlert"), "approvals");
-            showAlertBanner(window.t("adminNewApprovalAlert"), "approvals");
-          } else {
-            const firstSec = newlyArrivedSections[0];
-            const msg = l === "en"
-              ? `New update in ${labelOf(firstSec)}.`
-              : `${labelOf(firstSec)} میں نئی اپڈیٹ آئی ہے۔`;
-            triggerSystemNotification(window.t("appHeading"), msg, firstSec);
-            showAlertBanner(msg, firstSec);
-          }
-        } else {
-          if (newlyArrivedSections.length === 1) {
-            const onlySec = newlyArrivedSections[0];
-            const msg = window.t("memberUpdateAlert", { section: labelOf(onlySec) });
-            triggerSystemNotification(window.t("appHeading"), msg, onlySec);
-            showAlertBanner(msg, onlySec);
-          } else {
-            const names = newlyArrivedSections.map(labelOf).join(l === "en" ? ", " : "، ");
-            const msg = window.t("memberMultipleUpdatesAlert", { count: newlyArrivedSections.length, sections: names });
-            triggerSystemNotification(window.t("appHeading"), msg, newlyArrivedSections[0]);
-            showAlertBanner(msg, newlyArrivedSections[0]);
-          }
-        }
-      }
-    }
-
-    window.appState.handlers.checkAlerts = checkAlerts;
-
-    async function syncAdminProfile() {
-      const u = window.appState.currentUser;
-      if (!u || u.role !== "admin") return;
-      try {
-        const snap = await getDocs(query(collection(db, "users"), where("phone", "==", BUILT_IN_ADMIN.phone)));
-        const adminDoc = snap.docs.find((d) => d.data().role === "admin");
-        if (adminDoc) {
-          const data = adminDoc.data();
-          u.id = adminDoc.id;
-          if (data.photoUrl) {
-            u.photoUrl = data.photoUrl;
-            setCachedAdminPhoto(data.photoUrl);
-            window.saveUserSession(u);
-            window.updatePortalHeader();
-          }
-        }
-      } catch (e) {}
-    }
-
-    window.appState.handlers.syncAdminProfile = syncAdminProfile;
 
     window.appState.handlers.loginUser = async (phone, password, selectedDocId = "") => {
       const l = window.appState.lang;
-      const snap = await getDocs(query(collection(db, "users"), where("phone", "==", phone)));
-      const matches = snap.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .filter((acc) => acc.password === password);
-
-      if (!matches.length) {
-        return window.showAuthMsg(l === "en" ? "Invalid phone number or password." : "فون نمبر یا پاس ورڈ غلط ہے۔", "error");
-      }
-
-      const activeMatches = matches.filter((acc) => acc.role === "public" || acc.status === "active");
-      if (!activeMatches.length) {
-        return window.showAuthMsg(l === "en" ? "Your account is pending admin approval or rejected." : "آپ کا اکاؤنٹ زیرِ التوا ہے یا مسترد کر دیا گیا ہے۔", "error");
-      }
-
-      let chosen = null;
-      if (activeMatches.length === 1) {
-        chosen = activeMatches[0];
-      } else {
-        const picker = el("multiAccountPicker");
-        const sel = el("loginAccountSelect");
-        picker.style.display = "block";
-        sel.innerHTML = activeMatches
-          .map((acc) => `<option value="${acc.id}">${acc.name} (${roleText(acc.role)})</option>`)
-          .join("");
-        if (selectedDocId) {
-          chosen = activeMatches.find((acc) => acc.id === selectedDocId) || null;
+      if (!db) return window.showAuthMsg(l === "en" ? "Database not connected." : "ڈیٹا بیس سے رابطہ نہیں ہے۔", "error");
+      try {
+        const qRef = query(collection(db, USERS_COL), where("phone", "==", phone));
+        const snap = await getDocs(qRef);
+        const matches = [];
+        snap.forEach((d) => {
+          const uData = d.data();
+          if (uData.password === password) matches.push({ id: d.id, ...uData });
+        });
+        if (!matches.length) {
+          return window.showAuthMsg(l === "en" ? "Invalid phone number or password." : "فون نمبر یا پاس ورڈ غلط ہے۔", "error");
         }
-        if (!chosen) {
-          return window.showAuthMsg(window.t("chooseAccountToLogin"), "error");
+        let chosen = matches[0];
+        if (matches.length > 1) {
+          if (!selectedDocId) {
+            const sel = document.getElementById("loginAccountSelect");
+            sel.innerHTML = matches.map((m) => `<option value="${m.id}">${m.name} (${roleLabelMap(m.role)})</option>`).join("");
+            document.getElementById("multiAccountPicker").style.display = "block";
+            return window.showAuthMsg(window.t("chooseAccountToLogin"), "error");
+          }
+          chosen = matches.find((m) => m.id === selectedDocId) || matches[0];
         }
+        if (chosen.status === "pending") {
+          return window.showAuthMsg(l === "en" ? "Your account is pending admin approval." : "آپ کا اکاؤنٹ ایڈمن منظوری کے انتظار میں ہے۔", "error");
+        }
+        if (chosen.status === "rejected") {
+          return window.showAuthMsg(l === "en" ? "Your account request was rejected." : "آپ کی اکاؤنٹ کی درخواست مسترد کر دی گئی ہے۔", "error");
+        }
+        window.appState.currentUser = chosen;
+        window.saveUserSession(chosen);
+        window.openPortal({ preserveSection: false });
+      } catch (e) {
+        window.showAuthMsg(e.message || "Login error", "error");
       }
-
-      window.appState.currentUser = chosen;
-      window.saveUserSession(chosen);
-      window.openPortal({ preserveSection: false });
     };
 
-    el("registerForm").addEventListener("submit", async (e) => {
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const l = window.appState.lang;
-      const name = el("regName").value.trim();
-      const phone = window.normalizePhone(el("regPhone").value);
-      const password = el("regPass").value;
-      const confirmPassword = el("regConfirmPass").value;
-      const role = el("regRole").value;
-      const submitBtn = el("registerBtn");
-
-      if (!name || !window.isValidPhone(phone) || password.length < 6 || !role) {
-        return window.showAuthMsg(l === "en" ? "Please fill all fields properly (password at least 6 characters)." : "براہِ کرم تمام خانے درست بھریں (پاس ورڈ کم از کم 6 حروف کا ہو)۔", "error");
-      }
-      if (password !== confirmPassword) {
-        return window.showAuthMsg(window.t("passMismatch"), "error");
-      }
-      if (phone === BUILT_IN_ADMIN.phone) {
-        return window.showAuthMsg(l === "en" ? "This phone number is reserved." : "یہ فون نمبر محفوظ (Reserved) ہے۔", "error");
-      }
-
-      submitBtn.disabled = true;
+      if (!db) return window.showAuthMsg(l === "en" ? "Database not connected." : "ڈیٹا بیس سے رابطہ نہیں ہے۔", "error");
+      const name = document.getElementById("regName").value.trim();
+      const phone = window.normalizePhone(document.getElementById("regPhone").value);
+      const password = document.getElementById("regPass").value;
+      const confirmPass = document.getElementById("regConfirmPass").value;
+      const role = document.getElementById("regRole").value;
+      if (!name) return window.showAuthMsg(l === "en" ? "Enter your full name." : "پورا نام لکھیں۔", "error");
+      if (!window.isValidPhone(phone)) return window.showAuthMsg(l === "en" ? "Enter a valid phone number." : "درست فون نمبر لکھیں۔", "error");
+      if (password.length < 6) return window.showAuthMsg(l === "en" ? "Password must be at least 6 characters." : "پاس ورڈ کم از کم 6 حروف کا ہو۔", "error");
+      if (password !== confirmPass) return window.showAuthMsg(window.t("passMismatch"), "error");
+      if (!role) return window.showAuthMsg(l === "en" ? "Select account type." : "اکاؤنٹ کی قسم منتخب کریں۔", "error");
       try {
-        const existingSnap = await getDocs(query(collection(db, "users"), where("phone", "==", phone)));
-        const existingDocs = existingSnap.docs.map((d) => d.data());
-
-        if (role === "public" && existingDocs.length > 0) {
-          submitBtn.disabled = false;
+        const existingSnap = await getDocs(query(collection(db, USERS_COL), where("phone", "==", phone)));
+        const existingList = [];
+        existingSnap.forEach((d) => existingList.push({ id: d.id, ...d.data() }));
+        if (role === "public" && existingList.length > 0) {
           return window.showAuthMsg(window.t("publicNotAllowedExisting"), "error");
         }
-
-        const sameRoleExists = existingDocs.some((u) => u.role === role);
-        if (sameRoleExists) {
-          submitBtn.disabled = false;
+        if (existingList.some((u) => u.role === role && u.status !== "rejected")) {
           return window.showAuthMsg(window.t("roleAlreadyExists"), "error");
         }
-
         let photoUrl = "";
         if (regCropCtrl && regCropCtrl.hasImage()) {
           photoUrl = regCropCtrl.exportCroppedDataUrl(360, 0.78);
-        } else {
-          const photoFile = el("regPhotoInput").files && el("regPhotoInput").files[0];
-          if (photoFile) {
-            photoUrl = await fileToDataUrl(photoFile, 360, 0.72);
-          }
         }
-
         const status = role === "public" ? "active" : "pending";
-        await addDoc(collection(db, "users"), {
+        await addDoc(collection(db, USERS_COL), {
           name, phone, password, role, status, photoUrl, createdAt: serverTimestamp()
         });
-        invalidateSectionCache("users");
-
-        el("registerForm").reset();
+        invalidateSectionCache("users_all");
+        document.getElementById("registerForm").reset();
         if (regCropCtrl) regCropCtrl.reset();
-        showAuthMsg(
+        window.showAuthMsg(
           status === "active"
             ? (l === "en" ? "Account created! You can login now." : "اکاؤنٹ بن گیا! اب آپ لاگ ان کر سکتے ہیں۔")
-            : (l === "en" ? "Request submitted! Waiting for admin approval." : "درخواست جمع ہو گئی! ایڈمن کی منظوری کا انتظار کریں۔"),
+            : (l === "en" ? "Request submitted! Awaiting admin approval." : "درخواست بھیج دی گئی! ایڈمن منظوری کا انتظار کریں۔"),
           "success"
         );
       } catch (err) {
-        showAuthMsg(err.message, "error");
-      } finally {
-        submitBtn.disabled = false;
+        window.showAuthMsg(err.message || "Registration failed", "error");
       }
     });
 
-    async function updateRecordVisibility(colName, docId, nextHiddenState, cachePrefix = "") {
-      const l = window.appState.lang;
-      if (!window.isAdminUser()) {
-        return window.showAdminMsg(window.t("adminOnlyActionError"), "error");
-      }
-      await updateDoc(doc(db, colName, docId), { hiddenFromMembers: Boolean(nextHiddenState) });
-      if (cachePrefix) invalidateSectionCache(cachePrefix);
-      invalidateSectionCache(colName);
-      window.showAdminMsg(
-        nextHiddenState ? window.t("hiddenFromMembersSuccess") : window.t("shownToMembersSuccess"),
-        "success"
-      );
-      if (window.appState.activeSection) {
-        await renderSectionContent(window.appState.activeSection, { silent: false });
-      }
-    }
+    window.appState.handlers.syncAdminProfile = async () => {
+      if (!db) return;
+      try {
+        const snap = await getDoc(doc(db, USERS_COL, "built_in_admin"));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.password && data.password.length >= 6) setAdminPasswordOverride(data.password);
+          if (data.photoUrl) {
+            setCachedAdminPhoto(data.photoUrl);
+            if (window.appState.currentUser && window.appState.currentUser.role === "admin") {
+              window.appState.currentUser.photoUrl = data.photoUrl;
+              window.updatePortalHeader();
+            }
+          }
+        }
+      } catch (e) {}
+    };
 
-    async function renderSectionContent(sectionKey, { silent = false } = {}) {
+    window.appState.handlers.checkAlerts = async ({ notifyNewOnly = true } = {}) => {
       const u = window.appState.currentUser;
-      const area = el("contentArea");
-      if (!u || !area) return;
-
-      const isAdmin = u.role === "admin";
-      const l = window.appState.lang;
-      const scrollYBeforeUpdate = window.scrollY || window.pageYOffset || 0;
-      const preserveScrollAfterUpdate = () => {
-        if (silent || (window.scrollY || 0) > 10) {
-          requestAnimationFrame(() => {
-            window.scrollTo({ top: scrollYBeforeUpdate, behavior: "instant" });
-          });
-        }
-      };
-
-      const cacheKey = `${u.role}_${sectionKey}`;
-      const cachedHtml = !silent ? readSectionCache(cacheKey) : null;
-      if (cachedHtml && !area.innerHTML.trim()) {
-        area.innerHTML = cachedHtml;
-      } else if (!silent && !area.innerHTML.trim()) {
-        area.innerHTML = `<div class="item-box">${window.t("loading")}</div>`;
-      }
-
-      if (sectionKey === "approvals" && isAdmin) {
-        const usersList = await fetchAllUsers();
-        const pending = usersList.filter((m) => (m.role === "management" || m.role === "abroad") && (!m.status || m.status === "pending"));
-        let html = `<h4>${window.t("admH1")}</h4>`;
-        if (!pending.length) {
-          html += `<p>${window.t("noPending")}</p>`;
+      if (!db || !u) return;
+      try {
+        const seenMap = loadSeenAlertMap(u);
+        const latest = {};
+        const unread = {};
+        if (u.role === "admin") {
+          const users = await fetchAllUsersSafe();
+          const pending = users.filter((x) => x.status === "pending");
+          latest.approvals = `${pending.length}:${pending.map((x) => x.id).join(",")}`;
+          const complaints = await fetchComplaintsSafe();
+          const unreplied = complaints.filter((c) => !c.adminReply);
+          latest.complaints = `${unreplied.length}:${unreplied.map((c) => c.id).join(",")}`;
         } else {
-          pending.forEach((m) => {
-            html += `
-              <div class="item-box" data-pending-card="${m.id}">
-                <div><strong>${m.name}</strong> (${roleText(m.role)})</div>
-                <div>${window.t("colPhone")}: <span dir="ltr">${m.phone}</span></div>
-                <div class="req-actions">
-                  <button type="button" class="btn btn-sm btn-approve" data-approve="${m.id}">${window.t("approveBtn")}</button>
-                  <button type="button" class="btn btn-sm btn-reject" data-reject="${m.id}">${window.t("rejectBtn")}</button>
-                </div>
-              </div>`;
-          });
+          const cats = ["photos", "videos", "mahafil", "information"];
+          if (u.role === "management") cats.push("expenses");
+          if (u.role === "abroad") cats.push("langar");
+          for (const cat of cats) {
+            const posts = await fetchMediaSafe(cat);
+            latest[cat] = `${posts.length}:${posts.slice(0, 3).map((p) => p.id).join(",")}`;
+          }
+          if (u.role === "management") {
+            const funds = await fetchFundsSafe(u.phone);
+            latest.funds = `${funds.length}:${funds.slice(0, 3).map((f) => f.id).join(",")}`;
+          }
+          const complaints = await fetchComplaintsSafe();
+          const mine = complaints.filter((c) => c.userPhone === u.phone && c.adminReply);
+          latest.complaints = `${mine.length}:${mine.map((c) => `${c.id}:${c.adminReply}`).join(",")}`;
         }
-        area.innerHTML = html;
-        writeSectionCache(cacheKey, html);
-
-        area.querySelectorAll("[data-approve]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            await updateDoc(doc(db, "users", btn.dataset.approve), { status: "active" });
-            invalidateSectionCache("users");
-            showAdminMsg(l === "en" ? "Member approved." : "ممبر منظور ہو گیا۔", "success");
-            renderSectionContent("approvals");
-          });
-        });
-
-        area.querySelectorAll("[data-reject]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const cardEl = btn.closest("[data-pending-card]");
-            window.showInlineConfirm(cardEl, window.t("confirmDelete"), async () => {
-              await deleteDoc(doc(db, "users", btn.dataset.reject));
-              invalidateSectionCache("users");
-              showAdminMsg(window.t("deletedMsg"), "success");
-              renderSectionContent("approvals");
-            });
-          });
-        });
-        preserveScrollAfterUpdate();
-        return;
-      }
-
-      if (sectionKey === "funds_members" && isAdmin) {
-        const [usersList, fundsList] = await Promise.all([fetchAllUsers(), fetchAllFunds()]);
-        const members = usersList.filter((m) => m.role === "management" || m.role === "abroad");
-        const memberNameByPhone = {};
-        members.forEach((m) => {
-          memberNameByPhone[window.normalizePhone(m.phone)] = m.name;
-        });
-        window.appState.handlers.getMemberDisplayName = (phone) => memberNameByPhone[window.normalizePhone(phone)] || phone;
-
-        const activeSubTab = window.appState.activeFundsMembersTab;
-        const selectedPhone = window.appState.selectedFundMemberPhone || "__ALL__";
-        const searchQ = (window.appState.fundMemberSearchQuery || "").trim().toLowerCase();
-        const dirSearchQ = (window.appState.memberDirectorySearchQuery || "").trim().toLowerCase();
-
-        const filteredMembersForFilter = members.filter((m) => {
-          if (!searchQ) return true;
-          return (m.name || "").toLowerCase().includes(searchQ) || (m.phone || "").toLowerCase().includes(searchQ);
-        });
-
-        const memberOptionsHtml = [
-          `<option value="__ALL__" ${selectedPhone === "__ALL__" ? "selected" : ""}>${window.t("allMembersOption")}</option>`,
-          ...filteredMembersForFilter.map((m) => {
-            const normP = window.normalizePhone(m.phone);
-            const isSel = selectedPhone !== "__ALL__" && window.normalizePhone(selectedPhone) === normP;
-            return `<option value="${m.phone}" ${isSel ? "selected" : ""}>${m.name} (${m.phone})</option>`;
-          })
-        ].join("");
-
-        let html = `
-          <div class="sticky-sub-nav">
-            <button type="button" id="subTabFundsBtn" class="sticky-sub-btn ${activeSubTab === "funds" ? "active" : ""}">${window.t("tabFundsDetailsBtn")}</button>
-            <button type="button" id="subTabMembersBtn" class="sticky-sub-btn ${activeSubTab === "members" ? "active" : ""}">${window.t("tabRegisteredMembersBtn")}</button>
-          </div>`;
-
-        if (activeSubTab === "funds") {
-          const filteredFunds = selectedPhone === "__ALL__"
-            ? fundsList
-            : fundsList.filter((f) => window.normalizePhone(f.memberPhone) === window.normalizePhone(selectedPhone));
-          filteredFunds.sort((a, b) => (b._ts || 0) - (a._ts || 0));
-
-          const totalAmt = filteredFunds.reduce((sum, f) => sum + Number(f.amount || 0), 0);
-          const selectedMemberObj = selectedPhone === "__ALL__"
-            ? null
-            : members.find((m) => window.normalizePhone(m.phone) === window.normalizePhone(selectedPhone));
-          const summaryLabel = selectedPhone === "__ALL__"
-            ? window.t("allMembersTotalLabel")
-            : window.t("memberTotalLabel", { name: selectedMemberObj ? selectedMemberObj.name : selectedPhone });
-
-          html += `
-            <div class="filter-panel-box">
-              <div class="filter-grid-2">
-                <div class="field" style="margin-bottom:6px;">
-                  <label for="fundMemberSearchInp">${window.t("lblFundSearch")}</label>
-                  <input id="fundMemberSearchInp" type="text" value="${(window.appState.fundMemberSearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${window.t("fundSearchPlaceholder")}" />
-                </div>
-                <div class="field" style="margin-bottom:6px;">
-                  <label for="fundMemberFilterSelect">${window.t("lblFundSelectFilter")}</label>
-                  <select id="fundMemberFilterSelect">${memberOptionsHtml}</select>
-                </div>
-              </div>
-              ${selectedPhone !== "__ALL__" ? `
-                <div style="margin-top:6px;">
-                  <button type="button" id="openMemberFundAddBtn" class="btn btn-sm btn-primary" style="width:auto;">${window.t("addBtn")} — ${selectedMemberObj ? selectedMemberObj.name : selectedPhone}</button>
-                </div>` : ""}
-            </div>
-            <div class="member-total-banner">
-              <span>${summaryLabel}</span>
-              <span dir="ltr">Rs. ${totalAmt}</span>
-            </div>
-            <h4>${window.t("admFundsTableTitle")}</h4>`;
-
-          if (!filteredFunds.length) {
-            html += `<p>${window.t("noFunds")}</p>`;
+        window.appState.latestSignatures = latest;
+        Object.keys(latest).forEach((secKey) => {
+          const curSig = latest[secKey];
+          const prevSig = seenMap[secKey];
+          if (prevSig === undefined) {
+            seenMap[secKey] = curSig;
+            unread[secKey] = false;
+          } else if (prevSig !== curSig) {
+            unread[secKey] = true;
           } else {
-            html += `
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>${window.t("colDate")}</th>
-                      <th>${window.t("colMember")}</th>
-                      <th>${window.t("colAmount")}</th>
-                      <th>${window.t("colPurpose")}</th>
-                      <th>${window.t("colActions")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${filteredFunds.map((f) => {
-                      const mName = memberNameByPhone[window.normalizePhone(f.memberPhone)] || f.memberName || f.memberPhone;
-                      return `
-                        <tr data-fund-row="${f.id}">
-                          <td>${window.formatDDMMYYYY(f.date)}</td>
-                          <td>${mName}</td>
-                          <td dir="ltr">${f.amount}</td>
-                          <td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td>
-                          <td>
-                            <div class="row-actions" style="margin-top:0;">
-                              <button type="button" class="btn btn-sm btn-edit" data-edit-fund="${f.id}">${window.t("editBtn")}</button>
-                              <button type="button" class="btn btn-sm btn-danger" data-del-fund="${f.id}">${window.t("deleteBtn")}</button>
-                            </div>
-                          </td>
-                        </tr>`;
-                    }).join("")}
-                  </tbody>
-                </table>
-              </div>`;
-          }
-        } else if (activeSubTab === "members") {
-          const activeGroup = window.appState.activeMemberGroup || "management";
-          const mgmtList = members.filter((m) => m.role === "management");
-          const abroadList = members.filter((m) => m.role === "abroad");
-          const publicList = usersList.filter((m) => m.role === "public");
-          const currentGroupList = (activeGroup === "abroad" ? abroadList : activeGroup === "public" ? publicList : mgmtList)
-            .filter((m) => {
-              if (!dirSearchQ) return true;
-              return (m.name || "").toLowerCase().includes(dirSearchQ) || (m.phone || "").toLowerCase().includes(dirSearchQ);
-            });
-
-          html += `
-            <h4>${window.t("admH5", { count: members.length + publicList.length })}</h4>
-            <div class="field" style="margin-bottom:8px;">
-              <label for="memberDirectorySearchInp">${window.t("lblMemberSearch")}</label>
-              <input id="memberDirectorySearchInp" type="text" value="${(window.appState.memberDirectorySearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${window.t("memberSearchPlaceholder")}" />
-            </div>
-            <div class="sub-tabs">
-              <button type="button" class="sub-tab-btn ${activeGroup === "management" ? "active" : ""}" data-mem-group="management">${window.t("subTabMgmt", { count: mgmtList.length })}</button>
-              <button type="button" class="sub-tab-btn ${activeGroup === "abroad" ? "active" : ""}" data-mem-group="abroad">${window.t("subTabAbroad", { count: abroadList.length })}</button>
-              <button type="button" class="sub-tab-btn ${activeGroup === "public" ? "active" : ""}" data-mem-group="public">${window.t("subTabPublic", { count: publicList.length })}</button>
-            </div>`;
-
-          if (!currentGroupList.length) {
-            html += `<p>${window.t("noMembersFound")}</p>`;
-          } else {
-            html += `
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>${window.t("colMember")}</th>
-                      <th>${window.t("colPhone")}</th>
-                      <th>${window.t("colStatus")}</th>
-                      <th>${window.t("colActions")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${currentGroupList.map((m) => `
-                      <tr data-member-row="${m.id}">
-                        <td>${m.name}</td>
-                        <td dir="ltr">${m.phone}</td>
-                        <td>${statusText(m.status || "active")}</td>
-                        <td>
-                          <button type="button" class="btn btn-sm btn-danger" data-remove-member="${m.id}" data-remove-name="${(m.name || "").replace(/"/g, "&quot;")}">${window.t("removeMemberBtn")}</button>
-                        </td>
-                      </tr>`).join("")}
-                  </tbody>
-                </table>
-              </div>`;
-          }
-        }
-
-        area.innerHTML = html;
-        if (!searchQ && !dirSearchQ) writeSectionCache(cacheKey, html);
-
-        const hdrZone = document.querySelector(".sticky-header-zone");
-        const subNav = area.querySelector(".sticky-sub-nav");
-        if (hdrZone && subNav) {
-          subNav.style.top = Math.max(0, hdrZone.offsetHeight - 1) + "px";
-        }
-
-        el("subTabFundsBtn").addEventListener("click", () => {
-          window.appState.activeFundsMembersTab = "funds";
-          renderSectionContent("funds_members");
-        });
-        el("subTabMembersBtn").addEventListener("click", () => {
-          window.appState.activeFundsMembersTab = "members";
-          renderSectionContent("funds_members");
-        });
-
-        const searchInp = el("fundMemberSearchInp");
-        const filterSel = el("fundMemberFilterSelect");
-        if (searchInp) {
-          searchInp.addEventListener("input", () => {
-            window.appState.fundMemberSearchQuery = searchInp.value;
-            renderSectionContent("funds_members", { silent: true });
-          });
-        }
-        if (filterSel) {
-          filterSel.addEventListener("change", () => {
-            window.appState.selectedFundMemberPhone = filterSel.value;
-            renderSectionContent("funds_members");
-          });
-        }
-        if (el("openMemberFundAddBtn")) {
-          el("openMemberFundAddBtn").addEventListener("click", () => {
-            window.openMemberFundAddWindow();
-          });
-        }
-
-        area.querySelectorAll("[data-edit-fund]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const fid = btn.dataset.editFund;
-            const item = fundsList.find((x) => x.id === fid);
-            if (!item) return;
-            window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-            window.appState.editContext = { type: "fund", item };
-            window.appState.editWindowOpen = true;
-            syncAddWindowVisibility("funds_members");
-            window.scrollTo({ top: 0, behavior: "instant" });
-          });
-        });
-
-        area.querySelectorAll("[data-del-fund]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const fid = btn.dataset.delFund;
-            const rowEl = area.querySelector(`[data-fund-row="${fid}"]`);
-            window.showInlineConfirm(rowEl, window.t("confirmDelete"), async () => {
-              await deleteDoc(doc(db, "funds", fid));
-              invalidateSectionCache("funds");
-              showAdminMsg(window.t("deletedMsg"), "success");
-              renderSectionContent("funds_members");
-            });
-          });
-        });
-
-        const dirSearchInp = el("memberDirectorySearchInp");
-        if (dirSearchInp) {
-          dirSearchInp.addEventListener("input", () => {
-            window.appState.memberDirectorySearchQuery = dirSearchInp.value;
-            renderSectionContent("funds_members", { silent: true });
-          });
-        }
-
-        area.querySelectorAll("[data-mem-group]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            window.appState.activeMemberGroup = btn.dataset.memGroup;
-            renderSectionContent("funds_members");
-          });
-        });
-
-        area.querySelectorAll("[data-remove-member]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const mid = btn.dataset.removeMember;
-            const mName = btn.dataset.removeName || "";
-            const rowEl = area.querySelector(`[data-member-row="${mid}"]`);
-            window.showInlineConfirm(rowEl, window.t("confirmRemoveMember", { name: mName }), async () => {
-              await deleteDoc(doc(db, "users", mid));
-              invalidateSectionCache("users");
-              showAdminMsg(window.t("memberRemovedMsg"), "success");
-              renderSectionContent("funds_members");
-            });
-          });
-        });
-        preserveScrollAfterUpdate();
-        return;
-      }
-
-      if (sectionKey === "accounts_ledger" && isAdmin) {
-        const ledgerEntries = await fetchLedgerEntries();
-        const allSummary = buildLedgerYearSummary(ledgerEntries, "__ALL__");
-        const selectedYr = window.appState.ledgerYear || "__ALL__";
-        const activeViewTab = window.appState.ledgerViewTab || "both_separate";
-        const yearSummary = buildLedgerYearSummary(ledgerEntries, selectedYr);
-
-        const yearsSet = new Set(ledgerEntries.map((e) => String(e.year)).filter(Boolean));
-        window.getOrderedYears2000To2050().forEach((y) => yearsSet.add(String(y)));
-        const sortedYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
-        const yearOptionsHtml = [
-          `<option value="__ALL__" ${selectedYr === "__ALL__" ? "selected" : ""}>${window.t("allYearsOption")}</option>`,
-          ...sortedYears.map((yr) => `<option value="${yr}" ${String(selectedYr) === String(yr) ? "selected" : ""}>${yr}</option>`)
-        ].join("");
-
-        const isNegativeBal = allSummary.balance < 0;
-        let tableHtml = "";
-        if (activeViewTab === "income_table") {
-          tableHtml = renderIncomeOnlyTableHtml(yearSummary.incomeItems, yearSummary.totalIncome, selectedYr, isAdmin);
-        } else if (activeViewTab === "expense_table") {
-          tableHtml = renderClassicExpenseSheetHtml(yearSummary.expenseItems, yearSummary.totalExpense, selectedYr, isAdmin);
-        } else {
-          tableHtml = renderSideBySideLedgerHtml(
-            yearSummary.incomeItems,
-            yearSummary.expenseItems,
-            yearSummary.totalIncome,
-            yearSummary.totalExpense,
-            selectedYr,
-            isAdmin
-          );
-        }
-
-        const html = `
-          <div class="ledger-balance-card ${isNegativeBal ? "negative" : ""}">
-            <div class="ledger-balance-title">${window.t("currentBalanceLabel")}</div>
-            <div class="ledger-balance-amount">Rs. ${formatCommaAmount(allSummary.balance)}</div>
-            <div class="ledger-summary-pills">
-              <span class="ledger-pill-in">${window.t("totalIncomeLabel")}: Rs. ${formatCommaAmount(allSummary.totalIncome)}</span>
-              <span class="ledger-pill-out">${window.t("totalExpenseLabel")}: Rs. ${formatCommaAmount(allSummary.totalExpense)}</span>
-            </div>
-          </div>
-
-          <div class="ledger-toolbar">
-            <div class="ledger-year-wrap">
-              <label for="ledgerYearSelect">${window.t("selectLedgerYear")}</label>
-              <select id="ledgerYearSelect" class="date-ltr">${yearOptionsHtml}</select>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" id="openAddIncomeBtn" class="btn btn-sm btn-approve">${window.t("addIncomeEntryBtn")}</button>
-              <button type="button" id="openAddExpenseBtn" class="btn btn-sm btn-danger">${window.t("addExpenseEntryBtn")}</button>
-            </div>
-          </div>
-
-          <div class="ledger-view-tabs">
-            <button type="button" class="ledger-view-btn ${activeViewTab === "both_separate" ? "active" : ""}" data-ledger-view="both_separate">${l === "en" ? "Both Tables" : "دونوں ٹیبلز"}</button>
-            <button type="button" class="ledger-view-btn ${activeViewTab === "income_table" ? "active" : ""}" data-ledger-view="income_table">${window.t("tabIncomeOnlyTable")}</button>
-            <button type="button" class="ledger-view-btn ${activeViewTab === "expense_table" ? "active" : ""}" data-ledger-view="expense_table">${window.t("tabClassicExpenseSheet")}</button>
-          </div>
-
-          <div id="ledgerFormHost" style="display:none;"></div>
-
-          <div class="member-total-banner">
-            <span>${window.t("totalIncomeLabel")}: Rs. ${formatCommaAmount(yearSummary.totalIncome)}</span>
-            <span>${window.t("totalExpenseLabel")}: Rs. ${formatCommaAmount(yearSummary.totalExpense)}</span>
-          </div>
-
-          ${tableHtml}
-
-          <div class="ledger-share-bar">
-            <button type="button" id="shareIncomeTableImgBtn" class="btn btn-sm btn-edit">${window.t("incomeHeaderCol")} — ${window.t("shareExpTableBtn")}</button>
-            <button type="button" id="shareExpenseTableImgBtn" class="btn btn-sm btn-secondary">${window.t("expenseHeaderCol")} — ${window.t("shareExpTableBtn")}</button>
-            <button type="button" id="shareExpensesToSectionBtn" class="btn btn-sm btn-approve">${window.t("shareExpTableBtn")} (${window.t("secExpenses")})</button>
-          </div>`;
-
-        area.innerHTML = html;
-        writeSectionCache(cacheKey, html);
-
-        const yearSelEl = el("ledgerYearSelect");
-        if (yearSelEl) {
-          if (typeof window.attachYearRangeScrollHelper === "function") {
-            window.attachYearRangeScrollHelper(yearSelEl);
-          }
-          yearSelEl.addEventListener("change", () => {
-            window.appState.ledgerYear = yearSelEl.value;
-            if (/^\d{4}$/.test(String(yearSelEl.value)) && typeof window.setStickyEntryYear === "function") {
-              window.setStickyEntryYear(yearSelEl.value);
-            }
-            renderSectionContent("accounts_ledger");
-          });
-        }
-
-        const openLedgerAddForm = (defaultType) => {
-          const chosenYr = (selectedYr && selectedYr !== "__ALL__") ? String(selectedYr) : (typeof window.getStickyEntryYear === "function" ? window.getStickyEntryYear() : String(Math.max(2026, new Date().getFullYear())));
-          const nowP = parseDateParts(todayISO()) || { dd: "01", mm: "01" };
-          const maxD = daysInMonth(Number(chosenYr), Number(nowP.mm));
-          const clampedD = String(Math.min(Number(nowP.dd), maxD)).padStart(2, "0");
-          const defaultDateStr = `${chosenYr}-${nowP.mm}-${clampedD}`;
-          window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-          window.appState.editContext = { type: "ledger_add", entryType: defaultType, defaultDate: defaultDateStr, defaultYear: chosenYr };
-          window.appState.editWindowOpen = true;
-          syncAddWindowVisibility("accounts_ledger");
-          window.scrollTo({ top: 0, behavior: "instant" });
-        };
-
-        if (el("openAddIncomeBtn")) el("openAddIncomeBtn").addEventListener("click", () => openLedgerAddForm("income"));
-        if (el("openAddExpenseBtn")) el("openAddExpenseBtn").addEventListener("click", () => openLedgerAddForm("expense"));
-
-        area.querySelectorAll("[data-ledger-view]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            window.appState.ledgerViewTab = btn.dataset.ledgerView;
-            renderSectionContent("accounts_ledger");
-          });
-        });
-
-        window.appState.handlers.addLedgerRecord = async (payload) => {
-          await addDoc(collection(db, "accounts_ledger"), {
-            ...payload,
-            createdAt: serverTimestamp()
-          });
-          invalidateSectionCache("accounts_ledger");
-        };
-
-        window.appState.handlers.saveLedgerRecordEdit = async (origEntry, payload) => {
-          await updateDoc(doc(db, "accounts_ledger", origEntry.id), payload);
-          invalidateSectionCache("accounts_ledger");
-        };
-
-        area.querySelectorAll("[data-ledger-edit-id]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = ledgerEntries.find((x) => x.id === btn.dataset.ledgerEditId);
-            if (!target) return;
-            window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-            window.appState.editContext = { type: "ledger", item: target };
-            window.appState.editWindowOpen = true;
-            syncAddWindowVisibility("accounts_ledger");
-            window.scrollTo({ top: 0, behavior: "instant" });
-          });
-        });
-
-        area.querySelectorAll("[data-ledger-del-id]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const delId = btn.dataset.ledgerDelId;
-            const hostRow = btn.closest("tr") || btn.closest(".item-box") || area;
-            window.showInlineConfirm(hostRow, window.t("confirmDelete"), async () => {
-              await deleteDoc(doc(db, "accounts_ledger", delId));
-              invalidateSectionCache("accounts_ledger");
-              showAdminMsg(window.t("deletedMsg"), "success");
-              renderSectionContent("accounts_ledger");
-            });
-          });
-        });
-
-        if (el("shareIncomeTableImgBtn")) {
-          el("shareIncomeTableImgBtn").addEventListener("click", async () => {
-            const heading = selectedYr === "__ALL__"
-              ? (l === "en" ? "All Years Income Table" : "تمام سالوں کی آمدن کا ٹیبل")
-              : window.t("yearIncomeHeading", { year: formatYearTwoDigit(selectedYr) });
-            const canvas = renderLedgerTableToCanvas(
-              yearSummary.incomeItems,
-              heading,
-              window.t("colIncDetail"),
-              window.t("totalIncSheetLabel"),
-              yearSummary.totalIncome,
-              false
-            );
-            await shareCanvasAsImage(canvas, `income-table-${selectedYr}`, heading);
-          });
-        }
-
-        if (el("shareExpenseTableImgBtn")) {
-          el("shareExpenseTableImgBtn").addEventListener("click", async () => {
-            const heading = selectedYr === "__ALL__"
-              ? (l === "en" ? "All Years Expense Sheet" : "تمام سالوں کے اخراجات")
-              : window.t("yearSheetHeading", { year: formatYearTwoDigit(selectedYr) });
-            const canvas = renderLedgerTableToCanvas(
-              yearSummary.expenseItems,
-              heading,
-              window.t("colExpDetail"),
-              window.t("totalExpSheetLabel"),
-              yearSummary.totalExpense,
-              true
-            );
-            await shareCanvasAsImage(canvas, `expense-table-${selectedYr}`, heading);
-          });
-        }
-
-        if (el("shareExpensesToSectionBtn")) {
-          el("shareExpensesToSectionBtn").addEventListener("click", async () => {
-            await shareExpensesTableToExpensesSection(yearSummary.expenseItems, selectedYr);
-          });
-        }
-
-        preserveScrollAfterUpdate();
-        return;
-      }
-
-      if (sectionKey === "funds" && u.role === "management") {
-        const allFunds = await fetchAllFunds();
-        const myPhoneNorm = window.normalizePhone(u.phone);
-        const myFunds = allFunds.filter((f) => window.normalizePhone(f.memberPhone) === myPhoneNorm);
-        myFunds.sort((a, b) => (b._ts || 0) - (a._ts || 0));
-        const total = myFunds.reduce((sum, f) => sum + Number(f.amount || 0), 0);
-
-        let html = `<h4>${window.t("fundsTitle", { total })}</h4>`;
-        if (!myFunds.length) {
-          html += `<p>${window.t("noFunds")}</p>`;
-        } else {
-          html += `
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>${window.t("colDate")}</th>
-                    <th>${window.t("colAmount")}</th>
-                    <th>${window.t("colPurpose")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${myFunds.map((f) => `
-                    <tr>
-                      <td>${window.formatDDMMYYYY(f.date)}</td>
-                      <td dir="ltr">${f.amount}</td>
-                      <td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td>
-                    </tr>`).join("")}
-                </tbody>
-              </table>
-            </div>`;
-        }
-        area.innerHTML = html;
-        writeSectionCache(cacheKey, html);
-        preserveScrollAfterUpdate();
-        return;
-      }
-
-      if (sectionKey === "expenses") {
-        const rawItems = await fetchCollectionItems("expenses");
-        const items = rawItems.filter(isItemVisibleToCurrentUser);
-        let html = `<h4>${window.t("expensesTitle")}</h4>`;
-        if (!items.length) {
-          html += `<p>${window.t("noImages", { title: window.t("expensesTitle") })}</p>`;
-        } else {
-          items.forEach((item) => {
-            const directUrl = window.toDirectImageUrl(item.src);
-            const hasSafeUrl = window.isSafeExternalUrl(item.src);
-            const isBase64Img = /^data:image\//i.test(String(item.src || ""));
-            html += `
-              <div class="record-card ${isRecordHiddenFromMembers(item) ? "is-hidden-from-members" : ""}" data-exp-card="${item.id}">
-                <div class="record-card-top">
-                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                    <span class="date-badge">${window.formatDDMMYYYY(item.date || item.folder)}</span>
-                    ${formatVisibilityStatusBadge(item)}
-                  </div>
-                  ${isAdmin ? `
-                    <div class="card-action-btns">
-                      ${formatVisibilityToggleButton(item, `data-vis-exp="${item.id}" data-vis-next="${isRecordHiddenFromMembers(item) ? "0" : "1"}"`)}
-                      <button type="button" class="btn btn-sm btn-edit" data-edit-exp="${item.id}">${window.t("editBtn")}</button>
-                      <button type="button" class="btn btn-sm btn-danger" data-del-exp="${item.id}">${window.t("deleteBtn")}</button>
-                    </div>` : ""}
-                </div>
-                <div class="record-title">${item.title || ""}</div>
-                ${(hasSafeUrl || isBase64Img) ? `
-                  <img class="content-img" src="${directUrl}" alt="${(item.title || "").replace(/"/g, "&quot;")}" />
-                  <div class="img-fallback" style="display:none;">
-                    <div>${window.t("imgNotDirect")}</div>
-                    ${hasSafeUrl ? `<a class="btn btn-sm btn-edit" style="margin-top:6px;" href="${item.src}" target="_blank" rel="noopener noreferrer">${window.t("openLink")}</a>` : ""}
-                  </div>` : ""}
-              </div>`;
-          });
-        }
-        area.innerHTML = html;
-        writeSectionCache(cacheKey, html);
-
-        area.querySelectorAll("img.content-img").forEach((imgEl, idx) => {
-          const item = items[idx];
-          imgEl.addEventListener("click", () => {
-            window.openImageModal(imgEl.src, item ? (item.title || "") : "", {
-              allowSave: true,
-              fileName: item && item.title ? item.title : "expense-photo"
-            });
-          });
-          imgEl.addEventListener("error", () => {
-            imgEl.style.display = "none";
-            const fb = imgEl.nextElementSibling;
-            if (fb && fb.classList.contains("img-fallback")) fb.style.display = "block";
-          });
-        });
-
-        if (isAdmin) {
-          area.querySelectorAll("[data-vis-exp]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              await updateRecordVisibility("expenses", btn.dataset.visExp, btn.dataset.visNext === "1", "expenses");
-            });
-          });
-          area.querySelectorAll("[data-edit-exp]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const item = items.find((x) => x.id === btn.dataset.editExp);
-              if (!item) return;
-              window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-              window.appState.editContext = { type: "media", item, isVideo: false, colName: "expenses" };
-              window.appState.editWindowOpen = true;
-              syncAddWindowVisibility("expenses");
-              window.scrollTo({ top: 0, behavior: "instant" });
-            });
-          });
-          area.querySelectorAll("[data-del-exp]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const eid = btn.dataset.delExp;
-              const cardEl = area.querySelector(`[data-exp-card="${eid}"]`);
-              window.showInlineConfirm(cardEl, window.t("confirmDelete"), async () => {
-                await deleteDoc(doc(db, "expenses", eid));
-                invalidateSectionCache("expenses");
-                showAdminMsg(window.t("deletedMsg"), "success");
-                renderSectionContent("expenses");
-              });
-            });
-          });
-        }
-        preserveScrollAfterUpdate();
-        return;
-      }
-
-      if (PUBLIC_VIEW_CATEGORIES.includes(sectionKey) || sectionKey === "langar") {
-        const category = sectionKey;
-        const isVideo = category === "videos";
-        const titleMap = {
-          photos: window.t("photosTitle"),
-          videos: window.t("videosTitle"),
-          mahafil: window.t("mahafilTitle"),
-          information: window.t("informationTitle"),
-          langar: window.t("langarTitle")
-        };
-        const sectionHeading = titleMap[category] || category;
-        const rawItems = await fetchCollectionItems("media", category);
-        const items = rawItems.filter(isItemVisibleToCurrentUser);
-
-        let html = `<h4>${sectionHeading}</h4>`;
-        if (!items.length) {
-          html += `<p>${window.t("noFolders", { title: sectionHeading })}</p>`;
-        } else {
-          items.forEach((item) => {
-            const directUrl = window.toDirectImageUrl(item.src);
-            const hasSafeUrl = window.isSafeExternalUrl(item.src);
-            const isBase64Img = /^data:image\//i.test(String(item.src || ""));
-            html += `
-              <div class="record-card ${isRecordHiddenFromMembers(item) ? "is-hidden-from-members" : ""}" data-media-card="${item.id}">
-                <div class="record-card-top">
-                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                    <span class="date-badge">${window.formatDDMMYYYY(item.date || item.folder)}</span>
-                    ${formatVisibilityStatusBadge(item)}
-                  </div>
-                  ${isAdmin ? `
-                    <div class="card-action-btns">
-                      ${formatVisibilityToggleButton(item, `data-vis-media="${item.id}" data-vis-next="${isRecordHiddenFromMembers(item) ? "0" : "1"}"`)}
-                      <button type="button" class="btn btn-sm btn-edit" data-edit-media="${item.id}">${window.t("editBtn")}</button>
-                      <button type="button" class="btn btn-sm btn-danger" data-del-media="${item.id}">${window.t("deleteBtn")}</button>
-                    </div>` : ""}
-                </div>
-                <div class="record-title">${item.title || ""}</div>
-                ${isVideo ? (
-                  hasSafeUrl
-                    ? `<a class="btn btn-sm btn-edit" href="${item.src}" target="_blank" rel="noopener noreferrer">${window.t("openVideo")}</a>`
-                    : ""
-                ) : (
-                  (hasSafeUrl || isBase64Img)
-                    ? `<img class="content-img" src="${directUrl}" alt="${(item.title || "").replace(/"/g, "&quot;")}" />
-                       <div class="img-fallback" style="display:none;">
-                         <div>${window.t("imgNotDirect")}</div>
-                         ${hasSafeUrl ? `<a class="btn btn-sm btn-edit" style="margin-top:6px;" href="${item.src}" target="_blank" rel="noopener noreferrer">${window.t("openLink")}</a>` : ""}
-                       </div>`
-                    : ""
-                )}
-              </div>`;
-          });
-        }
-        area.innerHTML = html;
-        writeSectionCache(cacheKey, html);
-
-        if (!isVideo) {
-          area.querySelectorAll("img.content-img").forEach((imgEl, idx) => {
-            const item = items[idx];
-            imgEl.addEventListener("click", () => {
-              window.openImageModal(imgEl.src, item ? (item.title || "") : "", {
-                allowSave: true,
-                fileName: item && item.title ? item.title : `${category}-photo`
-              });
-            });
-            imgEl.addEventListener("error", () => {
-              imgEl.style.display = "none";
-              const fb = imgEl.nextElementSibling;
-              if (fb && fb.classList.contains("img-fallback")) fb.style.display = "block";
-            });
-          });
-        }
-
-        if (isAdmin) {
-          area.querySelectorAll("[data-vis-media]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              await updateRecordVisibility("media", btn.dataset.visMedia, btn.dataset.visNext === "1", category);
-            });
-          });
-          area.querySelectorAll("[data-edit-media]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const item = items.find((x) => x.id === btn.dataset.editMedia);
-              if (!item) return;
-              window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-              window.appState.editContext = { type: "media", item, isVideo, colName: "media" };
-              window.appState.editWindowOpen = true;
-              syncAddWindowVisibility(sectionKey);
-              window.scrollTo({ top: 0, behavior: "instant" });
-            });
-          });
-          area.querySelectorAll("[data-del-media]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const mid = btn.dataset.delMedia;
-              const cardEl = area.querySelector(`[data-media-card="${mid}"]`);
-              window.showInlineConfirm(cardEl, window.t("confirmDelete"), async () => {
-                await deleteDoc(doc(db, "media", mid));
-                invalidateSectionCache(category);
-                showAdminMsg(window.t("deletedMsg"), "success");
-                renderSectionContent(sectionKey);
-              });
-            });
-          });
-        }
-        preserveScrollAfterUpdate();
-        return;
-      }
-
-      if (sectionKey === "complaints") {
-        const allComplaints = await fetchAllComplaints();
-        const myPhoneNorm = window.normalizePhone(u.phone);
-        const visibleComplaints = isAdmin
-          ? allComplaints
-          : allComplaints.filter((c) => window.normalizePhone(c.userPhone) === myPhoneNorm);
-        visibleComplaints.sort((a, b) => {
-          const ta = a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : 0;
-          const tb = b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : 0;
-          return tb - ta;
-        });
-
-        let html = "";
-        if (!isAdmin) {
-          html += `
-            <div class="entry-box">
-              <h4>${window.t("complaintSectionTitle")}</h4>
-              <div class="field">
-                <label for="complaintSubject">${window.t("lblComplaintSubject")}</label>
-                <input id="complaintSubject" type="text" placeholder="${window.t("lblComplaintSubject")}" />
-              </div>
-              <div class="field">
-                <label for="complaintMsg">${window.t("lblComplaintMsg")}</label>
-                <textarea id="complaintMsg" rows="3" placeholder="${window.t("lblComplaintMsg")}"></textarea>
-              </div>
-              <button type="button" id="submitComplaintBtn" class="btn btn-primary">${window.t("submitComplaintBtn")}</button>
-            </div>
-            <h4>${window.t("myComplaintsTitle")}</h4>`;
-        } else {
-          html += `<h4>${window.t("allComplaintsTitle")}</h4>`;
-        }
-
-        if (!visibleComplaints.length) {
-          html += `<p>${window.t("noComplaints")}</p>`;
-        } else {
-          visibleComplaints.forEach((c) => {
-            html += `
-              <div class="item-box" data-complaint-card="${c.id}">
-                <div class="item-top">
-                  <strong>${c.subject || ""}</strong>
-                  <span class="folder-tag">${c.userName || c.userPhone || ""}</span>
-                </div>
-                <div style="margin-top:4px;">${c.message || ""}</div>
-                ${c.adminReply ? `<div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong> ${c.adminReply}</div>` : `<div style="font-size:12px; color:#64748b; margin-top:6px;">${window.t("awaitingReply")}</div>`}
-                ${isAdmin ? `
-                  <div class="field" style="margin-top:8px; margin-bottom:6px;">
-                    <textarea rows="2" data-reply-input="${c.id}" placeholder="${window.t("lblAdminReply")}">${c.adminReply || ""}</textarea>
-                  </div>
-                  <div class="row-actions" style="margin-top:0;">
-                    <button type="button" class="btn btn-sm btn-approve" data-save-reply="${c.id}">${window.t("saveReplyBtn")}</button>
-                    <button type="button" class="btn btn-sm btn-edit" data-edit-reply="${c.id}">${window.t("editBtn")}</button>
-                    <button type="button" class="btn btn-sm btn-danger" data-del-complaint="${c.id}">${window.t("deleteBtn")}</button>
-                  </div>` : ""}
-              </div>`;
-          });
-        }
-
-        area.innerHTML = html;
-        if (isAdmin) writeSectionCache(cacheKey, html);
-
-        if (!isAdmin && el("submitComplaintBtn")) {
-          el("submitComplaintBtn").addEventListener("click", async () => {
-            const subject = el("complaintSubject").value.trim();
-            const message = el("complaintMsg").value.trim();
-            if (!subject || !message) {
-              return showAdminMsg(l === "en" ? "Please enter subject and complaint details." : "براہِ کرم شکایت کا موضوع اور تفصیل لکھیں۔", "error");
-            }
-            el("submitComplaintBtn").disabled = true;
-            try {
-              await addDoc(collection(db, "complaints"), {
-                userId: u.id || "",
-                userName: u.name || "",
-                userPhone: u.phone || "",
-                userRole: u.role || "",
-                subject,
-                message,
-                adminReply: "",
-                createdAt: serverTimestamp()
-              });
-              invalidateSectionCache("complaints");
-              showAdminMsg(window.t("complaintSubmittedMsg"), "success");
-              renderSectionContent("complaints");
-            } finally {
-              if (el("submitComplaintBtn")) el("submitComplaintBtn").disabled = false;
-            }
-          });
-        }
-
-        if (isAdmin) {
-          area.querySelectorAll("[data-save-reply]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const cid = btn.dataset.saveReply;
-              const ta = area.querySelector(`[data-reply-input="${cid}"]`);
-              const replyVal = ta ? ta.value.trim() : "";
-              await updateDoc(doc(db, "complaints", cid), { adminReply: replyVal });
-              invalidateSectionCache("complaints");
-              showAdminMsg(window.t("replySavedMsg"), "success");
-              renderSectionContent("complaints");
-            });
-          });
-
-          window.appState.handlers.saveComplaintReplyEdit = async (cid, replyText) => {
-            await updateDoc(doc(db, "complaints", cid), { adminReply: replyText });
-            invalidateSectionCache("complaints");
-          };
-
-          area.querySelectorAll("[data-edit-reply]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const cid = btn.dataset.editReply;
-              const cItem = visibleComplaints.find((x) => x.id === cid);
-              if (!cItem) return;
-              window.appState.editReturnScrollY = window.scrollY || window.pageYOffset || 0;
-              window.appState.editContext = { type: "complaint_reply", item: cItem };
-              window.appState.editWindowOpen = true;
-              syncAddWindowVisibility("complaints");
-              window.scrollTo({ top: 0, behavior: "instant" });
-            });
-          });
-
-          area.querySelectorAll("[data-del-complaint]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const cid = btn.dataset.delComplaint;
-              const cardEl = area.querySelector(`[data-complaint-card="${cid}"]`);
-              window.showInlineConfirm(cardEl, window.t("confirmDelete"), async () => {
-                await deleteDoc(doc(db, "complaints", cid));
-                invalidateSectionCache("complaints");
-                showAdminMsg(window.t("deletedMsg"), "success");
-                renderSectionContent("complaints");
-              });
-            });
-          });
-        }
-        preserveScrollAfterUpdate();
-        return;
-      }
-
-      if (sectionKey === "profile") {
-        const currentPhoto = u.photoUrl || (isAdmin ? getCachedAdminPhoto() : "");
-        const fallbackAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%23ffffff'/><circle cx='32' cy='23' r='10.5' fill='%23114b32'/><path d='M13 52c2.5-10.5 11-15.5 19-15.5S48.5 41.5 51 52' fill='%23114b32'/></svg>";
-        const html = `
-          <h4>${window.t("profileTitle")}</h4>
-          <div class="entry-box">
-            <h4>${window.t("profilePhotoTitle")}</h4>
-            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
-              <img id="profileCurrentAvatar" class="avatar-md" src="${currentPhoto || fallbackAvatar}" alt="${u.name || "Profile"}" />
-              <div>
-                <div><strong>${u.name}</strong></div>
-                <div style="font-size:12px; color:#475569;">${roleText(u.role)} | <span dir="ltr">${u.phone}</span></div>
-              </div>
-            </div>
-            <div class="field">
-              <label for="profilePhotoFile">${window.t("lblProfilePhoto")}</label>
-              <input id="profilePhotoFile" type="file" accept="image/*" />
-              <div id="profileCropEditor"></div>
-            </div>
-            <button type="button" id="saveProfilePhotoBtn" class="btn btn-primary">${window.t("savePhotoBtn")}</button>
-          </div>
-          <div class="entry-box">
-            <h4>${window.t("changePassTitle")}</h4>
-            <div class="field">
-              <label for="curPassInput">${window.t("lblCurrentPass")}</label>
-              <input id="curPassInput" type="password" />
-            </div>
-            <div class="field">
-              <label for="newPassInput">${window.t("lblNewPass")}</label>
-              <input id="newPassInput" type="password" />
-            </div>
-            <div class="field">
-              <label for="confirmPassInput">${window.t("lblConfirmPass")}</label>
-              <input id="confirmPassInput" type="password" />
-            </div>
-            <button type="button" id="changePassBtn" class="btn btn-primary">${window.t("changePassBtn")}</button>
-          </div>`;
-
-        area.innerHTML = html;
-
-        if (el("profileCurrentAvatar")) {
-          el("profileCurrentAvatar").addEventListener("click", () => {
-            window.openImageModal(el("profileCurrentAvatar").src, u.name || "", {
-              allowSave: true,
-              fileName: `${u.name || "profile"}-photo`
-            });
-          });
-        }
-
-        const profileCropCtrl = createAvatarCropController("profileCropEditor", "profilePhotoFile");
-
-        el("saveProfilePhotoBtn").addEventListener("click", async () => {
-          let newPhoto = "";
-          if (profileCropCtrl && profileCropCtrl.hasImage()) {
-            newPhoto = profileCropCtrl.exportCroppedDataUrl(360, 0.78);
-          } else {
-            const f = el("profilePhotoFile").files && el("profilePhotoFile").files[0];
-            if (!f) {
-              return showAdminMsg(l === "en" ? "Please choose a photo first." : "براہِ کرم پہلے تصویر منتخب کریں۔", "error");
-            }
-            newPhoto = await fileToDataUrl(f, 360, 0.72);
-          }
-
-          el("saveProfilePhotoBtn").disabled = true;
-          try {
-            if (isAdmin) {
-              setCachedAdminPhoto(newPhoto);
-              if (u.id && u.id !== "built_in_admin") {
-                await updateDoc(doc(db, "users", u.id), { photoUrl: newPhoto });
-              } else {
-                const snap = await getDocs(query(collection(db, "users"), where("phone", "==", BUILT_IN_ADMIN.phone)));
-                const adminDoc = snap.docs.find((d) => d.data().role === "admin");
-                if (adminDoc) {
-                  u.id = adminDoc.id;
-                  await updateDoc(doc(db, "users", adminDoc.id), { photoUrl: newPhoto });
-                } else {
-                  const created = await addDoc(collection(db, "users"), {
-                    name: BUILT_IN_ADMIN.name,
-                    phone: BUILT_IN_ADMIN.phone,
-                    password: getAdminPassword(),
-                    role: "admin",
-                    status: "active",
-                    photoUrl: newPhoto,
-                    createdAt: serverTimestamp()
-                  });
-                  u.id = created.id;
-                }
-              }
-            } else if (u.id) {
-              await updateDoc(doc(db, "users", u.id), { photoUrl: newPhoto });
-            }
-            u.photoUrl = newPhoto;
-            window.saveUserSession(u);
-            window.updatePortalHeader();
-            showAdminMsg(window.t("photoSavedMsg"), "success");
-            renderSectionContent("profile");
-          } finally {
-            if (el("saveProfilePhotoBtn")) el("saveProfilePhotoBtn").disabled = false;
+            unread[secKey] = false;
           }
         });
+        saveSeenAlertMap(u, seenMap);
+        window.appState.unreadSections = unread;
+        renderMenuButtonsOnly();
+        if (typeof window.updateAvatarNotifBadge === "function") window.updateAvatarNotifBadge();
+      } catch (e) {}
+    };
 
-        el("changePassBtn").addEventListener("click", async () => {
-          const curP = el("curPassInput").value;
-          const newP = el("newPassInput").value;
-          const confP = el("confirmPassInput").value;
+    window.appState.handlers.getMemberDisplayName = (phone) => {
+      const cachedUsers = readSectionCache("users_all") || [];
+      const found = cachedUsers.find((u) => u.phone === phone);
+      return found ? found.name : phone;
+    };
 
-          if (newP.length < 6) {
-            return showAdminMsg(l === "en" ? "New password must be at least 6 characters." : "نیا پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔", "error");
-          }
-          if (newP !== confP) {
-            return showAdminMsg(window.t("passMismatch"), "error");
-          }
-
-          if (isAdmin) {
-            if (curP !== getAdminPassword()) {
-              return showAdminMsg(window.t("wrongCurrentPass"), "error");
-            }
-            setAdminPasswordOverride(newP);
-            if (u.id && u.id !== "built_in_admin") {
-              await updateDoc(doc(db, "users", u.id), { password: newP });
-            }
-            el("curPassInput").value = "";
-            el("newPassInput").value = "";
-            el("confirmPassInput").value = "";
-            return showAdminMsg(window.t("passChangedMsg"), "success");
-          }
-
-          if (!u.id) return;
-          const freshSnap = await getDoc(doc(db, "users", u.id));
-          const freshData = freshSnap.exists() ? freshSnap.data() : u;
-          if (curP !== freshData.password) {
-            return showAdminMsg(window.t("wrongCurrentPass"), "error");
-          }
-          await updateDoc(doc(db, "users", u.id), { password: newP });
-          u.password = newP;
-          el("curPassInput").value = "";
-          el("newPassInput").value = "";
-          el("confirmPassInput").value = "";
-          showAdminMsg(window.t("passChangedMsg"), "success");
-        });
-        preserveScrollAfterUpdate();
-      }
-    }
-
-    window.appState.handlers.selectSection = renderSectionContent;
-
-    window.appState.handlers.bindSectionFundAdd = (memberPhone) => {
-      const l = window.appState.lang;
+    window.appState.handlers.bindSectionFundAdd = (selPhone) => {
+      const purposeEl = document.getElementById("fundPurpose");
       const monthlyCtrl = window.setupMonthlyPurposeController({
         purposeSelectId: "fundPurpose",
         containerId: "addFundMonthlyContainer",
@@ -5746,167 +3945,850 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         containerId: "addFundOtherContainer",
         inputId: "addFundOtherInput"
       });
-      el("addFundBtn").addEventListener("click", async () => {
-        const date = el("fundDate").value;
-        const amount = Number(el("fundAmount").value);
-        const purpose = el("fundPurpose").value.trim();
-
-        if (!memberPhone || !date || !amount || !purpose) {
-          return showAdminMsg(l === "en" ? "Please select date, enter amount, and choose purpose." : "براہِ کرم تاریخ منتخب کریں، رقم لکھیں اور مقصد منتخب کریں۔", "error");
+      document.getElementById("addFundBtn").addEventListener("click", async () => {
+        const l = window.appState.lang;
+        const dateVal = document.getElementById("fundDate").value;
+        const amountVal = Number(document.getElementById("fundAmount").value);
+        const purposeVal = purposeEl.value.trim();
+        if (!dateVal || !amountVal || !purposeVal) {
+          return window.showAdminMsg(l === "en" ? "Please fill date, amount, and purpose." : "براہِ کرم تاریخ، رقم اور مقصد درج کریں۔", "error");
         }
-
         const monthlyData = monthlyCtrl.getSelection();
-        if (window.isMonthlyPurposeValue(purpose) && (!monthlyData.fundMonths.length || !monthlyData.fundYear)) {
-          return showAdminMsg(window.t("selectMonthRequired"), "error");
+        if (window.isMonthlyPurposeValue(purposeVal) && (!monthlyData.fundMonths.length || !monthlyData.fundYear)) {
+          return window.showAdminMsg(window.t("selectMonthRequired"), "error");
         }
-
-        let purposeUr = "";
-        let purposeEn = "";
-        if (window.isOtherPurposeValue(purpose)) {
+        let purposeUr = "", purposeEn = "";
+        if (window.isOtherPurposeValue(purposeVal)) {
           const customText = otherCtrl.getText();
-          if (!customText) {
-            return showAdminMsg(window.t("otherPurposeRequired"), "error");
-          }
+          if (!customText) return window.showAdminMsg(window.t("otherPurposeRequired"), "error");
           const tr = await window.translateCustomPurpose(customText);
           purposeUr = tr.purposeUr;
           purposeEn = tr.purposeEn;
         }
-
-        const dateParts = parseDateParts(date);
-        const entryYear = dateParts && dateParts.yyyy ? String(dateParts.yyyy) : (monthlyData.fundYear || String(Math.max(2026, new Date().getFullYear())));
-        if (typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(entryYear);
-
-        el("addFundBtn").disabled = true;
+        const btn = document.getElementById("addFundBtn");
+        btn.disabled = true;
         try {
-          const memberName = window.appState.handlers.getMemberDisplayName ? window.appState.handlers.getMemberDisplayName(memberPhone) : memberPhone;
-          await addDoc(collection(db, "funds"), {
-            memberPhone,
+          const p = parseDateParts(dateVal);
+          if (p && p.yyyy && typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(p.yyyy);
+          const memberName = window.appState.handlers.getMemberDisplayName(selPhone);
+          await addDoc(collection(db, FUNDS_COL), {
+            memberPhone: selPhone,
             memberName,
-            date,
-            year: entryYear,
-            amount,
-            purpose,
+            date: dateVal,
+            amount: amountVal,
+            purpose: purposeVal,
             purposeUr,
             purposeEn,
-            fundMonths: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundMonths : [],
-            fundYear: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundYear : "",
+            fundMonths: window.isMonthlyPurposeValue(purposeVal) ? monthlyData.fundMonths : [],
+            fundYear: window.isMonthlyPurposeValue(purposeVal) ? monthlyData.fundYear : "",
             createdAt: serverTimestamp()
           });
-          invalidateSectionCache("funds");
-          el("fundAmount").value = "";
-          el("fundPurpose").value = "";
-          monthlyCtrl.reset();
-          otherCtrl.reset();
-          showAdminMsg(l === "en" ? "Fund saved." : "فنڈ محفوظ ہو گیا۔", "success");
-          window.appState.addWindowOpen = false;
-          syncAddWindowVisibility("funds_members");
-          renderSectionContent("funds_members");
-        } finally {
-          if (el("addFundBtn")) el("addFundBtn").disabled = false;
+          invalidateSectionCache("funds_");
+          window.showAdminMsg(l === "en" ? "Fund saved!" : "فنڈ محفوظ ہو گیا!", "success");
+          await window.closeEditWindowAndRestoreScroll();
+        } catch (err) {
+          btn.disabled = false;
+          window.showAdminMsg(err.message || "Error saving fund", "error");
         }
       });
     };
 
-    window.appState.handlers.saveFundRecordEdit = async (fundId, payload) => {
-      const p = parseDateParts(payload && payload.date);
-      const yr = (payload && payload.year) || (p && p.yyyy) || (typeof window.getStickyEntryYear === "function" ? window.getStickyEntryYear() : String(Math.max(2026, new Date().getFullYear())));
-      await updateDoc(doc(db, "funds", fundId), { ...payload, year: String(yr) });
-      invalidateSectionCache("funds");
-    };
-
-    window.appState.handlers.saveMediaRecordEdit = async (colName, docId, payload) => {
-      await updateDoc(doc(db, colName, docId), payload);
-      invalidateSectionCache(colName);
+    window.appState.handlers.saveFundRecordEdit = async (docId, payload) => {
+      if (!db || !window.isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
+      await updateDoc(doc(db, FUNDS_COL, docId), payload);
+      invalidateSectionCache("funds_");
     };
 
     window.appState.handlers.bindSectionExpenseAdd = () => {
-      const l = window.appState.lang;
-      el("secAddExpBtn").addEventListener("click", async () => {
-        const date = el("secExpDate").value;
-        const title = el("secExpTitle").value.trim();
-        let src = el("secExpUrl").value.trim();
-        const file = el("secExpFile").files && el("secExpFile").files[0];
-        if (!date) return showAdminMsg(l === "en" ? "Please select a date." : "براہِ کرم تاریخ منتخب کریں۔", "error");
-        if (file) src = await fileToDataUrl(file);
-        if (!title || !src) return showAdminMsg(l === "en" ? "Please enter title and photo URL or select an image file." : "براہِ کرم عنوان اور تصویر کا لنک لکھیں یا تصویر فائل منتخب کریں۔", "error");
-
-        el("secAddExpBtn").disabled = true;
+      document.getElementById("secAddExpBtn").addEventListener("click", async () => {
+        const l = window.appState.lang;
+        const dateVal = document.getElementById("secExpDate").value;
+        const titleVal = document.getElementById("secExpTitle").value.trim();
+        let srcVal = document.getElementById("secExpUrl").value.trim();
+        const file = document.getElementById("secExpFile").files[0];
+        const btn = document.getElementById("secAddExpBtn");
+        btn.disabled = true;
         try {
-          await addDoc(collection(db, "expenses"), { date, title, src, createdAt: serverTimestamp() });
-          invalidateSectionCache("expenses");
-          el("secExpTitle").value = "";
-          el("secExpUrl").value = "";
-          el("secExpFile").value = "";
-          showAdminMsg(l === "en" ? "Expense photo saved." : "اخراجات کی تصویر محفوظ ہو گئی۔", "success");
-          window.appState.addWindowOpen = false;
-          syncAddWindowVisibility("expenses");
-          renderSectionContent("expenses");
-        } finally {
-          if (el("secAddExpBtn")) el("secAddExpBtn").disabled = false;
+          if (file) srcVal = await window.appState.handlers.fileToDataUrl(file);
+          if (!dateVal || !titleVal || !srcVal) {
+            btn.disabled = false;
+            return window.showAdminMsg(l === "en" ? "Select date, title, and image/URL." : "تاریخ، عنوان اور تصویر/لنک درج کریں۔", "error");
+          }
+          const p = parseDateParts(dateVal);
+          if (p && p.yyyy && typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(p.yyyy);
+          await addDoc(collection(db, MEDIA_COL), {
+            category: "expenses",
+            date: dateVal,
+            title: titleVal,
+            src: srcVal,
+            createdAt: serverTimestamp()
+          });
+          invalidateSectionCache("media_expenses");
+          window.showAdminMsg(l === "en" ? "Expense photo saved!" : "اخراجات کی تصویر محفوظ ہو گئی!", "success");
+          await window.closeEditWindowAndRestoreScroll();
+        } catch (err) {
+          btn.disabled = false;
+          window.showAdminMsg(err.message || "Error", "error");
         }
       });
     };
 
     window.appState.handlers.bindSectionMediaAdd = (category) => {
-      const l = window.appState.lang;
-      const isVideo = category === "videos";
-      el("secAddMediaBtn").addEventListener("click", async () => {
-        const date = el("secMediaDate").value;
-        const title = el("secMediaTitle").value.trim();
-        let src = el("secMediaUrl").value.trim();
-        const fileEl = el("secMediaFile");
-        const file = !isVideo && fileEl && fileEl.files ? fileEl.files[0] : null;
-        if (!date) return showAdminMsg(l === "en" ? "Please select a date." : "براہِ کرم تاریخ منتخب کریں۔", "error");
-        if (file) src = await fileToDataUrl(file);
-        if (!title || !src) return showAdminMsg(l === "en" ? "Please enter title and link or select a file." : "براہِ کرم عنوان اور لنک لکھیں یا فائل منتخب کریں۔", "error");
-
-        el("secAddMediaBtn").disabled = true;
+      document.getElementById("secAddMediaBtn").addEventListener("click", async () => {
+        const l = window.appState.lang;
+        const dateVal = document.getElementById("secMediaDate").value;
+        const titleVal = document.getElementById("secMediaTitle").value.trim();
+        let srcVal = document.getElementById("secMediaUrl").value.trim();
+        const fileInp = document.getElementById("secMediaFile");
+        const file = fileInp && fileInp.files ? fileInp.files[0] : null;
+        const btn = document.getElementById("secAddMediaBtn");
+        btn.disabled = true;
         try {
-          await addDoc(collection(db, "media"), { category, date, title, src, createdAt: serverTimestamp() });
-          invalidateSectionCache(category);
-          el("secMediaTitle").value = "";
-          el("secMediaUrl").value = "";
-          if (fileEl) fileEl.value = "";
-          showAdminMsg(l === "en" ? "Saved successfully." : "کامیابی سے محفوظ ہو گیا۔", "success");
-          window.appState.addWindowOpen = false;
-          syncAddWindowVisibility(category);
-          renderSectionContent(category);
-        } finally {
-          if (el("secAddMediaBtn")) el("secAddMediaBtn").disabled = false;
+          if (file) srcVal = await window.appState.handlers.fileToDataUrl(file);
+          if (!dateVal || !titleVal || !srcVal) {
+            btn.disabled = false;
+            return window.showAdminMsg(l === "en" ? "Fill date, title, and link/file." : "تاریخ، عنوان اور لنک/فائل درج کریں۔", "error");
+          }
+          const p = parseDateParts(dateVal);
+          if (p && p.yyyy && typeof window.setStickyEntryYear === "function") window.setStickyEntryYear(p.yyyy);
+          await addDoc(collection(db, MEDIA_COL), {
+            category,
+            date: dateVal,
+            title: titleVal,
+            src: srcVal,
+            createdAt: serverTimestamp()
+          });
+          invalidateSectionCache(`media_${category}`);
+          window.showAdminMsg(l === "en" ? "Saved!" : "محفوظ ہو گیا!", "success");
+          await window.closeEditWindowAndRestoreScroll();
+        } catch (err) {
+          btn.disabled = false;
+          window.showAdminMsg(err.message || "Error", "error");
         }
       });
     };
 
-    (async function restoreSessionOnBoot() {
-      const saved = window.loadSavedSession();
-      if (!saved) return;
-      if (saved.phone === BUILT_IN_ADMIN.phone && saved.role === "admin") {
-        window.appState.currentUser = {
-          id: saved.id || "built_in_admin",
-          phone: BUILT_IN_ADMIN.phone,
-          name: BUILT_IN_ADMIN.name,
-          role: "admin",
-          status: "active",
-          photoUrl: saved.photoUrl || getCachedAdminPhoto()
-        };
-        window.openPortal({ preserveSection: false });
-        syncAdminProfile();
+    window.appState.handlers.saveMediaRecordEdit = async (colName, docId, payload) => {
+      if (!db || !window.isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
+      await updateDoc(doc(db, colName, docId), payload);
+      invalidateSectionCache("media_");
+    };
+
+    window.appState.handlers.addLedgerRecord = async (payload) => {
+      if (!db || !window.isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
+      await addDoc(collection(db, LEDGER_COL), { ...payload, createdAt: serverTimestamp() });
+      invalidateSectionCache("ledger_all");
+    };
+
+    window.appState.handlers.saveLedgerRecordEdit = async (item, payload) => {
+      if (!db || !window.isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
+      await updateDoc(doc(db, LEDGER_COL, item.id), payload);
+      invalidateSectionCache("ledger_all");
+    };
+
+    window.appState.handlers.saveComplaintReplyEdit = async (docId, replyText) => {
+      if (!db || !window.isAdminUser()) throw new Error(window.t("adminOnlyActionError"));
+      await updateDoc(doc(db, COMPLAINTS_COL, docId), { adminReply: replyText });
+      invalidateSectionCache("complaints_all");
+    };
+
+    function bindImagePreviewEvents(container) {
+      const modal = document.getElementById("imgPreviewModal");
+      const modalImg = document.getElementById("imgPreviewTag");
+      const modalTitle = document.getElementById("imgPreviewTitle");
+      const zoomIn = document.getElementById("modalZoomInBtn");
+      const zoomOut = document.getElementById("modalZoomOutBtn");
+      const zoomReset = document.getElementById("modalZoomResetBtn");
+      const closeBtn = document.getElementById("closeImgModalBtn");
+      if (!modal || !modalImg) return;
+
+      let scale = 1;
+      const applyScale = () => { modalImg.style.transform = `scale(${scale.toFixed(2)})`; };
+
+      container.querySelectorAll("img.content-img").forEach((img) => {
+        img.addEventListener("click", () => {
+          scale = 1;
+          applyScale();
+          modalImg.src = img.src;
+          modalTitle.textContent = img.alt || "";
+          modal.classList.add("open");
+        });
+      });
+
+      zoomIn.onclick = () => { scale = Math.min(4, scale + 0.25); applyScale(); };
+      zoomOut.onclick = () => { scale = Math.max(0.5, scale - 0.25); applyScale(); };
+      zoomReset.onclick = () => { scale = 1; applyScale(); };
+      closeBtn.onclick = () => { modal.classList.remove("open"); modalImg.src = ""; };
+    }
+
+    async function renderFundsMembersSection(contentArea) {
+      const users = await fetchAllUsersSafe();
+      const members = users.filter((u) => u.role !== "admin" && u.status === "active");
+      const allFunds = await fetchFundsSafe("");
+      const selPhone = window.appState.selectedFundMemberPhone || "__ALL__";
+      const searchQ = (window.appState.fundMemberSearchQuery || "").trim().toLowerCase();
+      const activeSub = window.appState.activeFundsMembersTab || "funds_details";
+
+      const filteredMembers = members.filter((m) => {
+        if (!searchQ) return true;
+        return (m.name || "").toLowerCase().includes(searchQ) || (m.phone || "").includes(searchQ);
+      });
+
+      const displayedFunds = selPhone === "__ALL__"
+        ? allFunds.filter((f) => {
+            if (!searchQ) return true;
+            return (f.memberName || "").toLowerCase().includes(searchQ) || (f.memberPhone || "").includes(searchQ);
+          })
+        : allFunds.filter((f) => f.memberPhone === selPhone);
+
+      const totalAmt = displayedFunds.reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      const selectedMemberObj = members.find((m) => m.phone === selPhone);
+      const bannerTitle = selectedMemberObj
+        ? window.t("memberTotalLabel", { name: selectedMemberObj.name })
+        : window.t("allMembersTotalLabel");
+
+      let html = `
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn ${activeSub === "funds_details" ? "active" : ""}" data-fm-tab="funds_details">${window.t("tabFundsDetailsBtn")}</button>
+          <button type="button" class="sub-tab-btn ${activeSub === "members_list" ? "active" : ""}" data-fm-tab="members_list">${window.t("tabRegisteredMembersBtn")}</button>
+        </div>`;
+
+      if (activeSub === "funds_details") {
+        html += `
+          <div class="filter-panel-box">
+            <div class="filter-grid-2">
+              <div class="field" style="margin-bottom:0;">
+                <label for="fundSearchInp">${window.t("lblFundSearch")}</label>
+                <input id="fundSearchInp" type="text" value="${window.appState.fundMemberSearchQuery || ""}" placeholder="${window.t("fundSearchPlaceholder")}" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="fundMemberSel">${window.t("lblFundSelectFilter")}</label>
+                <select id="fundMemberSel">
+                  <option value="__ALL__" ${selPhone === "__ALL__" ? "selected" : ""}>${window.t("allMembersOption")}</option>
+                  ${members.map((m) => `<option value="${m.phone}" ${m.phone === selPhone ? "selected" : ""}>${m.name} (${m.phone})</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            ${selPhone !== "__ALL__" ? `<div style="margin-top:10px;"><button type="button" id="addFundForSelectedBtn" class="btn btn-sm btn-primary" style="width:auto;">${window.t("addFundBtn")}</button></div>` : ""}
+          </div>
+          <div class="member-total-banner">
+            <span>${bannerTitle}</span>
+            <span dir="ltr">Rs. ${totalAmt.toLocaleString()}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${window.t("colDate")}</th>
+                  <th>${window.t("colMember")}</th>
+                  <th>${window.t("colPurpose")}</th>
+                  <th>${window.t("colAmount")}</th>
+                  <th>${window.t("colActions")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${displayedFunds.length ? displayedFunds.map((f) => `
+                  <tr>
+                    <td>${window.formatDDMMYYYY(f.date)}</td>
+                    <td>${f.memberName || f.memberPhone || "-"}</td>
+                    <td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td>
+                    <td dir="ltr">${Number(f.amount || 0).toLocaleString()}</td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-edit" data-edit-fund="${f.id}">${window.t("editBtn")}</button>
+                      <button type="button" class="btn btn-sm btn-danger" data-del-fund="${f.id}">${window.t("deleteBtn")}</button>
+                    </td>
+                  </tr>
+                `).join("") : `<tr><td colspan="5">${window.t("noFunds")}</td></tr>`}
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        html += `
+          <div class="filter-panel-box">
+            <label for="dirSearchInp">${window.t("lblMemberSearch")}</label>
+            <input id="dirSearchInp" type="text" value="${window.appState.memberDirectorySearchQuery || ""}" placeholder="${window.t("memberSearchPlaceholder")}" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${window.t("regName")}</th>
+                  <th>${window.t("colPhone")}</th>
+                  <th>${window.t("colRole")}</th>
+                  <th>${window.t("colActions")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredMembers.length ? filteredMembers.map((m) => `
+                  <tr>
+                    <td>${m.name}</td>
+                    <td dir="ltr">${m.phone}</td>
+                    <td>${roleLabelMap(m.role)}</td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-approve" data-open-member-funds="${m.phone}">${window.t("secFunds")}</button>
+                      <button type="button" class="btn btn-sm btn-danger" data-remove-member="${m.id}" data-remove-name="${m.name}">${window.t("removeMemberBtn")}</button>
+                    </td>
+                  </tr>
+                `).join("") : `<tr><td colspan="4">${window.t("noMembersFound")}</td></tr>`}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      contentArea.innerHTML = html;
+
+      contentArea.querySelectorAll("[data-fm-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.appState.activeFundsMembersTab = btn.dataset.fmTab;
+          renderFundsMembersSection(contentArea);
+        });
+      });
+
+      const fSearch = document.getElementById("fundSearchInp");
+      if (fSearch) {
+        fSearch.addEventListener("input", () => {
+          window.appState.fundMemberSearchQuery = fSearch.value;
+          renderFundsMembersSection(contentArea);
+        });
+      }
+
+      const fSel = document.getElementById("fundMemberSel");
+      if (fSel) {
+        fSel.addEventListener("change", () => {
+          window.appState.selectedFundMemberPhone = fSel.value;
+          renderFundsMembersSection(contentArea);
+        });
+      }
+
+      const addSelBtn = document.getElementById("addFundForSelectedBtn");
+      if (addSelBtn) {
+        addSelBtn.addEventListener("click", () => window.openMemberFundAddWindow());
+      }
+
+      contentArea.querySelectorAll("[data-edit-fund]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = allFunds.find((x) => x.id === btn.dataset.editFund);
+          if (!item) return;
+          window.appState.editReturnScrollY = window.scrollY || 0;
+          window.appState.editContext = { type: "fund", item };
+          window.appState.editWindowOpen = true;
+          syncAddWindowVisibility("funds_members");
+        });
+      });
+
+      contentArea.querySelectorAll("[data-del-fund]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const fid = btn.dataset.delFund;
+          window.showInlineConfirm(btn.parentElement, window.t("confirmDelete"), async () => {
+            await deleteDoc(doc(db, FUNDS_COL, fid));
+            invalidateSectionCache("funds_");
+            window.showAdminMsg(window.t("deletedMsg"), "success");
+            renderFundsMembersSection(contentArea);
+          });
+        });
+      });
+
+      contentArea.querySelectorAll("[data-open-member-funds]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.appState.selectedFundMemberPhone = btn.dataset.openMemberFunds;
+          window.appState.activeFundsMembersTab = "funds_details";
+          renderFundsMembersSection(contentArea);
+        });
+      });
+
+      contentArea.querySelectorAll("[data-remove-member]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mid = btn.dataset.removeMember;
+          const mName = btn.dataset.removeName;
+          window.showInlineConfirm(btn.parentElement, window.t("confirmRemoveMember", { name: mName }), async () => {
+            await deleteDoc(doc(db, USERS_COL, mid));
+            invalidateSectionCache("users_all");
+            window.showAdminMsg(window.t("memberRemovedMsg"), "success");
+            renderFundsMembersSection(contentArea);
+          });
+        });
+      });
+
+      const dSearch = document.getElementById("dirSearchInp");
+      if (dSearch) {
+        dSearch.addEventListener("input", () => {
+          window.appState.memberDirectorySearchQuery = dSearch.value;
+          renderFundsMembersSection(contentArea);
+        });
+      }
+    }
+
+    async function renderMemberFundsSection(contentArea, phone) {
+      const funds = await fetchFundsSafe(phone);
+      const total = funds.reduce((s, r) => s + Number(r.amount || 0), 0);
+      contentArea.innerHTML = `
+        <div class="member-total-banner">
+          <span>${window.t("fundsTitle", { total: total.toLocaleString() })}</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>${window.t("colDate")}</th>
+                <th>${window.t("colPurpose")}</th>
+                <th>${window.t("colAmount")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${funds.length ? funds.map((f) => `
+                <tr>
+                  <td>${window.formatDDMMYYYY(f.date)}</td>
+                  <td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td>
+                  <td dir="ltr">${Number(f.amount || 0).toLocaleString()}</td>
+                </tr>
+              `).join("") : `<tr><td colspan="3">${window.t("noFunds")}</td></tr>`}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    async function renderAccountsLedgerSection(contentArea) {
+      const entries = await fetchLedgerSafe();
+      const totalIncAll = entries.filter((e) => e.type === "income").reduce((s, e) => s + Number(e.amount || 0), 0);
+      const totalExpAll = entries.filter((e) => e.type === "expense").reduce((s, e) => s + Number(e.amount || 0), 0);
+      const netBalance = totalIncAll - totalExpAll;
+      const selYr = window.appState.ledgerYear || "__ALL__";
+      const viewTab = window.appState.ledgerViewTab || "both_separate";
+
+      const filtered = selYr === "__ALL__" ? entries : entries.filter((e) => String(e.year) === String(selYr));
+      const incList = filtered.filter((e) => e.type === "income");
+      const expList = filtered.filter((e) => e.type === "expense");
+      const incSum = incList.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const expSum = expList.reduce((s, e) => s + Number(e.amount || 0), 0);
+
+      contentArea.innerHTML = `
+        <div class="ledger-balance-card ${netBalance < 0 ? "negative" : ""}">
+          <div class="ledger-balance-title">${window.t("currentBalanceLabel")}</div>
+          <div class="ledger-balance-amount">Rs. ${netBalance.toLocaleString()}</div>
+          <div class="ledger-summary-pills">
+            <span class="ledger-pill-in">${window.t("totalIncomeLabel")}: Rs. ${totalIncAll.toLocaleString()}</span>
+            <span class="ledger-pill-out">${window.t("totalExpenseLabel")}: Rs. ${totalExpAll.toLocaleString()}</span>
+          </div>
+        </div>
+        <div class="ledger-toolbar">
+          <div class="ledger-year-wrap">
+            <label for="ledgerYearSel">${window.t("selectLedgerYear")}</label>
+            <select id="ledgerYearSel">
+              <option value="__ALL__" ${selYr === "__ALL__" ? "selected" : ""}>${window.t("allYearsOption")}</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="ledgerAddIncBtn" class="btn btn-sm btn-approve">${window.t("addIncomeEntryBtn")}</button>
+            <button type="button" id="ledgerAddExpBtn" class="btn btn-sm btn-danger">${window.t("addExpenseEntryBtn")}</button>
+          </div>
+        </div>
+        <div class="ledger-view-tabs">
+          <button type="button" class="ledger-view-btn ${viewTab === "both_separate" ? "active" : ""}" data-lview="both_separate">${window.t("incomeHeaderCol")} & ${window.t("expenseHeaderCol")}</button>
+          <button type="button" class="ledger-view-btn ${viewTab === "income_only" ? "active" : ""}" data-lview="income_only">${window.t("tabIncomeOnlyTable")}</button>
+          <button type="button" class="ledger-view-btn ${viewTab === "expense_only" ? "active" : ""}" data-lview="expense_only">${window.t("tabClassicExpenseSheet")}</button>
+        </div>
+        <div id="ledgerTablesHost"></div>`;
+
+      const yrSel = document.getElementById("ledgerYearSel");
+      if (yrSel) {
+        yrSel.value = selYr;
+        window.attachYearRangeScrollHelper(yrSel);
+        yrSel.addEventListener("change", () => {
+          window.appState.ledgerYear = yrSel.value;
+          if (/^\d{4}$/.test(yrSel.value)) window.setStickyEntryYear(yrSel.value);
+          renderAccountsLedgerSection(contentArea);
+        });
+      }
+
+      contentArea.querySelectorAll("[data-lview]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.appState.ledgerViewTab = btn.dataset.lview;
+          renderAccountsLedgerSection(contentArea);
+        });
+      });
+
+      const openLedgerForm = (entryType) => {
+        const targetYr = /^\d{4}$/.test(selYr) ? selYr : window.getStickyEntryYear();
+        const nowP = parseDateParts(todayISO()) || { dd: "01", mm: "01" };
+        const maxD = daysInMonth(Number(targetYr), Number(nowP.mm));
+        const defDate = `${targetYr}-${nowP.mm}-${String(Math.min(Number(nowP.dd), maxD)).padStart(2, "0")}`;
+        window.appState.editReturnScrollY = window.scrollY || 0;
+        window.appState.editContext = { type: "ledger_add", entryType, defaultDate: defDate, defaultYear: targetYr };
+        window.appState.editWindowOpen = true;
+        syncAddWindowVisibility("accounts_ledger");
+      };
+
+      document.getElementById("ledgerAddIncBtn").addEventListener("click", () => openLedgerForm("income"));
+      document.getElementById("ledgerAddExpBtn").addEventListener("click", () => openLedgerForm("expense"));
+
+      const host = document.getElementById("ledgerTablesHost");
+      const makeSingleTable = (titleText, rows, totalLabel, totalVal, isExp) => `
+        <div class="classic-exp-sheet">
+          <div class="classic-exp-banner">${titleText}</div>
+          <div class="table-wrap">
+            <table class="classic-exp-table">
+              <thead>
+                <tr>
+                  <th>${window.t("colShortDate")}</th>
+                  <th>${isExp ? window.t("colExpDetail") : window.t("colIncDetail")}</th>
+                  <th>${window.t("colAmountShort")}</th>
+                  <th>${window.t("colActions")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map((r) => `
+                  <tr>
+                    <td>${window.formatDDMMYYYY(r.date)}</td>
+                    <td dir="auto">${r.detail || "-"}</td>
+                    <td dir="ltr">${Number(r.amount || 0).toLocaleString()}</td>
+                    <td>
+                      <button type="button" class="cell-edit-btn" data-led-edit="${r.id}">${window.t("editBtn")}</button>
+                      <button type="button" class="cell-del-btn" data-led-del="${r.id}">${window.t("deleteBtn")}</button>
+                    </td>
+                  </tr>
+                `).join("") : `<tr><td colspan="4">${window.t("noLedgerEntries")}</td></tr>`}
+                <tr class="total-row">
+                  <td colspan="2">${totalLabel}</td>
+                  <td colspan="2" dir="ltr">Rs. ${totalVal.toLocaleString()}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+
+      const yrLabel = selYr === "__ALL__" ? window.t("allYearsOption") : selYr;
+      if (viewTab === "income_only") {
+        host.innerHTML = makeSingleTable(window.t("yearIncomeHeading", { year: yrLabel }), incList, window.t("totalIncSheetLabel"), incSum, false);
+      } else if (viewTab === "expense_only") {
+        host.innerHTML = makeSingleTable(window.t("yearSheetHeading", { year: yrLabel }), expList, window.t("totalExpSheetLabel"), expSum, true);
+      } else {
+        host.innerHTML = `
+          <div class="classic-exp-cols-grid">
+            <div class="classic-exp-half">${makeSingleTable(window.t("incomeHeaderCol"), incList, window.t("totalIncSheetLabel"), incSum, false)}</div>
+            <div class="classic-exp-half">${makeSingleTable(window.t("expenseHeaderCol"), expList, window.t("totalExpSheetLabel"), expSum, true)}</div>
+          </div>`;
+      }
+
+      host.querySelectorAll("[data-led-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = entries.find((x) => x.id === btn.dataset.ledEdit);
+          if (!item) return;
+          window.appState.editReturnScrollY = window.scrollY || 0;
+          window.appState.editContext = { type: "ledger", item };
+          window.appState.editWindowOpen = true;
+          syncAddWindowVisibility("accounts_ledger");
+        });
+      });
+
+      host.querySelectorAll("[data-led-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lid = btn.dataset.ledDel;
+          window.showInlineConfirm(btn.parentElement, window.t("confirmDelete"), async () => {
+            await deleteDoc(doc(db, LEDGER_COL, lid));
+            invalidateSectionCache("ledger_all");
+            window.showAdminMsg(window.t("deletedMsg"), "success");
+            renderAccountsLedgerSection(contentArea);
+          });
+        });
+      });
+    }
+
+    async function renderMediaSection(contentArea, category, titleKey) {
+      const items = await fetchMediaSafe(category);
+      const isAdmin = window.isAdminUser();
+      const isVideo = category === "videos";
+      const emptyText = isVideo ? window.t("noFolders", { title: window.t(titleKey) }) : window.t("noImages", { title: window.t(titleKey) });
+
+      if (!items.length) {
+        contentArea.innerHTML = `<div class="item-box">${emptyText}</div>`;
         return;
       }
-      try {
-        const snap = await getDocs(query(collection(db, "users"), where("phone", "==", saved.phone)));
-        const matched = snap.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .find((acc) => acc.role === saved.role && (acc.role === "public" || acc.status === "active"));
-        if (matched) {
-          window.appState.currentUser = matched;
-          window.saveUserSession(matched);
-          window.openPortal({ preserveSection: false });
+
+      contentArea.innerHTML = items.map((item) => {
+        const directUrl = window.toDirectImageUrl(item.src);
+        const safeHref = window.isSafeExternalUrl(item.src) ? item.src : "#";
+        let mediaBody = "";
+        if (isVideo) {
+          mediaBody = `<div style="margin-top:6px;"><a class="btn btn-sm btn-edit" href="${safeHref}" target="_blank" rel="noopener noreferrer">${window.t("openVideo")}</a></div>`;
         } else {
-          window.saveUserSession(null);
+          mediaBody = `
+            <img class="content-img" src="${directUrl}" alt="${(item.title || "").replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />
+            <div class="img-fallback" style="display:none;">
+              <div>${window.t("imgNotDirect")}</div>
+              ${window.isSafeExternalUrl(item.src) ? `<a class="btn btn-sm btn-secondary" style="margin-top:6px;" href="${safeHref}" target="_blank" rel="noopener noreferrer">${window.t("openLink")}</a>` : ""}
+            </div>`;
         }
-      } catch (e) {}
-    })();
+        return `
+          <div class="record-card">
+            <div class="record-card-top">
+              <span class="date-badge">${window.formatDDMMYYYY(item.date)}</span>
+              ${isAdmin ? `
+                <div class="card-action-btns">
+                  <button type="button" class="btn btn-sm btn-edit" data-edit-media="${item.id}">${window.t("editBtn")}</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-del-media="${item.id}">${window.t("deleteBtn")}</button>
+                </div>` : ""}
+            </div>
+            <div class="record-title" dir="auto">${item.title || ""}</div>
+            ${mediaBody}
+          </div>`;
+      }).join("");
+
+      bindImagePreviewEvents(contentArea);
+
+      if (isAdmin) {
+        contentArea.querySelectorAll("[data-edit-media]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = items.find((x) => x.id === btn.dataset.editMedia);
+            if (!item) return;
+            window.appState.editReturnScrollY = window.scrollY || 0;
+            window.appState.editContext = { type: "media", item, isVideo, colName: MEDIA_COL };
+            window.appState.editWindowOpen = true;
+            syncAddWindowVisibility(category);
+          });
+        });
+
+        contentArea.querySelectorAll("[data-del-media]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const mid = btn.dataset.delMedia;
+            window.showInlineConfirm(btn.parentElement, window.t("confirmDelete"), async () => {
+              await deleteDoc(doc(db, MEDIA_COL, mid));
+              invalidateSectionCache(`media_${category}`);
+              window.showAdminMsg(window.t("deletedMsg"), "success");
+              renderMediaSection(contentArea, category, titleKey);
+            });
+          });
+        });
+      }
+    }
+
+    async function renderApprovalsSection(contentArea) {
+      const users = await fetchAllUsersSafe();
+      const pending = users.filter((u) => u.status === "pending");
+      if (!pending.length) {
+        contentArea.innerHTML = `<div class="item-box">${window.t("noPending")}</div>`;
+        return;
+      }
+      contentArea.innerHTML = pending.map((p) => `
+        <div class="item-box">
+          <div class="item-top">
+            <strong>${p.name}</strong>
+            <span class="folder-tag">${roleLabelMap(p.role)}</span>
+          </div>
+          <div style="font-size:13px;" dir="ltr">${p.phone}</div>
+          <div class="req-actions">
+            <button type="button" class="btn btn-sm btn-approve" data-app-id="${p.id}">${window.t("approveBtn")}</button>
+            <button type="button" class="btn btn-sm btn-reject" data-rej-id="${p.id}">${window.t("rejectBtn")}</button>
+          </div>
+        </div>
+      `).join("");
+
+      contentArea.querySelectorAll("[data-app-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateDoc(doc(db, USERS_COL, btn.dataset.appId), { status: "active" });
+          invalidateSectionCache("users_all");
+          renderApprovalsSection(contentArea);
+        });
+      });
+
+      contentArea.querySelectorAll("[data-rej-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateDoc(doc(db, USERS_COL, btn.dataset.rejId), { status: "rejected" });
+          invalidateSectionCache("users_all");
+          renderApprovalsSection(contentArea);
+        });
+      });
+    }
+
+    async function renderComplaintsSection(contentArea) {
+      const u = window.appState.currentUser;
+      const isAdmin = u.role === "admin";
+      const allComplaints = await fetchComplaintsSafe();
+      const visibleList = isAdmin ? allComplaints : allComplaints.filter((c) => c.userPhone === u.phone);
+
+      let html = "";
+      if (!isAdmin) {
+        html += `
+          <div class="entry-box">
+            <h4>${window.t("complaintSectionTitle")}</h4>
+            <div class="field">
+              <label for="compSubject">${window.t("lblComplaintSubject")}</label>
+              <input id="compSubject" type="text" placeholder="${window.t("lblComplaintSubject")}" />
+            </div>
+            <div class="field">
+              <label for="compBody">${window.t("lblComplaintMsg")}</label>
+              <textarea id="compBody" rows="3" placeholder="${window.t("lblComplaintMsg")}"></textarea>
+            </div>
+            <button type="button" id="submitCompBtn" class="btn btn-primary">${window.t("submitComplaintBtn")}</button>
+          </div>`;
+      }
+
+      html += `<h4>${isAdmin ? window.t("allComplaintsTitle") : window.t("myComplaintsTitle")}</h4>`;
+      if (!visibleList.length) {
+        html += `<div class="item-box">${window.t("noComplaints")}</div>`;
+      } else {
+        html += visibleList.map((c) => `
+          <div class="item-box">
+            <div class="item-top">
+              <strong>${c.subject || ""}</strong>
+              <span style="font-size:12px; color:#475569;">${c.userName || c.userPhone || ""}</span>
+            </div>
+            <div style="font-size:13.5px; margin-bottom:6px;" dir="auto">${c.message || ""}</div>
+            ${c.adminReply ? `<div class="reply-box"><strong>${window.t("lblAdminReply")}:</strong> <span dir="auto">${c.adminReply}</span></div>` : `<div style="font-size:12px; color:#64748b;">${window.t("awaitingReply")}</div>`}
+            ${isAdmin ? `
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm btn-edit" data-reply-comp="${c.id}">${window.t("editBtn")} ${window.t("lblAdminReply")}</button>
+              </div>` : ""}
+          </div>
+        `).join("");
+      }
+
+      contentArea.innerHTML = html;
+
+      const subBtn = document.getElementById("submitCompBtn");
+      if (subBtn) {
+        subBtn.addEventListener("click", async () => {
+          const subject = document.getElementById("compSubject").value.trim();
+          const message = document.getElementById("compBody").value.trim();
+          if (!subject || !message) return;
+          subBtn.disabled = true;
+          await addDoc(collection(db, COMPLAINTS_COL), {
+            userPhone: u.phone, userName: u.name, subject, message, adminReply: "", createdAt: serverTimestamp()
+          });
+          invalidateSectionCache("complaints_all");
+          window.showAdminMsg(window.t("complaintSubmittedMsg"), "success");
+          renderComplaintsSection(contentArea);
+        });
+      }
+
+      contentArea.querySelectorAll("[data-reply-comp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = allComplaints.find((x) => x.id === btn.dataset.replyComp);
+          if (!item) return;
+          window.appState.editReturnScrollY = window.scrollY || 0;
+          window.appState.editContext = { type: "complaint_reply", item };
+          window.appState.editWindowOpen = true;
+          syncAddWindowVisibility("complaints");
+        });
+      });
+    }
+
+    async function renderProfileSection(contentArea) {
+      const u = window.appState.currentUser;
+      const isAdmin = u.role === "admin";
+      contentArea.innerHTML = `
+        <div class="entry-box">
+          <h4>${window.t("profilePhotoTitle")}</h4>
+          <div class="field">
+            <label for="profPhotoInput">${window.t("lblProfilePhoto")}</label>
+            <input id="profPhotoInput" type="file" accept="image/*" />
+            <div id="profCropEditor"></div>
+          </div>
+          <button type="button" id="saveProfPhotoBtn" class="btn btn-primary">${window.t("savePhotoBtn")}</button>
+        </div>
+        <div class="entry-box">
+          <h4>${window.t("changePassTitle")}</h4>
+          <div class="field">
+            <label for="curPassInp">${window.t("lblCurrentPass")}</label>
+            <input id="curPassInp" type="password" />
+          </div>
+          <div class="field">
+            <label for="newPassInp">${window.t("lblNewPass")}</label>
+            <input id="newPassInp" type="password" />
+          </div>
+          <div class="field">
+            <label for="confPassInp">${window.t("lblConfirmPass")}</label>
+            <input id="confPassInp" type="password" />
+          </div>
+          <button type="button" id="saveNewPassBtn" class="btn btn-primary">${window.t("changePassBtn")}</button>
+        </div>`;
+
+      const profCrop = createAvatarCropController("profCropEditor", "profPhotoInput");
+      document.getElementById("saveProfPhotoBtn").addEventListener("click", async () => {
+        if (!profCrop.hasImage()) return;
+        const cropped = profCrop.exportCroppedDataUrl(360, 0.78);
+        if (isAdmin) {
+          setCachedAdminPhoto(cropped);
+          if (db) await setDoc(doc(db, USERS_COL, "built_in_admin"), { photoUrl: cropped }, { merge: true });
+          u.photoUrl = cropped;
+        } else if (db && u.id) {
+          await updateDoc(doc(db, USERS_COL, u.id), { photoUrl: cropped });
+          invalidateSectionCache("users_all");
+          u.photoUrl = cropped;
+        }
+        window.saveUserSession(u);
+        window.updatePortalHeader();
+        profCrop.reset();
+        window.showAdminMsg(window.t("photoSavedMsg"), "success");
+      });
+
+      document.getElementById("saveNewPassBtn").addEventListener("click", async () => {
+        const curP = document.getElementById("curPassInp").value;
+        const newP = document.getElementById("newPassInp").value;
+        const confP = document.getElementById("confPassInp").value;
+        const expectedCur = isAdmin ? getAdminPassword() : u.password;
+        if (curP !== expectedCur) return window.showAdminMsg(window.t("wrongCurrentPass"), "error");
+        if (newP.length < 6) return window.showAdminMsg(window.t("lblNewPass"), "error");
+        if (newP !== confP) return window.showAdminMsg(window.t("passMismatch"), "error");
+        if (isAdmin) {
+          setAdminPasswordOverride(newP);
+          if (db) await setDoc(doc(db, USERS_COL, "built_in_admin"), { password: newP }, { merge: true });
+        } else if (db && u.id) {
+          await updateDoc(doc(db, USERS_COL, u.id), { password: newP });
+          invalidateSectionCache("users_all");
+          u.password = newP;
+        }
+        document.getElementById("curPassInp").value = "";
+        document.getElementById("newPassInp").value = "";
+        document.getElementById("confPassInp").value = "";
+        window.showAdminMsg(window.t("passChangedMsg"), "success");
+      });
+    }
+
+    window.appState.handlers.selectSection = async (sectionKey, { silent = false } = {}) => {
+      const u = window.appState.currentUser;
+      const contentArea = document.getElementById("contentArea");
+      if (!u || !contentArea) return;
+      if (!silent) contentArea.innerHTML = `<div class="item-box">${window.t("loading")}</div>`;
+
+      try {
+        if (sectionKey === "funds_members" && u.role === "admin") {
+          await renderFundsMembersSection(contentArea);
+        } else if (sectionKey === "funds") {
+          await renderMemberFundsSection(contentArea, u.phone);
+        } else if (sectionKey === "accounts_ledger" && u.role === "admin") {
+          await renderAccountsLedgerSection(contentArea);
+        } else if (sectionKey === "expenses") {
+          await renderMediaSection(contentArea, "expenses", "expensesTitle");
+        } else if (sectionKey === "langar") {
+          await renderMediaSection(contentArea, "langar", "langarTitle");
+        } else if (sectionKey === "photos") {
+          await renderMediaSection(contentArea, "photos", "photosTitle");
+        } else if (sectionKey === "videos") {
+          await renderMediaSection(contentArea, "videos", "videosTitle");
+        } else if (sectionKey === "mahafil") {
+          await renderMediaSection(contentArea, "mahafil", "mahafilTitle");
+        } else if (sectionKey === "information") {
+          await renderMediaSection(contentArea, "information", "informationTitle");
+        } else if (sectionKey === "approvals" && u.role === "admin") {
+          await renderApprovalsSection(contentArea);
+        } else if (sectionKey === "complaints") {
+          await renderComplaintsSection(contentArea);
+        } else if (sectionKey === "profile") {
+          await renderProfileSection(contentArea);
+        }
+      } catch (err) {
+        if (!silent) contentArea.innerHTML = `<div class="item-box">${err.message || "Error loading section"}</div>`;
+      }
+    };
+
+    const saved = window.loadSavedSession();
+    if (saved) {
+      window.appState.currentUser = saved;
+      window.openPortal({ preserveSection: false });
+      if (saved.role === "admin" && window.appState.handlers.syncAdminProfile) {
+        window.appState.handlers.syncAdminProfile();
+      }
+    }
   </script>
 </body>
 </html>

@@ -1318,6 +1318,135 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
   </style>
 
+<style id="milad-main-menu-buttons-polish">
+    /* Main interface menu buttons: uniform size, clean text wrapping (no mid-word breaks), and attractive design */
+    #roleMenu.menu-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-auto-rows: 1fr !important;
+      gap: 12px !important;
+      margin: 14px 0 10px !important;
+      align-items: stretch !important;
+    }
+
+    #roleMenu .menu-btn {
+      position: relative !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 82px !important;
+      padding: 13px 14px !important;
+      background: linear-gradient(155deg, #ffffff 0%, #fbf7ec 55%, #f4efe0 100%) !important;
+      border: 1.5px solid #d6b66d !important;
+      border-bottom: 3.5px solid #c29b48 !important;
+      border-radius: 18px !important;
+      color: #0e3825 !important;
+      font-size: 14.5px !important;
+      font-weight: 800 !important;
+      line-height: 1.38 !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      text-align: start !important;
+      gap: 11px !important;
+      box-shadow: 0 5px 14px rgba(11, 52, 40, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease !important;
+    }
+
+    #roleMenu .menu-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1 !important;
+      justify-content: center !important;
+      min-height: 82px !important;
+    }
+
+    #roleMenu .menu-btn .menu-icon-badge {
+      width: 42px !important;
+      height: 42px !important;
+      min-width: 42px !important;
+      max-width: 42px !important;
+      border-radius: 13px !important;
+      background: linear-gradient(145deg, #145e3c 0%, #0b3824 100%) !important;
+      border: 1px solid #e2c47e !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      color: #fff6de !important;
+      flex-shrink: 0 !important;
+      box-shadow: 0 3px 8px rgba(11, 56, 36, 0.18) !important;
+    }
+
+    #roleMenu .menu-btn .menu-icon-badge svg {
+      width: 20px !important;
+      height: 20px !important;
+      stroke-width: 2.2 !important;
+    }
+
+    #roleMenu .menu-btn .menu-label-text {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      font-weight: 800 !important;
+      color: #0e3825 !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      hyphens: none !important;
+    }
+
+    #roleMenu .menu-btn:hover {
+      background: linear-gradient(155deg, #fffdf7 0%, #f5edd6 100%) !important;
+      border-color: #c59b43 !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 18px rgba(11, 52, 40, 0.12) !important;
+    }
+
+    #roleMenu .menu-btn:active {
+      transform: translateY(0) scale(0.99) !important;
+    }
+
+    #roleMenu .menu-btn.active {
+      background: linear-gradient(140deg, #156641 0%, #09301f 100%) !important;
+      border-color: #e4c57d !important;
+      border-bottom-color: #e4c57d !important;
+      color: #fffaf0 !important;
+      box-shadow: 0 8px 20px rgba(9, 48, 31, 0.24) !important;
+    }
+
+    #roleMenu .menu-btn.active .menu-label-text {
+      color: #fffaf0 !important;
+    }
+
+    #roleMenu .menu-btn.active .menu-icon-badge {
+      background: rgba(255, 248, 224, 0.18) !important;
+      border-color: #e4c57d !important;
+      color: #ffe9b3 !important;
+    }
+
+    #roleMenu .menu-btn.has-alert:not(.active) {
+      background: linear-gradient(155deg, #fff9f7 0%, #ffece6 100%) !important;
+      border-color: #e07a67 !important;
+      border-bottom-color: #c84b36 !important;
+    }
+
+    @media (max-width: 480px) {
+      #roleMenu.menu-grid {
+        gap: 10px !important;
+      }
+      #roleMenu .menu-btn,
+      #roleMenu .menu-btn:last-child:nth-child(odd) {
+        min-height: 76px !important;
+        padding: 11px 11px !important;
+        gap: 9px !important;
+        font-size: 13.5px !important;
+        border-radius: 16px !important;
+      }
+      #roleMenu .menu-btn .menu-icon-badge {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        border-radius: 11px !important;
+      }
+    }
+  </style>
 </head>
 <body class="no-select">
   <div id="splashScreen" class="splash-screen" dir="rtl">

@@ -4411,12 +4411,63 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         if (activeTab === "income_only") content = tableForPdf(l === "en" ? "Income Table" : "آمدن کا ٹیبل", incomeItems, window.t("totalIncSheetLabel"), totalIncome);
         else if (activeTab === "classic_exp") content = tableForPdf(l === "en" ? "Expense Table" : "اخراجات کا ٹیبل", expenseItems, window.t("totalExpSheetLabel"), totalExpense);
         else content = tableForPdf(l === "en" ? "Income Table" : "آمدن کا ٹیبل", incomeItems, window.t("totalIncSheetLabel"), totalIncome) + tableForPdf(l === "en" ? "Expense Table" : "اخراجات کا ٹیبل", expenseItems, window.t("totalExpSheetLabel"), totalExpense);
-        const popup = window.open("", "_blank");
-        if (!popup) return window.showAdminMsg(l === "en" ? "Allow pop-ups to save the PDF." : "PDF محفوظ کرنے کے لیے براؤزر میں پاپ اَپ کی اجازت دیں۔", "error");
         const pageTitle = l === "en" ? `Income and Expense ${scopeLabel}` : `آمدن و اخراجات ${scopeLabel}`;
-        popup.document.open();
-        popup.document.write(`<!doctype html><html lang="${l}" dir="${l === "en" ? "ltr" : "rtl"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(pageTitle)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style> @page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font-family:${l === "en" ? "Poppins,Arial" : "'Noto Nastaliq Urdu',Arial"};color:#111827;margin:0;font-size:12px}header{text-align:center;border-bottom:2px solid #166534;padding:0 0 10px;margin-bottom:14px}h1{font-size:20px;color:#14532d;margin:0 0 5px}h2{font-size:16px;color:#14532d;margin:0 0 8px} .summary{display:flex;justify-content:space-between;gap:12px;margin:10px 0 16px;font-weight:bold}section{margin:0 0 18px;page-break-inside:avoid}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #64748b;padding:7px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}th{background:#dcfce7;color:#14532d;font-weight:bold}td:nth-child(2){text-align:start}.amount{direction:ltr;white-space:nowrap}.total{background:#f1f5f9;font-weight:bold}.empty{padding:14px;color:#64748b}.actions{display:flex;justify-content:center;margin:12px 0}.actions button{padding:8px 16px;background:#15803d;color:white;border:0;border-radius:6px;font-weight:bold}.top-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin-bottom:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px}.top-nav button{padding:7px 14px;border:0;border-radius:6px;font-weight:bold;cursor:pointer;font-family:inherit;font-size:13px}.btn-back{background:#dc2626;color:#fff}.btn-print{background:#15803d;color:#fff}@media print{.actions,.top-nav{display:none !important}section{break-inside:avoid}}</style></head><body><div class="top-nav"><button type="button" class="btn-back" onclick="window.close();if(!window.closed)history.back();">${l === "en" ? "← Back / Close" : "← واپس جائیں"}</button><button type="button" class="btn-print" onclick="window.print()">${l === "en" ? "Print / Save as PDF" : "پرنٹ کریں / PDF محفوظ کریں"}</button></div><header><h1>${escapeHtml(l === "en" ? "Milad Organization Dhok Maken" : "میلاد کمیٹی ڈھوک میکن")}</h1><div>${escapeHtml(pageTitle)}</div></header><div class="summary"><span>${escapeHtml(window.t("currentBalanceLabel"))}: ${escapeHtml(formatAmountComma(currentBalance))}</span><span>${escapeHtml(window.t("totalIncomeLabel"))}: ${escapeHtml(formatAmountComma(totalIncome))}</span><span>${escapeHtml(window.t("totalExpenseLabel"))}: ${escapeHtml(formatAmountComma(totalExpense))}</span></div>${content}<div class="actions"><button type="button" onclick="window.close();if(!window.closed)history.back();" style="background:#dc2626;margin-inline-end:8px;">${l === "en" ? "← Back / Close" : "← واپس جائیں"}</button><button type="button" onclick="window.print()">${l === "en" ? "Print / Save as PDF" : "پرنٹ کریں / PDF محفوظ کریں"}</button></div><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));<\/script></body></html>`);
-        popup.document.close();
+        const prevOverlay = document.getElementById("ledgerPdfPrintOverlay");
+        if (prevOverlay) prevOverlay.remove();
+        const overlay = document.createElement("div");
+        overlay.id = "ledgerPdfPrintOverlay";
+        overlay.dir = l === "en" ? "ltr" : "rtl";
+        overlay.style.cssText = "position:fixed;inset:0;z-index:999999;background:#fff;overflow-y:auto;padding:12px;color:#111827;font-size:12px;font-family:" + (l === "en" ? "Poppins,Arial,sans-serif" : "'Noto Nastaliq Urdu',Arial,sans-serif") + ";";
+        overlay.innerHTML = `<style>
+          @page{size:A4 portrait;margin:12mm}
+          #ledgerPdfPrintOverlay *{box-sizing:border-box}
+          #ledgerPdfPrintOverlay header{text-align:center;border-bottom:2px solid #166534;padding:0 0 10px;margin-bottom:14px}
+          #ledgerPdfPrintOverlay h1{font-size:20px;color:#14532d;margin:0 0 5px}
+          #ledgerPdfPrintOverlay h2{font-size:16px;color:#14532d;margin:0 0 8px}
+          #ledgerPdfPrintOverlay .summary{display:flex;justify-content:space-between;gap:12px;margin:10px 0 16px;font-weight:bold}
+          #ledgerPdfPrintOverlay section{margin:0 0 18px;page-break-inside:avoid}
+          #ledgerPdfPrintOverlay table{width:100%;border-collapse:collapse;table-layout:fixed}
+          #ledgerPdfPrintOverlay th,#ledgerPdfPrintOverlay td{border:1px solid #64748b;padding:7px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+          #ledgerPdfPrintOverlay th{background:#dcfce7;color:#14532d;font-weight:bold}
+          #ledgerPdfPrintOverlay td:nth-child(2){text-align:start}
+          #ledgerPdfPrintOverlay .amount{direction:ltr;white-space:nowrap}
+          #ledgerPdfPrintOverlay .total{background:#f1f5f9;font-weight:bold}
+          #ledgerPdfPrintOverlay .empty{padding:14px;color:#64748b}
+          #ledgerPdfPrintOverlay .actions{display:flex;justify-content:center;gap:8px;margin:14px 0}
+          #ledgerPdfPrintOverlay .actions button,#ledgerPdfPrintOverlay .top-nav button{padding:8px 15px;border:0;border-radius:6px;font-weight:bold;cursor:pointer;font-family:inherit;font-size:13px;color:#fff}
+          #ledgerPdfPrintOverlay .btn-back{background:#dc2626}
+          #ledgerPdfPrintOverlay .btn-print{background:#15803d}
+          #ledgerPdfPrintOverlay .top-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin-bottom:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;position:sticky;top:0;z-index:2}
+          @media print{
+            body > *:not(#ledgerPdfPrintOverlay){display:none !important}
+            #ledgerPdfPrintOverlay{position:static !important;inset:auto !important;overflow:visible !important;padding:0 !important}
+            #ledgerPdfPrintOverlay .actions,#ledgerPdfPrintOverlay .top-nav{display:none !important}
+            #ledgerPdfPrintOverlay section{break-inside:avoid}
+          }
+        </style>
+        <div class="top-nav">
+          <button type="button" class="btn-back" id="closeLedgerPdfTopBtn">${l === "en" ? "← Back / Close" : "← واپس جائیں"}</button>
+          <button type="button" class="btn-print" id="printLedgerPdfTopBtn">${l === "en" ? "Print / Save as PDF" : "پرنٹ کریں / PDF محفوظ کریں"}</button>
+        </div>
+        <header><h1>${escapeHtml(l === "en" ? "Milad Organization Dhok Maken" : "میلاد کمیٹی ڈھوک میکن")}</h1><div>${escapeHtml(pageTitle)}</div></header>
+        <div class="summary"><span>${escapeHtml(window.t("currentBalanceLabel"))}: ${escapeHtml(formatAmountComma(currentBalance))}</span><span>${escapeHtml(window.t("totalIncomeLabel"))}: ${escapeHtml(formatAmountComma(totalIncome))}</span><span>${escapeHtml(window.t("totalExpenseLabel"))}: ${escapeHtml(formatAmountComma(totalExpense))}</span></div>
+        ${content}
+        <div class="actions">
+          <button type="button" class="btn-back" id="closeLedgerPdfBottomBtn">${l === "en" ? "← Back / Close" : "← واپس جائیں"}</button>
+          <button type="button" class="btn-print" id="printLedgerPdfBottomBtn">${l === "en" ? "Print / Save as PDF" : "پرنٹ کریں / PDF محفوظ کریں"}</button>
+        </div>`;
+        const prevBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        const closeOverlay = () => {
+          document.body.style.overflow = prevBodyOverflow;
+          overlay.remove();
+        };
+        document.body.appendChild(overlay);
+        overlay.querySelector("#closeLedgerPdfTopBtn").addEventListener("click", closeOverlay);
+        overlay.querySelector("#closeLedgerPdfBottomBtn").addEventListener("click", closeOverlay);
+        overlay.querySelector("#printLedgerPdfTopBtn").addEventListener("click", () => window.print());
+        overlay.querySelector("#printLedgerPdfBottomBtn").addEventListener("click", () => window.print());
+        setTimeout(() => window.print(), 350);
       });
       if (silent && prevScrollY > 0) requestAnimationFrame(() => window.scrollTo({ top: prevScrollY, behavior: "instant" }));
     }

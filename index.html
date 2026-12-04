@@ -1227,6 +1227,57 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
   </style>
 
+
+  <style id="milad-shrines-banner-v5">
+    .brand-hero {
+      position: relative !important;
+      overflow: hidden !important;
+      background: linear-gradient(135deg, #062519 0%, #0e442e 48%, #166343 82%, #0d3d29 100%) !important;
+      border: 1.5px solid #e3c47e !important;
+      border-bottom: 4px solid #d4af5a !important;
+      border-radius: 22px !important;
+      padding: 18px 14px 20px !important;
+      margin-bottom: 14px !important;
+      min-height: 112px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-shadow: 0 12px 26px rgba(7, 41, 28, 0.25), inset 0 1px 0 rgba(255, 248, 224, 0.45) !important;
+    }
+    .brand-hero::before, .brand-hero::after {
+      display: none !important;
+      content: none !important;
+    }
+    .brand-hero-bg-art {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      pointer-events: none !important;
+      z-index: 1 !important;
+      display: block !important;
+    }
+    .brand-hero-vignette {
+      position: absolute !important;
+      inset: 0 !important;
+      background: radial-gradient(ellipse at center, rgba(6, 37, 25, 0.56) 0%, rgba(6, 37, 25, 0.24) 62%, rgba(6, 37, 25, 0.42) 100%) !important;
+      pointer-events: none !important;
+      z-index: 2 !important;
+    }
+    .brand-hero h2 {
+      position: relative !important;
+      z-index: 3 !important;
+      color: #fffdf5 !important;
+      font-size: clamp(18.5px, 4.4vw, 24px) !important;
+      font-weight: 900 !important;
+      line-height: 1.48 !important;
+      letter-spacing: 0.25px !important;
+      margin: 0 !important;
+      padding: 4px 12px !important;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 0, 0, 0.65), 0 0 22px rgba(227, 196, 126, 0.35) !important;
+    }
+  </style>
+
 </head>
 <body class="no-select">
   <div id="splashScreen" class="splash-screen" dir="rtl">
@@ -1236,6 +1287,154 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   <div class="container">
     <div id="authCard" class="card">
       <div class="brand-hero">
+        <svg class="brand-hero-bg-art" viewBox="0 0 800 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde69a"/>
+              <stop offset="50%" stop-color="#d4af5a"/>
+              <stop offset="100%" stop-color="#9e7a2f"/>
+            </linearGradient>
+            <linearGradient id="gumbadGreen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="45%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#065f46"/>
+            </linearGradient>
+            <linearGradient id="ghousBlue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc"/>
+              <stop offset="50%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#0c4a6e"/>
+            </linearGradient>
+            <linearGradient id="alaHazratDome" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="55%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#0f766e"/>
+            </linearGradient>
+            <radialGradient id="centerGlow" cx="50%" cy="45%" r="42%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Subtle Islamic geometric stars & center divine glow -->
+          <rect x="0" y="0" width="800" height="180" fill="url(#centerGlow)"/>
+          <g fill="#f7dea3" opacity="0.45">
+            <circle cx="265" cy="28" r="2"/>
+            <circle cx="535" cy="28" r="2"/>
+            <circle cx="400" cy="14" r="2.3"/>
+            <circle cx="155" cy="24" r="1.8"/>
+            <circle cx="645" cy="24" r="1.8"/>
+          </g>
+
+          <!-- ================= LEFT SIDE: ROZA-E-IMAM AHMAD RAZA KHAN BARELVI ================= -->
+          <g opacity="0.72" transform="translate(18, 12)">
+            <!-- Left & Right Minarets of Bareilly Sharif -->
+            <rect x="26" y="42" width="11" height="126" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+            <rect x="24" y="68" width="15" height="4" fill="url(#goldGrad)"/>
+            <rect x="24" y="102" width="15" height="4" fill="url(#goldGrad)"/>
+            <path d="M26 42 Q31.5 26 37 42 Z" fill="url(#goldGrad)"/>
+            <line x1="31.5" y1="22" x2="31.5" y2="28" stroke="#fde69a" stroke-width="1.3"/>
+
+            <rect x="173" y="42" width="11" height="126" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+            <rect x="171" y="68" width="15" height="4" fill="url(#goldGrad)"/>
+            <rect x="171" y="102" width="15" height="4" fill="url(#goldGrad)"/>
+            <path d="M173 42 Q178.5 26 184 42 Z" fill="url(#goldGrad)"/>
+            <line x1="178.5" y1="22" x2="178.5" y2="28" stroke="#fde69a" stroke-width="1.3"/>
+
+            <!-- Main Dome (White/Green & Gold Ribbed Dome of Ala Hazrat) -->
+            <path d="M62 84 C62 46, 148 46, 148 84 Z" fill="url(#alaHazratDome)" stroke="#d4af5a" stroke-width="1.2"/>
+            <!-- Characteristic decorative stripes on Bareilly dome -->
+            <path d="M84 84 C84 54, 105 50, 105 50 C105 50, 126 54, 126 84" fill="none" stroke="#15803d" stroke-width="2.2" opacity="0.8"/>
+            <path d="M96 84 C96 58, 105 50, 105 50 C105 50, 114 58, 114 84" fill="none" stroke="#d4af5a" stroke-width="1.5"/>
+            <!-- Dome Finial -->
+            <line x1="105" y1="34" x2="105" y2="48" stroke="#fde69a" stroke-width="1.8"/>
+            <circle cx="105" cy="40" r="2.5" fill="#fde69a"/>
+            <!-- Drum & Arched Facade -->
+            <rect x="56" y="84" width="98" height="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+            <rect x="40" y="98" width="130" height="70" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+            <!-- Arches -->
+            <path d="M52 168 L52 126 Q64 114 76 126 L76 168 Z" fill="#0f5132"/>
+            <path d="M90 168 L90 120 Q105 106 120 120 L120 168 Z" fill="#064e3b" stroke="#d4af5a" stroke-width="1.2"/>
+            <path d="M134 168 L134 126 Q146 114 158 126 L158 168 Z" fill="#0f5132"/>
+          </g>
+
+          <!-- ================= CENTER: GUMBAD-E-KHAZRA (MASJID AN-NABAWI) ================= -->
+          <g opacity="0.84" transform="translate(275, 4)">
+            <!-- Tall Nabawi Minarets Flanking Center -->
+            <rect x="24" y="24" width="13" height="152" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+            <rect x="21" y="52" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <rect x="21" y="88" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <rect x="21" y="122" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <path d="M24 24 Q30.5 8 37 24 Z" fill="url(#goldGrad)"/>
+            <line x1="30.5" y1="3" x2="30.5" y2="10" stroke="#fde69a" stroke-width="1.5"/>
+
+            <rect x="213" y="24" width="13" height="152" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+            <rect x="210" y="52" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <rect x="210" y="88" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <rect x="210" y="122" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <path d="M213 24 Q219.5 8 226 24 Z" fill="url(#goldGrad)"/>
+            <line x1="219.5" y1="3" x2="219.5" y2="10" stroke="#fde69a" stroke-width="1.5"/>
+
+            <!-- Iconic Green Dome (Gumbad-e-Khazra) -->
+            <path d="M72 86 C72 34, 178 34, 178 86 Z" fill="url(#gumbadGreen)" stroke="#fde69a" stroke-width="1.5"/>
+            <!-- Crescent & Finial atop Gumbad-e-Khazra -->
+            <line x1="125" y1="16" x2="125" y2="36" stroke="#fde69a" stroke-width="2.2"/>
+            <circle cx="125" cy="25" r="3" fill="#fde69a"/>
+            <path d="M122 14 A5 5 0 1 0 128 14 A3.8 3.8 0 1 1 122 14 Z" fill="#fde69a"/>
+
+            <!-- Dome Drum with Arched Windows -->
+            <rect x="68" y="86" width="114" height="18" fill="#10b981" stroke="#fde69a" stroke-width="1"/>
+            <g fill="#fef3c7" opacity="0.85">
+              <rect x="80" y="90" width="6" height="9" rx="3"/>
+              <rect x="96" y="90" width="6" height="9" rx="3"/>
+              <rect x="112" y="90" width="6" height="9" rx="3"/>
+              <rect x="128" y="90" width="6" height="9" rx="3"/>
+              <rect x="144" y="90" width="6" height="9" rx="3"/>
+              <rect x="160" y="90" width="6" height="9" rx="3"/>
+            </g>
+
+            <!-- Masjid an-Nabawi Lower Arcade & Battlements -->
+            <rect x="44" y="104" width="162" height="72" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <rect x="44" y="104" width="162" height="7" fill="url(#goldGrad)"/>
+            <!-- Five Classic Nabawi Arches -->
+            <path d="M54 176 L54 132 Q66 119 78 132 L78 176 Z" fill="#064e3b"/>
+            <path d="M85 176 L85 132 Q97 119 109 132 L109 176 Z" fill="#064e3b"/>
+            <path d="M114 176 L114 128 Q125 114 136 128 L136 176 Z" fill="#043927" stroke="#d4af5a" stroke-width="1.3"/>
+            <path d="M141 176 L141 132 Q153 119 165 132 L165 176 Z" fill="#064e3b"/>
+            <path d="M172 176 L172 132 Q184 119 196 132 L196 176 Z" fill="#064e3b"/>
+          </g>
+
+          <!-- ================= RIGHT SIDE: ROZA-E-GHOUS-UL-AZAM ABDUL QADIR JILANI ================= -->
+          <g opacity="0.74" transform="translate(572, 12)">
+            <!-- Left & Right Minarets of Baghdad Sharif -->
+            <rect x="24" y="40" width="11" height="128" fill="#fef3c7" stroke="#d4af5a" stroke-width="0.9"/>
+            <rect x="22" y="66" width="15" height="4" fill="#0284c7"/>
+            <rect x="22" y="100" width="15" height="4" fill="#0284c7"/>
+            <path d="M24 40 Q29.5 24 35 40 Z" fill="url(#ghousBlue)"/>
+            <line x1="29.5" y1="20" x2="29.5" y2="26" stroke="#fde69a" stroke-width="1.3"/>
+
+            <rect x="175" y="40" width="11" height="128" fill="#fef3c7" stroke="#d4af5a" stroke-width="0.9"/>
+            <rect x="173" y="66" width="15" height="4" fill="#0284c7"/>
+            <rect x="173" y="100" width="15" height="4" fill="#0284c7"/>
+            <path d="M175 40 Q180.5 24 186 40 Z" fill="url(#ghousBlue)"/>
+            <line x1="180.5" y1="20" x2="180.5" y2="26" stroke="#fde69a" stroke-width="1.3"/>
+
+            <!-- Iconic Turquoise/Blue & Gold Iraqi Dome of Ghous-ul-Azam -->
+            <path d="M60 84 C60 44, 150 44, 150 84 Z" fill="url(#ghousBlue)" stroke="#fde69a" stroke-width="1.4"/>
+            <!-- Decorative Gold Band & Finial -->
+            <rect x="60" y="80" width="90" height="5" fill="url(#goldGrad)"/>
+            <line x1="105" y1="32" x2="105" y2="46" stroke="#fde69a" stroke-width="1.9"/>
+            <circle cx="105" cy="39" r="2.6" fill="#fde69a"/>
+
+            <!-- Shrine Facade -->
+            <rect x="54" y="85" width="102" height="13" fill="#fef3c7" stroke="#d4af5a" stroke-width="0.8"/>
+            <rect x="38" y="98" width="134" height="70" fill="#fef9c3" stroke="#d4af5a" stroke-width="1"/>
+            <!-- Arches -->
+            <path d="M50 168 L50 126 Q62 114 74 126 L74 168 Z" fill="#0c4a6e"/>
+            <path d="M89 168 L89 120 Q105 106 121 120 L121 168 Z" fill="#075985" stroke="#d4af5a" stroke-width="1.3"/>
+            <path d="M136 168 L136 126 Q148 114 160 126 L160 168 Z" fill="#0c4a6e"/>
+          </g>
+        </svg>
+        <div class="brand-hero-vignette" aria-hidden="true"></div>
         <h2 id="appTitle">Milad Organization Dhoke Maken</h2>
       </div>
       <div class="auth-controls-row">
@@ -1303,6 +1502,154 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     <div id="portalCard" class="card" style="display:none;">
       <div class="sticky-header-zone">
         <div class="brand-hero">
+        <svg class="brand-hero-bg-art" viewBox="0 0 800 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde69a"/>
+              <stop offset="50%" stop-color="#d4af5a"/>
+              <stop offset="100%" stop-color="#9e7a2f"/>
+            </linearGradient>
+            <linearGradient id="gumbadGreen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="45%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#065f46"/>
+            </linearGradient>
+            <linearGradient id="ghousBlue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc"/>
+              <stop offset="50%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#0c4a6e"/>
+            </linearGradient>
+            <linearGradient id="alaHazratDome" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="55%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#0f766e"/>
+            </linearGradient>
+            <radialGradient id="centerGlow" cx="50%" cy="45%" r="42%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Subtle Islamic geometric stars & center divine glow -->
+          <rect x="0" y="0" width="800" height="180" fill="url(#centerGlow)"/>
+          <g fill="#f7dea3" opacity="0.45">
+            <circle cx="265" cy="28" r="2"/>
+            <circle cx="535" cy="28" r="2"/>
+            <circle cx="400" cy="14" r="2.3"/>
+            <circle cx="155" cy="24" r="1.8"/>
+            <circle cx="645" cy="24" r="1.8"/>
+          </g>
+
+          <!-- ================= LEFT SIDE: ROZA-E-IMAM AHMAD RAZA KHAN BARELVI ================= -->
+          <g opacity="0.72" transform="translate(18, 12)">
+            <!-- Left & Right Minarets of Bareilly Sharif -->
+            <rect x="26" y="42" width="11" height="126" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+            <rect x="24" y="68" width="15" height="4" fill="url(#goldGrad)"/>
+            <rect x="24" y="102" width="15" height="4" fill="url(#goldGrad)"/>
+            <path d="M26 42 Q31.5 26 37 42 Z" fill="url(#goldGrad)"/>
+            <line x1="31.5" y1="22" x2="31.5" y2="28" stroke="#fde69a" stroke-width="1.3"/>
+
+            <rect x="173" y="42" width="11" height="126" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>
+            <rect x="171" y="68" width="15" height="4" fill="url(#goldGrad)"/>
+            <rect x="171" y="102" width="15" height="4" fill="url(#goldGrad)"/>
+            <path d="M173 42 Q178.5 26 184 42 Z" fill="url(#goldGrad)"/>
+            <line x1="178.5" y1="22" x2="178.5" y2="28" stroke="#fde69a" stroke-width="1.3"/>
+
+            <!-- Main Dome (White/Green & Gold Ribbed Dome of Ala Hazrat) -->
+            <path d="M62 84 C62 46, 148 46, 148 84 Z" fill="url(#alaHazratDome)" stroke="#d4af5a" stroke-width="1.2"/>
+            <!-- Characteristic decorative stripes on Bareilly dome -->
+            <path d="M84 84 C84 54, 105 50, 105 50 C105 50, 126 54, 126 84" fill="none" stroke="#15803d" stroke-width="2.2" opacity="0.8"/>
+            <path d="M96 84 C96 58, 105 50, 105 50 C105 50, 114 58, 114 84" fill="none" stroke="#d4af5a" stroke-width="1.5"/>
+            <!-- Dome Finial -->
+            <line x1="105" y1="34" x2="105" y2="48" stroke="#fde69a" stroke-width="1.8"/>
+            <circle cx="105" cy="40" r="2.5" fill="#fde69a"/>
+            <!-- Drum & Arched Facade -->
+            <rect x="56" y="84" width="98" height="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+            <rect x="40" y="98" width="130" height="70" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+            <!-- Arches -->
+            <path d="M52 168 L52 126 Q64 114 76 126 L76 168 Z" fill="#0f5132"/>
+            <path d="M90 168 L90 120 Q105 106 120 120 L120 168 Z" fill="#064e3b" stroke="#d4af5a" stroke-width="1.2"/>
+            <path d="M134 168 L134 126 Q146 114 158 126 L158 168 Z" fill="#0f5132"/>
+          </g>
+
+          <!-- ================= CENTER: GUMBAD-E-KHAZRA (MASJID AN-NABAWI) ================= -->
+          <g opacity="0.84" transform="translate(275, 4)">
+            <!-- Tall Nabawi Minarets Flanking Center -->
+            <rect x="24" y="24" width="13" height="152" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+            <rect x="21" y="52" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <rect x="21" y="88" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <rect x="21" y="122" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <path d="M24 24 Q30.5 8 37 24 Z" fill="url(#goldGrad)"/>
+            <line x1="30.5" y1="3" x2="30.5" y2="10" stroke="#fde69a" stroke-width="1.5"/>
+
+            <rect x="213" y="24" width="13" height="152" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+            <rect x="210" y="52" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <rect x="210" y="88" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <rect x="210" y="122" width="19" height="4.5" fill="url(#goldGrad)"/>
+            <path d="M213 24 Q219.5 8 226 24 Z" fill="url(#goldGrad)"/>
+            <line x1="219.5" y1="3" x2="219.5" y2="10" stroke="#fde69a" stroke-width="1.5"/>
+
+            <!-- Iconic Green Dome (Gumbad-e-Khazra) -->
+            <path d="M72 86 C72 34, 178 34, 178 86 Z" fill="url(#gumbadGreen)" stroke="#fde69a" stroke-width="1.5"/>
+            <!-- Crescent & Finial atop Gumbad-e-Khazra -->
+            <line x1="125" y1="16" x2="125" y2="36" stroke="#fde69a" stroke-width="2.2"/>
+            <circle cx="125" cy="25" r="3" fill="#fde69a"/>
+            <path d="M122 14 A5 5 0 1 0 128 14 A3.8 3.8 0 1 1 122 14 Z" fill="#fde69a"/>
+
+            <!-- Dome Drum with Arched Windows -->
+            <rect x="68" y="86" width="114" height="18" fill="#10b981" stroke="#fde69a" stroke-width="1"/>
+            <g fill="#fef3c7" opacity="0.85">
+              <rect x="80" y="90" width="6" height="9" rx="3"/>
+              <rect x="96" y="90" width="6" height="9" rx="3"/>
+              <rect x="112" y="90" width="6" height="9" rx="3"/>
+              <rect x="128" y="90" width="6" height="9" rx="3"/>
+              <rect x="144" y="90" width="6" height="9" rx="3"/>
+              <rect x="160" y="90" width="6" height="9" rx="3"/>
+            </g>
+
+            <!-- Masjid an-Nabawi Lower Arcade & Battlements -->
+            <rect x="44" y="104" width="162" height="72" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <rect x="44" y="104" width="162" height="7" fill="url(#goldGrad)"/>
+            <!-- Five Classic Nabawi Arches -->
+            <path d="M54 176 L54 132 Q66 119 78 132 L78 176 Z" fill="#064e3b"/>
+            <path d="M85 176 L85 132 Q97 119 109 132 L109 176 Z" fill="#064e3b"/>
+            <path d="M114 176 L114 128 Q125 114 136 128 L136 176 Z" fill="#043927" stroke="#d4af5a" stroke-width="1.3"/>
+            <path d="M141 176 L141 132 Q153 119 165 132 L165 176 Z" fill="#064e3b"/>
+            <path d="M172 176 L172 132 Q184 119 196 132 L196 176 Z" fill="#064e3b"/>
+          </g>
+
+          <!-- ================= RIGHT SIDE: ROZA-E-GHOUS-UL-AZAM ABDUL QADIR JILANI ================= -->
+          <g opacity="0.74" transform="translate(572, 12)">
+            <!-- Left & Right Minarets of Baghdad Sharif -->
+            <rect x="24" y="40" width="11" height="128" fill="#fef3c7" stroke="#d4af5a" stroke-width="0.9"/>
+            <rect x="22" y="66" width="15" height="4" fill="#0284c7"/>
+            <rect x="22" y="100" width="15" height="4" fill="#0284c7"/>
+            <path d="M24 40 Q29.5 24 35 40 Z" fill="url(#ghousBlue)"/>
+            <line x1="29.5" y1="20" x2="29.5" y2="26" stroke="#fde69a" stroke-width="1.3"/>
+
+            <rect x="175" y="40" width="11" height="128" fill="#fef3c7" stroke="#d4af5a" stroke-width="0.9"/>
+            <rect x="173" y="66" width="15" height="4" fill="#0284c7"/>
+            <rect x="173" y="100" width="15" height="4" fill="#0284c7"/>
+            <path d="M175 40 Q180.5 24 186 40 Z" fill="url(#ghousBlue)"/>
+            <line x1="180.5" y1="20" x2="180.5" y2="26" stroke="#fde69a" stroke-width="1.3"/>
+
+            <!-- Iconic Turquoise/Blue & Gold Iraqi Dome of Ghous-ul-Azam -->
+            <path d="M60 84 C60 44, 150 44, 150 84 Z" fill="url(#ghousBlue)" stroke="#fde69a" stroke-width="1.4"/>
+            <!-- Decorative Gold Band & Finial -->
+            <rect x="60" y="80" width="90" height="5" fill="url(#goldGrad)"/>
+            <line x1="105" y1="32" x2="105" y2="46" stroke="#fde69a" stroke-width="1.9"/>
+            <circle cx="105" cy="39" r="2.6" fill="#fde69a"/>
+
+            <!-- Shrine Facade -->
+            <rect x="54" y="85" width="102" height="13" fill="#fef3c7" stroke="#d4af5a" stroke-width="0.8"/>
+            <rect x="38" y="98" width="134" height="70" fill="#fef9c3" stroke="#d4af5a" stroke-width="1"/>
+            <!-- Arches -->
+            <path d="M50 168 L50 126 Q62 114 74 126 L74 168 Z" fill="#0c4a6e"/>
+            <path d="M89 168 L89 120 Q105 106 121 120 L121 168 Z" fill="#075985" stroke="#d4af5a" stroke-width="1.3"/>
+            <path d="M136 168 L136 126 Q148 114 160 126 L160 168 Z" fill="#0c4a6e"/>
+          </g>
+        </svg>
+        <div class="brand-hero-vignette" aria-hidden="true"></div>
           <h2 id="portalAppTitle">Milad Organization Dhoke Maken</h2>
         </div>
         <div class="top-bar">

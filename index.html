@@ -1059,21 +1059,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .brand-hero {
       position: relative !important;
       overflow: hidden !important;
-      background: linear-gradient(135deg, #07291c 0%, #114b34 48%, #1a6e4a 82%, #13543b 100%) !important;
-      border: 1.5px solid #e3c47e !important;
-      border-bottom: 4px solid #d4af5a !important;
-      border-radius: 22px !important;
-      padding: 20px 18px !important;
-      margin-bottom: 14px !important;
-      box-shadow: 0 12px 26px rgba(7, 41, 28, 0.24), inset 0 1px 0 rgba(255, 248, 224, 0.45) !important;
+      background: linear-gradient(135deg, #0b3322 0%, #114b33 52%, #196b47 100%) !important;
+      border: 1.5px solid #dec183 !important;
+      border-bottom: 3.5px solid #d4af5a !important;
+      border-radius: 20px !important;
+      padding: 26px 18px 28px !important;
+      margin-bottom: 13px !important;
+      box-shadow: 0 10px 22px rgba(7, 41, 28, 0.22), inset 0 1px 0 rgba(255, 248, 224, 0.35) !important;
     }
     .brand-hero::before {
-      content: "✦" !important;
+      content: "❖   ❖" !important;
       position: absolute !important;
-      top: 8px !important;
-      inset-inline-start: 14px !important;
-      font-size: 16px !important;
-      color: rgba(247, 222, 163, 0.72) !important;
+      top: 7px !important;
+      left: 50% !important;
+      inset-inline-start: 50% !important;
+      transform: translateX(-50%) !important;
+      font-size: 11px !important;
+      color: #e6cb88 !important;
       border: none !important;
       border-radius: 0 !important;
       width: auto !important;
@@ -1081,14 +1083,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       background: none !important;
       pointer-events: none !important;
       line-height: 1 !important;
+      letter-spacing: 6px !important;
     }
     .brand-hero::after {
-      content: "✦" !important;
+      content: "───  ✦ ☽ ✦  ───" !important;
       position: absolute !important;
       bottom: 8px !important;
-      inset-inline-end: 14px !important;
-      font-size: 16px !important;
-      color: rgba(247, 222, 163, 0.72) !important;
+      left: 50% !important;
+      inset-inline-start: 50% !important;
+      transform: translateX(-50%) !important;
+      font-size: 11px !important;
+      color: #e6cb88 !important;
       border: none !important;
       border-radius: 0 !important;
       width: auto !important;
@@ -1096,16 +1101,74 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       background: none !important;
       pointer-events: none !important;
       line-height: 1 !important;
+      white-space: nowrap !important;
     }
     .brand-hero h2 {
       position: relative !important;
       z-index: 2 !important;
-      color: #fff9ea !important;
-      font-size: clamp(19px, 4.4vw, 24px) !important;
+      color: #ffffff !important;
+      font-size: clamp(20px, 4.6vw, 24px) !important;
       font-weight: 800 !important;
-      line-height: 1.5 !important;
-      letter-spacing: 0.25px !important;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 18px rgba(227, 196, 126, 0.22) !important;
+      line-height: 1.48 !important;
+      letter-spacing: 0.2px !important;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+    }
+    #portalRefreshBtn {
+      background: linear-gradient(180deg, #629377 0%, #528267 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 10px rgba(82, 130, 103, 0.25) !important;
+    }
+    #portalLangBtn, #langBtn {
+      background: linear-gradient(180deg, #dde4ff 0%, #cfd8fc 100%) !important;
+      color: #162436 !important;
+      border: 1px solid #becaf5 !important;
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 10px rgba(140, 156, 214, 0.22) !important;
+    }
+    #logoutBtn {
+      background: linear-gradient(180deg, #b8292f 0%, #9b1d22 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 10px rgba(155, 29, 34, 0.25) !important;
+    }
+    #roleMenu .menu-btn {
+      min-height: 82px !important;
+      padding: 13px 13px !important;
+      background: linear-gradient(180deg, #fcfaf2 0%, #f8f4e8 100%) !important;
+      border: 1.5px solid #d5b777 !important;
+      border-bottom: 2px solid #c9a760 !important;
+      border-radius: 20px !important;
+      color: #10241a !important;
+      font-size: 15px !important;
+      font-weight: 800 !important;
+      line-height: 1.36 !important;
+      box-shadow: 0 3px 9px rgba(180, 146, 74, 0.08) !important;
+    }
+    #roleMenu .menu-btn .menu-icon-badge {
+      width: 42px !important;
+      height: 42px !important;
+      min-width: 42px !important;
+      border-radius: 13px !important;
+      background: #144d32 !important;
+      border: 1px solid #0e3a25 !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(14, 58, 37, 0.18) !important;
+    }
+    #roleMenu .menu-btn .menu-icon-badge svg {
+      width: 21px !important;
+      height: 21px !important;
+      stroke: #ffffff !important;
+      stroke-width: 2.1 !important;
+    }
+    #roleMenu .menu-btn .menu-label-text {
+      font-weight: 800 !important;
+      color: #10241a !important;
+      line-height: 1.36 !important;
+    }
+    #roleMenu .menu-btn.active .menu-icon-badge {
+      background: rgba(255, 255, 255, 0.18) !important;
+      border-color: rgba(222, 193, 131, 0.6) !important;
+      color: #ffffff !important;
     }
   </style>
 
@@ -1534,7 +1597,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         tabLogin: "Login", tabRegister: "Create Account", loginPhone: "Phone Number", loginPass: "Password", lblSelectAccountRole: "Select Account", loginBtn: "Login",
         regName: "Full Name", regPhone: "Phone Number", regPass: "Password", regConfirmPass: "Confirm Password", regRole: "Account Type", regPhoto: "Profile Photo (Optional)",
         roleSelect: "Select Type", rolePublic: "Public", roleMgmt: "Management (Admin approval required)", roleAbroad: "Abroad (Admin approval required)", registerBtn: "Create Account", logoutBtn: "Logout", loading: "Loading...",
-        secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Income & Expense", accountsLedgerTitle: "Annual Income & Expense Accounts",
+        secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Income & Expense Accounts", accountsLedgerTitle: "Annual Income & Expense Accounts",
         currentBalanceLabel: "Current Available Balance", allYearsOption: "All Years (Overall)", totalIncomeLabel: "Total Income", totalExpenseLabel: "Total Expenses", selectLedgerYear: "Select Year:", addIncomeEntryBtn: "+ Add Income", addExpenseEntryBtn: "+ Add Expense",
         tabIncomeOnlyTable: "Income Table (Yearly)", tabClassicExpenseSheet: "Expense Table (Yearly)", colShortDate: "Date", colExpDetail: "Expense Detail", colIncDetail: "Income Detail", colAmountShort: "Amount",
         totalExpSheetLabel: "Total Expenses", totalIncSheetLabel: "Total Income", yearSheetHeading: "Expenses of Year {year}", yearIncomeHeading: "Income of Year {year}", incomeHeaderCol: "Income Table", expenseHeaderCol: "Expense Table",

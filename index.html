@@ -546,41 +546,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   <style id="milad-screenshot-reference-ui">
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap');
 
-    :root {
-      --ref-emerald-top: #0b3b27;
-      --ref-emerald-mid: #145e3c;
-      --ref-emerald-bot: #1f7a4c;
-      --ref-gold-border: #dcc38a;
-      --ref-gold-badge: #f5ecd6;
-      --ref-card-bg: #fffdf8;
-      --ref-profile-bg: #f4f7f2;
-      --ref-page-bg: #f6f7f3;
-      --ref-ink: #132a1f;
-      --ref-green-text: #0f442d;
-    }
-
     html, body {
-      background: var(--ref-page-bg) !important;
-      color: var(--ref-ink) !important;
+      background: #f4f5f0 !important;
+      color: #10241a !important;
       font-weight: 700 !important;
     }
+    * { font-weight: 700; }
+    html[lang="en"] *, [dir="ltr"] { font-family: "Poppins", Arial, sans-serif !important; }
+    html[lang="ur"] * { font-family: "Noto Nastaliq Urdu", "Poppins", Arial, sans-serif !important; font-weight: 700 !important; }
 
-    * {
-      font-weight: 700;
-    }
-
-    html[lang="en"] *, [dir="ltr"] {
-      font-family: "Poppins", Arial, sans-serif !important;
-    }
-
-    html[lang="ur"] * {
-      font-family: "Noto Nastaliq Urdu", "Poppins", Arial, sans-serif !important;
-      font-weight: 700 !important;
-    }
-
-    .container {
-      max-width: 560px !important;
-    }
+    .container { max-width: 560px !important; }
 
     #authCard, #portalCard {
       background: #ffffff !important;
@@ -602,318 +577,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       box-shadow: 0 4px 16px rgba(11, 59, 39, 0.05) !important;
     }
 
-    /* Top Emerald Banner matching screenshot */
-    .brand-hero {
-      position: relative !important;
-      overflow: hidden !important;
-      background: linear-gradient(135deg, #0a3824 0%, #135a39 55%, #1e7a4b 100%) !important;
-      border: 1.5px solid rgba(220, 195, 138, 0.45) !important;
-      border-bottom: 2px solid rgba(220, 195, 138, 0.55) !important;
-      border-radius: 20px !important;
-      padding: 18px 16px !important;
-      margin-bottom: 12px !important;
-      box-shadow: 0 8px 20px rgba(10, 56, 36, 0.22) !important;
-    }
-
-    .brand-hero::before {
-      content: "" !important;
-      position: absolute !important;
-      width: 240px !important;
-      height: 240px !important;
-      border-radius: 50% !important;
-      background: rgba(255, 255, 255, 0.045) !important;
-      top: -60px !important;
-      left: -40px !important;
-      border: none !important;
-      pointer-events: none !important;
-    }
-
-    .brand-hero::after {
-      content: "" !important;
-      position: absolute !important;
-      width: 180px !important;
-      height: 180px !important;
-      border-radius: 50% !important;
-      background: rgba(255, 255, 255, 0.035) !important;
-      bottom: -80px !important;
-      right: -30px !important;
-      border: none !important;
-      pointer-events: none !important;
-    }
-
-    .brand-hero h2 {
-      color: #ffffff !important;
-      font-size: clamp(19px, 4.5vw, 23px) !important;
-      font-weight: 800 !important;
-      line-height: 1.45 !important;
-      letter-spacing: 0.2px !important;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
-    }
-
-    /* User Info Box matching screenshot */
-    .user-top-row {
-      background: linear-gradient(135deg, #f3f7f2 0%, #f8f7f0 100%) !important;
-      border: 1.5px solid #e1e5da !important;
-      border-radius: 18px !important;
-      padding: 10px 14px !important;
-      margin-bottom: 2px !important;
-      box-shadow: 0 2px 8px rgba(15, 68, 45, 0.04) !important;
-    }
-
-    .user-header-wrap {
-      gap: 13px !important;
-    }
-
-    .avatar-sm {
-      width: 54px !important;
-      height: 54px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #15603e !important;
-      box-shadow: 0 0 0 3px #ffffff, 0 2px 8px rgba(15, 68, 45, 0.14) !important;
-      background: #ffffff !important;
-      padding: 2px !important;
-    }
-
-    #portalUserName {
-      color: #0e3d28 !important;
-      font-size: 18px !important;
-      font-weight: 800 !important;
-      line-height: 1.3 !important;
-    }
-
-    #portalUserRole {
-      color: #3f5248 !important;
-      font-size: 13.5px !important;
-      font-weight: 700 !important;
-      margin-top: 2px !important;
-    }
-
-    /* Pill Action Buttons (Refresh, Urdu, Logout) matching screenshot */
-    .header-actions {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 9px !important;
-      margin-top: 4px !important;
-    }
-
-    .header-actions .btn {
-      border-radius: 999px !important;
-      min-height: 44px !important;
-      padding: 8px 10px !important;
-      font-size: 14px !important;
-      font-weight: 800 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 6px !important;
-      border: none !important;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
-    }
-
-    #portalRefreshBtn {
-      background: linear-gradient(180deg, #177846 0%, #115d36 100%) !important;
-      color: #ffffff !important;
-    }
-
-    #portalLangBtn, #langBtn {
-      background: linear-gradient(180deg, #33453c 0%, #24332c 100%) !important;
-      color: #ffffff !important;
-      border-radius: 999px !important;
-      font-weight: 800 !important;
-    }
-
-    #logoutBtn {
-      background: linear-gradient(180deg, #c83232 0%, #a62121 100%) !important;
-      color: #ffffff !important;
-    }
-
-    .header-actions .btn svg {
-      width: 17px !important;
-      height: 17px !important;
-      flex-shrink: 0 !important;
-    }
-
-    /* 2-Column Gold-Bordered Menu Cards matching screenshot */
-    #roleMenu.menu-grid {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 11px !important;
-      margin: 12px 0 8px !important;
-    }
-
-    #roleMenu .menu-btn {
-      position: relative !important;
-      min-height: 76px !important;
-      padding: 12px 12px !important;
-      background: linear-gradient(180deg, #fffef9 0%, #fbf9f1 100%) !important;
-      border: 1.5px solid #dcc38a !important;
-      border-bottom: 2px solid #d1b372 !important;
-      border-radius: 18px !important;
-      color: #132a1f !important;
-      font-size: 15px !important;
-      font-weight: 800 !important;
-      line-height: 1.38 !important;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      text-align: start !important;
-      gap: 11px !important;
-      box-shadow: 0 3px 10px rgba(180, 146, 74, 0.08) !important;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
-    }
-
-    #roleMenu .menu-btn::after {
-      display: none !important;
-    }
-
-    /* Make last item span full width and center its content when total items is odd (like Profile) */
-    #roleMenu .menu-btn:last-child:nth-child(odd) {
-      grid-column: 1 / -1 !important;
-      justify-content: center !important;
-      min-height: 68px !important;
-    }
-
-    #roleMenu .menu-btn .menu-icon-badge {
-      width: 40px !important;
-      height: 40px !important;
-      min-width: 40px !important;
-      border-radius: 12px !important;
-      background: #f5ecd6 !important;
-      border: 1px solid #e6d3a7 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      color: #145e3c !important;
-      flex-shrink: 0 !important;
-    }
-
-    #roleMenu .menu-btn .menu-icon-badge svg {
-      width: 20px !important;
-      height: 20px !important;
-      stroke-width: 2.2 !important;
-    }
-
-    #roleMenu .menu-btn .menu-label-text {
-      font-weight: 800 !important;
-      color: #132a1f !important;
-      word-break: break-word !important;
-    }
-
-    #roleMenu .menu-btn:hover {
-      background: #f8f3e4 !important;
-      border-color: #c5a15b !important;
-      transform: translateY(-1px) !important;
-      box-shadow: 0 6px 14px rgba(180, 146, 74, 0.15) !important;
-    }
-
-    #roleMenu .menu-btn.active {
-      background: linear-gradient(135deg, #145e3c 0%, #0b3b27 100%) !important;
-      border-color: #c5a15b !important;
-      color: #ffffff !important;
-    }
-
-    #roleMenu .menu-btn.active .menu-label-text {
-      color: #ffffff !important;
-    }
-
-    #roleMenu .menu-btn.active .menu-icon-badge {
-      background: rgba(255, 255, 255, 0.16) !important;
-      border-color: rgba(220, 195, 138, 0.5) !important;
-      color: #fff8e7 !important;
-    }
-
-    #roleMenu .menu-btn.has-alert:not(.active) {
-      background: #fff8f6 !important;
-      border-color: #e58a78 !important;
-    }
-
-    #roleMenu .menu-btn .red-dot {
-      position: absolute !important;
-      top: 9px !important;
-      inset-inline-end: 10px !important;
-      width: 11px !important;
-      height: 11px !important;
-    }
-
-    /* Extra Bold Typography across all sections, tables, buttons, inputs */
-    h2, h3, h4, strong, th, label, .btn, .tab-btn, .sticky-sub-btn, .sub-tab-btn, .ledger-view-btn, .record-title, .date-badge {
-      font-weight: 800 !important;
-    }
-
-    td, p, div, span, input, select, textarea {
-      font-weight: 700 !important;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #145e3c 0%, #0b3b27 100%) !important;
-      border: 1.5px solid #dcc38a !important;
-      border-radius: 14px !important;
-      font-weight: 800 !important;
-      font-size: 15px !important;
-    }
-
-    .sub-window-bar {
-      background: #f6f8f3 !important;
-      border: 1.5px solid #dcc38a !important;
-      border-inline-start: 4px solid #145e3c !important;
-      border-radius: 14px !important;
-    }
-
-    .record-card, .entry-box, .edit-box, .filter-panel-box, .item-box {
-      background: #fffdf9 !important;
-      border: 1.5px solid #e5dcc5 !important;
-      border-radius: 16px !important;
-    }
-
-    .app-footer {
-      border-top: 1px solid #e6e2d3 !important;
-      color: #5b6d63 !important;
-      font-weight: 700 !important;
-    }
-
-    .app-footer .footer-name {
-      color: #0e3d28 !important;
-      font-weight: 800 !important;
-    }
-
-    @media (max-width: 390px) {
-      #roleMenu.menu-grid {
-        gap: 8px !important;
-      }
-      #roleMenu .menu-btn {
-        padding: 10px 9px !important;
-        gap: 8px !important;
-        font-size: 13.5px !important;
-        min-height: 70px !important;
-      }
-      #roleMenu .menu-btn .menu-icon-badge {
-        width: 35px !important;
-        height: 35px !important;
-        min-width: 35px !important;
-      }
-    }
-  
-    /* Updated Screenshot Interface + Extra Bold Typography */
-    html, body {
-      background: #f4f5f0 !important;
-      color: #10241a !important;
-      font-weight: 700 !important;
-    }
-
-    * {
-      font-weight: 700;
-    }
-
-    html[lang="en"] *, [dir="ltr"] {
-      font-family: "Poppins", Arial, sans-serif !important;
-    }
-
-    html[lang="ur"] * {
-      font-family: "Noto Nastaliq Urdu", "Poppins", Arial, sans-serif !important;
-      font-weight: 700 !important;
-    }
-
     .brand-hero {
       position: relative !important;
       overflow: hidden !important;
@@ -926,11 +589,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       box-shadow: 0 8px 20px rgba(10, 56, 36, 0.22) !important;
     }
 
+    .brand-hero::before, .brand-hero::after {
+      content: "" !important;
+      position: absolute !important;
+      border-radius: 50% !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: none !important;
+      pointer-events: none !important;
+    }
+    .brand-hero::before { width: 240px !important; height: 240px !important; top: -60px !important; left: -40px !important; }
+    .brand-hero::after { width: 180px !important; height: 180px !important; bottom: -80px !important; right: -30px !important; }
+
     .brand-hero h2 {
       color: #ffffff !important;
       font-size: clamp(19px, 4.5vw, 23px) !important;
       font-weight: 900 !important;
       line-height: 1.45 !important;
+      letter-spacing: 0.2px !important;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
     }
 
     .user-top-row {
@@ -938,8 +614,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       border: 1.5px solid #e1e5da !important;
       border-radius: 18px !important;
       padding: 10px 14px !important;
+      margin-bottom: 2px !important;
       box-shadow: 0 2px 8px rgba(15, 68, 45, 0.04) !important;
     }
+
+    .user-header-wrap { gap: 13px !important; }
 
     .avatar-sm {
       width: 54px !important;
@@ -951,17 +630,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       padding: 2px !important;
     }
 
-    #portalUserName {
-      color: #0b3623 !important;
-      font-size: 18.5px !important;
-      font-weight: 900 !important;
-    }
-
-    #portalUserRole {
-      color: #2f4238 !important;
-      font-size: 14px !important;
-      font-weight: 800 !important;
-    }
+    #portalUserName { color: #0b3623 !important; font-size: 18.5px !important; font-weight: 900 !important; line-height: 1.3 !important; }
+    #portalUserRole { color: #2f4238 !important; font-size: 14px !important; font-weight: 800 !important; margin-top: 2px !important; }
 
     .header-actions {
       display: grid !important;
@@ -972,28 +642,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
     .header-actions .btn {
       border-radius: 999px !important;
-      min-height: 44px !important;
-      padding: 8px 10px !important;
-      font-size: 14px !important;
+      min-height: 46px !important;
+      padding: 9px 12px !important;
+      font-size: 14.5px !important;
       font-weight: 900 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      border: none !important;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
     }
 
-    #portalRefreshBtn {
-      background: linear-gradient(180deg, #177846 0%, #115d36 100%) !important;
-      color: #ffffff !important;
-    }
+    #portalRefreshBtn { background: linear-gradient(180deg, #7da88d 0%, #689679 100%) !important; color: #ffffff !important; }
+    #portalLangBtn, #langBtn { background: linear-gradient(180deg, #fde89a 0%, #f5d26b 100%) !important; color: #143624 !important; border: 1.5px solid #d4af5a !important; border-radius: 999px !important; font-weight: 900 !important; }
+    #logoutBtn { background: linear-gradient(180deg, #c83232 0%, #a62121 100%) !important; color: #ffffff !important; }
 
-    #portalLangBtn, #langBtn {
-      background: linear-gradient(180deg, #33453c 0%, #24332c 100%) !important;
-      color: #ffffff !important;
-      border-radius: 999px !important;
-      font-weight: 900 !important;
-    }
-
-    #logoutBtn {
-      background: linear-gradient(180deg, #c83232 0%, #a62121 100%) !important;
-      color: #ffffff !important;
-    }
+    .header-actions .btn svg { width: 17px !important; height: 17px !important; flex-shrink: 0 !important; }
 
     #roleMenu.menu-grid {
       display: grid !important;
@@ -1003,54 +668,67 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
 
     #roleMenu .menu-btn {
-      min-height: 76px !important;
-      padding: 12px 12px !important;
-      background: linear-gradient(180deg, #fffef9 0%, #fbf9f1 100%) !important;
-      border: 1.5px solid #dcc38a !important;
-      border-bottom: 2px solid #d1b372 !important;
-      border-radius: 18px !important;
+      position: relative !important;
+      min-height: 82px !important;
+      padding: 14px 13px !important;
+      background: #fcf9f0 !important;
+      border: 1.5px solid #d7ba74 !important;
+      border-bottom: 3px solid #c5a14e !important;
+      border-radius: 20px !important;
       color: #10241a !important;
       font-size: 15.5px !important;
       font-weight: 900 !important;
+      line-height: 1.38 !important;
       display: flex !important;
       flex-direction: row !important;
       align-items: center !important;
       justify-content: flex-start !important;
       text-align: start !important;
       gap: 11px !important;
+      box-shadow: 0 3px 10px rgba(180, 146, 74, 0.08) !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
     }
 
-    #roleMenu .menu-btn:last-child:nth-child(odd) {
-      grid-column: 1 / -1 !important;
-      justify-content: center !important;
-      min-height: 68px !important;
-    }
+    #roleMenu .menu-btn::after { display: none !important; }
+    #roleMenu .menu-btn:last-child:nth-child(odd) { grid-column: 1 / -1 !important; justify-content: center !important; min-height: 78px !important; }
 
     #roleMenu .menu-btn .menu-icon-badge {
-      width: 40px !important;
-      height: 40px !important;
-      min-width: 40px !important;
-      border-radius: 12px !important;
-      background: #f5ecd6 !important;
-      border: 1px solid #e6d3a7 !important;
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      border-radius: 13px !important;
+      background: #144d31 !important;
+      border: none !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      color: #145e3c !important;
+      color: #ffffff !important;
       flex-shrink: 0 !important;
     }
 
-    #roleMenu .menu-btn .menu-label-text {
-      font-weight: 900 !important;
-      color: #10241a !important;
-    }
+    #roleMenu .menu-btn .menu-icon-badge svg { width: 20px !important; height: 20px !important; stroke-width: 2.2 !important; }
+    #roleMenu .menu-btn .menu-label-text { font-weight: 900 !important; color: #10241a !important; word-break: break-word !important; }
 
-    h2, h3, h4, strong, th, label, .btn, .tab-btn, .sticky-sub-btn, .sub-tab-btn, .ledger-view-btn, .record-title, .date-badge {
-      font-weight: 900 !important;
-    }
+    #roleMenu .menu-btn:hover { background: #f8f3e4 !important; border-color: #c5a15b !important; transform: translateY(-1px) !important; box-shadow: 0 6px 14px rgba(180, 146, 74, 0.15) !important; }
+    #roleMenu .menu-btn.active { background: linear-gradient(135deg, #145e3c 0%, #0b3b27 100%) !important; border-color: #c5a15b !important; color: #ffffff !important; }
+    #roleMenu .menu-btn.active .menu-label-text { color: #ffffff !important; }
+    #roleMenu .menu-btn.active .menu-icon-badge { background: rgba(255, 255, 255, 0.16) !important; border: 1px solid rgba(220, 195, 138, 0.5) !important; color: #fff8e7 !important; }
+    #roleMenu .menu-btn.has-alert:not(.active) { background: #fff8f6 !important; border-color: #e58a78 !important; }
+    #roleMenu .menu-btn .red-dot { position: absolute !important; top: 9px !important; inset-inline-end: 10px !important; width: 11px !important; height: 11px !important; }
 
-    td, p, div, span, input, select, textarea {
-      font-weight: 700 !important;
+    h2, h3, h4, strong, th, label, .btn, .tab-btn, .sticky-sub-btn, .sub-tab-btn, .ledger-view-btn, .record-title, .date-badge { font-weight: 900 !important; }
+    td, p, div, span, input, select, textarea { font-weight: 700 !important; }
+
+    .btn-primary { background: linear-gradient(135deg, #145e3c 0%, #0b3b27 100%) !important; border: 1.5px solid #dcc38a !important; border-radius: 14px !important; font-weight: 900 !important; font-size: 15px !important; }
+    .sub-window-bar { background: #f6f8f3 !important; border: 1.5px solid #dcc38a !important; border-inline-start: 4px solid #145e3c !important; border-radius: 14px !important; }
+    .record-card, .entry-box, .edit-box, .filter-panel-box, .item-box { background: #fffdf9 !important; border: 1.5px solid #e5dcc5 !important; border-radius: 16px !important; }
+    .app-footer { border-top: 1px solid #e6e2d3 !important; color: #5b6d63 !important; font-weight: 700 !important; }
+    .app-footer .footer-name { color: #0e3d28 !important; font-weight: 900 !important; }
+
+    @media (max-width: 390px) {
+      #roleMenu.menu-grid { gap: 8px !important; }
+      #roleMenu .menu-btn { padding: 10px 9px !important; gap: 8px !important; font-size: 13.5px !important; min-height: 72px !important; }
+      #roleMenu .menu-btn .menu-icon-badge { width: 36px !important; height: 36px !important; min-width: 36px !important; }
     }
 </style>
 

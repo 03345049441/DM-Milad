@@ -1375,8 +1375,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         <button type="button" id="modalZoomOutBtn" class="btn btn-sm btn-secondary">Zoom -</button>
         <button type="button" id="modalZoomResetBtn" class="btn btn-sm btn-secondary">100%</button>
         <button type="button" id="modalPrintBtn" class="btn btn-sm btn-edit" style="display:none;">Print</button>
-        <button type="button" id="modalDirectSaveBtn" class="btn btn-sm btn-approve" style="display:none;">Save / Share</button>
-        <button type="button" id="modalOpenBlobBtn" class="btn btn-sm btn-edit" style="display:none;">Open Image</button>
         <button type="button" id="closeImgModalBtn" class="btn btn-sm btn-danger">Close</button>
       </div>
     </div>
@@ -3479,16 +3477,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         printBtn.style.display = "none";
         printBtn.onclick = null;
       }
-      const directSaveBtn = el("modalDirectSaveBtn");
-      if (directSaveBtn) {
-        directSaveBtn.style.display = "none";
-        directSaveBtn.onclick = null;
-      }
-      const openBlobBtn = el("modalOpenBlobBtn");
-      if (openBlobBtn) {
-        openBlobBtn.style.display = "none";
-        openBlobBtn.onclick = null;
-      }
       const statusMsgEl = el("imgModalStatusMsg");
       if (statusMsgEl) statusMsgEl.textContent = "";
       imgModal.classList.remove("open");
@@ -3550,198 +3538,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
     if (closeImgModalBtn) closeImgModalBtn.addEventListener("click", closeImageModal);
     if (imgModal) imgModal.addEventListener("click", (e) => { if (e.target === imgModal) closeImageModal(); });
-    function dataUrlToBlob(dataUrl) {
-      const parts = String(dataUrl || "").split(",");
-      if (parts.length < 2) return null;
-      const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
-      const mime = mimeMatch ? mimeMatch[1] : "image/png";
-      const binStr = atob(parts[1]);
-      const len = binStr.length;
-      const arr = new Uint8Array(len);
-      for (let i = 0; i < len; i++) arr[i] = binStr.charCodeAt(i);
-      return new Blob([arr], { type: mime });
-    }
-
-    function buildSingleImagePdfBlob(imgDataUrl, pageW = 842, pageH = 595) {
-      const base64Match = String(imgDataUrl || "").match(/^data:image\/(?:png|jpeg|jpg);base64,(.+)$/i);
-      if (!base64Match) return null;
-      const isJpeg = /^data:image\/(?:jpeg|jpg);base64,/i.test(imgDataUrl);
-      const binStr = atob(base64Match[1]);
-      const imgBytes = new Uint8Array(binStr.length);
-      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
-
-      const imgObj = new Image();
-      return new Promise((resolve) => {
-        imgObj.onload = () => {
-          const natW = imgObj.naturalWidth || 1000;
-          const natH = imgObj.naturalHeight || 600;
-          const margin = 24;
-          const availW = pageW - margin * 2;
-          const availH = pageH - margin * 2;
-          const scale = Math.min(availW / natW, availH / natH);
-          const drawW = (natW * scale).toFixed(2);
-          const drawH = (natH * scale).toFixed(2);
-          const drawX = ((pageW - Number(drawW)) / 2).toFixed(2);
-          const drawY = (pageH - margin - Number(drawH)).toFixed(2);
-
-          const filterName = isJpeg ? "/DCTDecode" : "/FlateDecode";
-          const colorSpace = isJpeg ? "/DeviceRGB" : "/DeviceRGB";
-          const contentStream = `q\n${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm\n/Im0 Do\nQ\n`;
-
-          if (isJpeg) {
-            const pdfParts = [];
-            let byteLength = 0;
-            const pushStr = (s) => {
-              const enc = new TextEncoder().encode(s);
-              pdfParts.push(enc);
-              byteLength += enc.length;
-            };
-            const offsets = [0];
-            pushStr("%PDF-1.4\n");
-
-            offsets.push(byteLength);
-            pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-
-            offsets.push(byteLength);
-            pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-
-            offsets.push(byteLength);
-            pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
-
-            offsets.push(byteLength);
-            pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${natW} /Height ${natH} /ColorSpace ${colorSpace} /BitsPerComponent 8 /Filter ${filterName} /Length ${imgBytes.length} >>\nstream\n`);
-            pdfParts.push(imgBytes);
-            byteLength += imgBytes.length;
-            pushStr("\nendstream\nendobj\n");
-
-            const contentBytes = new TextEncoder().encode(contentStream);
-            offsets.push(byteLength);
-            pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
-            pdfParts.push(contentBytes);
-            byteLength += contentBytes.length;
-            pushStr("endstream\nendobj\n");
-
-            const xrefStart = byteLength;
-            pushStr(`xref\n0 6\n0000000000 65535 f \n`);
-            for (let i = 1; i < offsets.length; i++) {
-              pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
-            }
-            pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-            resolve(new Blob(pdfParts, { type: "application/pdf" }));
-            return;
-          }
-
-          // For PNG: re-encode onto a clean canvas at 1:1 to extract raw RGB pixels and compress via canvas/deflate-free or JPEG fallback
-          const cnv = document.createElement("canvas");
-          cnv.width = natW;
-          cnv.height = natH;
-          const c2d = cnv.getContext("2d");
-          c2d.fillStyle = "#ffffff";
-          c2d.fillRect(0, 0, natW, natH);
-          c2d.drawImage(imgObj, 0, 0);
-          const jpgUrl = cnv.toDataURL("image/jpeg", 0.95);
-          const jpgB64 = jpgUrl.split(",")[1];
-          const jpgBin = atob(jpgB64);
-          const jpgBytes = new Uint8Array(jpgBin.length);
-          for (let i = 0; i < jpgBin.length; i++) jpgBytes[i] = jpgBin.charCodeAt(i);
-
-          const pdfParts = [];
-          let pos = 0;
-          const pushStr = (s) => {
-            const enc = new TextEncoder().encode(s);
-            pdfParts.push(enc);
-            pos += enc.length;
-          };
-          const offsets = [0];
-          pushStr("%PDF-1.4\n");
-          offsets.push(pos);
-          pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-          offsets.push(pos);
-          pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-          offsets.push(pos);
-          pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
-          offsets.push(pos);
-          pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${natW} /Height ${natH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgBytes.length} >>\nstream\n`);
-          pdfParts.push(jpgBytes);
-          pos += jpgBytes.length;
-          pushStr("\nendstream\nendobj\n");
-          const contentBytes = new TextEncoder().encode(contentStream);
-          offsets.push(pos);
-          pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
-          pdfParts.push(contentBytes);
-          pos += contentBytes.length;
-          pushStr("endstream\nendobj\n");
-          const xrefStart = pos;
-          pushStr(`xref\n0 6\n0000000000 65535 f \n`);
-          for (let i = 1; i < offsets.length; i++) {
-            pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
-          }
-          pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-          resolve(new Blob(pdfParts, { type: "application/pdf" }));
-        };
-        imgObj.onerror = () => resolve(null);
-        imgObj.src = imgDataUrl;
-      });
-    }
-
-    function ensureExtension(name, ext) {
-      const cleanExt = ext.startsWith(".") ? ext : `.${ext}`;
-      const base = String(name || "document")
-        .replace(/[^A-Za-z0-9_-]/g, "_")
-        .replace(/_+/g, "_")
-        .replace(/^_+|_+$/g, "") || "expenses_sheet";
-      return `${base}${cleanExt}`;
-    }
-
-    async function downloadOrShareFile(blob, fileName, titleText) {
-      if (!blob) return false;
-      const isPdf = /\.pdf$/i.test(fileName) || blob.type === "application/pdf";
-      const finalName = ensureExtension(
-        String(fileName || "").replace(/\.(pdf|png|jpg|jpeg)$/i, ""),
-        isPdf ? ".pdf" : ".png"
-      );
-      const mimeType = isPdf ? "application/pdf" : (blob.type || "image/png");
-      const typedBlob = blob.type === mimeType ? blob : new Blob([blob], { type: mimeType });
-
-      // Prefer direct browser/WebView file download first when supported so filename & extension (.pdf) are preserved
-      try {
-        const blobUrl = URL.createObjectURL(typedBlob);
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = finalName;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          a.remove();
-          URL.revokeObjectURL(blobUrl);
-        }, 2500);
-      } catch (e) {}
-
-      if (navigator.canShare && navigator.share) {
-        try {
-          const fileObj = new File([typedBlob], finalName, { type: mimeType });
-          if (navigator.canShare({ files: [fileObj] })) {
-            await navigator.share({
-              files: [fileObj],
-              title: finalName,
-              text: finalName
-            });
-            return true;
-          }
-        } catch (err) {
-          if (err && err.name === "AbortError") return true;
-        }
-      }
-      return true;
-    }
-
     window.printExpenseSheetImage = (imgSrc, titleText = "") => {
       if (!imgSrc) return;
       const isUr = (window.appState && window.appState.lang) === "ur";
-      const yearMatch = String(titleText || "").match(/(19|20)\d{2}/);
-      const rawBase = yearMatch ? `expenses_${yearMatch[0]}` : "expenses_sheet";
-      const safeBaseName = ensureExtension(rawBase, ".pdf").replace(/\.pdf$/i, "");
 
       let overlay = document.getElementById("printSheetOverlay");
       if (!overlay) {
@@ -3754,8 +3553,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         <div style="width:100%; max-width:1100px; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; padding:8px 12px; background:#f1f5f9; border-radius:8px; border:1px solid #cbd5e1; flex-wrap:wrap;">
           <strong style="font-size:14px; color:#0f172a;">${titleText || (isUr ? "اخراجات کا پرنٹ" : "Expense Print")}</strong>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" id="savePdfDirectBtn" class="btn btn-sm btn-approve">${isUr ? "PDF ڈاؤن لوڈ" : "Save PDF"}</button>
-            <button type="button" id="saveImgDirectBtn" class="btn btn-sm btn-edit">${isUr ? "تصویر سیو کریں" : "Save Image"}</button>
             <button type="button" id="runSheetPrintNowBtn" class="btn btn-sm btn-secondary">${isUr ? "پرنٹ" : "Print"}</button>
             <button type="button" id="closeSheetPrintOverlayBtn" class="btn btn-sm btn-danger">${window.t("closeBtn")}</button>
           </div>
@@ -3770,42 +3567,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
           setTimeout(() => { document.body.classList.remove("print-single-image-mode"); }, 600);
         }, 120);
       };
-      const savePdfAction = async () => {
-        const pdfBlob = await buildSingleImagePdfBlob(imgSrc);
-        if (pdfBlob) {
-          await downloadOrShareFile(pdfBlob, `${safeBaseName}.pdf`, titleText || "Expenses PDF");
-        } else {
-          runPrintAction();
-        }
-      };
-      const saveImgAction = async () => {
-        try {
-          const imgBlob = dataUrlToBlob(imgSrc);
-          if (!imgBlob) throw new Error("Image data could not be prepared.");
-          const imageFile = new File([imgBlob], `${safeBaseName}.png`, { type: imgBlob.type || "image/png" });
-          if (navigator.canShare && navigator.share && navigator.canShare({ files: [imageFile] })) {
-            await navigator.share({ files: [imageFile], title: titleText || "Expenses Image" });
-          } else {
-            const saved = await downloadOrShareFile(imgBlob, `${safeBaseName}.png`, titleText || "Expenses Image");
-            if (!saved) throw new Error("Download is not supported by this browser.");
-          }
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-          window.showAdminMsg(err && err.message ? err.message : (isUr ? "تصویر محفوظ نہیں ہو سکی۔" : "Image could not be saved."), "error");
-        }
-      };
       const closeOverlayAction = () => {
         document.body.classList.remove("print-single-image-mode");
         overlay.style.display = "none";
         overlay.innerHTML = "";
       };
 
-      const pdfBtn = overlay.querySelector("#savePdfDirectBtn");
-      const imgBtn = overlay.querySelector("#saveImgDirectBtn");
       const runBtn = overlay.querySelector("#runSheetPrintNowBtn");
       const clsBtn = overlay.querySelector("#closeSheetPrintOverlayBtn");
-      if (pdfBtn) pdfBtn.addEventListener("click", savePdfAction);
-      if (imgBtn) imgBtn.addEventListener("click", saveImgAction);
       if (runBtn) runBtn.addEventListener("click", runPrintAction);
       if (clsBtn) clsBtn.addEventListener("click", closeOverlayAction);
     };
@@ -4320,7 +4089,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         ${tablesSectionHtml}
         ${isAdminUser() ? `<div class="ledger-share-bar">
           <button type="button" id="shareClassicExpTableBtn" class="btn btn-primary">${window.t("shareExpTableBtn")}</button>
-          <button type="button" id="downloadLedgerPdfBtn" class="btn btn-edit">${l === "en" ? "Save Tables as PDF" : "ٹیبلز PDF میں محفوظ کریں"}</button>
         </div>` : ""}`;
 
       const ledgerYrEl = el("ledgerYearSelect");
@@ -4398,25 +4166,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         } finally {
           if (el("shareClassicExpTableBtn")) el("shareClassicExpTableBtn").disabled = false;
         }
-      });
-      const ledgerPdfBtn = el("downloadLedgerPdfBtn");
-      if (ledgerPdfBtn) ledgerPdfBtn.addEventListener("click", () => {
-        if (!isAdminUser()) return window.showAdminMsg(window.t("adminOnlyActionError"), "error");
-        const escapeHtml = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
-        const tableForPdf = (title, items, totalLabel, totalValue) => {
-          const rows = items.length ? items.map(it => `<tr><td>${escapeHtml(window.formatDDMMYYYY(it.date))}</td><td dir="auto">${escapeHtml(getLedgerItemDetail(it))}</td><td class="amount">${escapeHtml(formatAmountComma(it.amount))}</td></tr>`).join("") : `<tr><td colspan="3" class="empty">${escapeHtml(window.t("noLedgerEntries"))}</td></tr>`;
-          return `<section><h2>${escapeHtml(title)}</h2><table><thead><tr><th>${escapeHtml(window.t("colShortDate"))}</th><th>${escapeHtml(title.includes("آمدن") || title.toLowerCase().includes("income") ? window.t("colIncDetail") : window.t("colExpDetail"))}</th><th>${escapeHtml(window.t("colAmountShort"))}</th></tr></thead><tbody>${rows}<tr class="total"><td colspan="2">${escapeHtml(totalLabel)}</td><td class="amount">${escapeHtml(formatAmountComma(totalValue))}</td></tr></tbody></table></section>`;
-        };
-        let content = "";
-        if (activeTab === "income_only") content = tableForPdf(l === "en" ? "Income Table" : "آمدن کا ٹیبل", incomeItems, window.t("totalIncSheetLabel"), totalIncome);
-        else if (activeTab === "classic_exp") content = tableForPdf(l === "en" ? "Expense Table" : "اخراجات کا ٹیبل", expenseItems, window.t("totalExpSheetLabel"), totalExpense);
-        else content = tableForPdf(l === "en" ? "Income Table" : "آمدن کا ٹیبل", incomeItems, window.t("totalIncSheetLabel"), totalIncome) + tableForPdf(l === "en" ? "Expense Table" : "اخراجات کا ٹیبل", expenseItems, window.t("totalExpSheetLabel"), totalExpense);
-        const popup = window.open("", "_blank");
-        if (!popup) return window.showAdminMsg(l === "en" ? "Allow pop-ups to save the PDF." : "PDF محفوظ کرنے کے لیے براؤزر میں پاپ اَپ کی اجازت دیں۔", "error");
-        const pageTitle = l === "en" ? `Income and Expense ${scopeLabel}` : `آمدن و اخراجات ${scopeLabel}`;
-        popup.document.open();
-        popup.document.write(`<!doctype html><html lang="${l}" dir="${l === "en" ? "ltr" : "rtl"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(pageTitle)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style> @page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font-family:${l === "en" ? "Poppins,Arial" : "'Noto Nastaliq Urdu',Arial"};color:#111827;margin:0;font-size:12px}header{text-align:center;border-bottom:2px solid #166534;padding:0 0 10px;margin-bottom:14px}h1{font-size:20px;color:#14532d;margin:0 0 5px}h2{font-size:16px;color:#14532d;margin:0 0 8px} .summary{display:flex;justify-content:space-between;gap:12px;margin:10px 0 16px;font-weight:bold}section{margin:0 0 18px;page-break-inside:avoid}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #64748b;padding:7px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}th{background:#dcfce7;color:#14532d;font-weight:bold}td:nth-child(2){text-align:start}.amount{direction:ltr;white-space:nowrap}.total{background:#f1f5f9;font-weight:bold}.empty{padding:14px;color:#64748b}.actions{display:flex;justify-content:center;margin:12px 0}.actions button{padding:8px 16px;background:#15803d;color:white;border:0;border-radius:6px;font-weight:bold}@media print{.actions{display:none}section{break-inside:avoid}}</style></head><body><header><h1>${escapeHtml(l === "en" ? "Milad Administration Dhok Maken" : "میلاد انتظامیہ ڈھوک میکن")}</h1><div>${escapeHtml(pageTitle)}</div></header><div class="summary"><span>${escapeHtml(window.t("currentBalanceLabel"))}: ${escapeHtml(formatAmountComma(currentBalance))}</span><span>${escapeHtml(window.t("totalIncomeLabel"))}: ${escapeHtml(formatAmountComma(totalIncome))}</span><span>${escapeHtml(window.t("totalExpenseLabel"))}: ${escapeHtml(formatAmountComma(totalExpense))}</span></div>${content}<div class="actions"><button onclick="window.print()">${l === "en" ? "Print / Save as PDF" : "پرنٹ کریں / PDF محفوظ کریں"}</button></div><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));<\/script></body></html>`);
-        popup.document.close();
       });
       if (silent && prevScrollY > 0) requestAnimationFrame(() => window.scrollTo({ top: prevScrollY, behavior: "instant" }));
     }

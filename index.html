@@ -3915,10 +3915,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
     function generateExpenseTableImageDataUrl(item, lang) {
       const yrLabel = item.year || "";
-      const isUr = lang !== "en";
-      const tableTitle = isUr
-        ? `سال ${yrLabel}ء کی تفصیلات`
-        : (item.titleEn || `Details of Year ${yrLabel}`);
+      const tableTitle = `سال ${yrLabel}ء کی تفصیلات`;
       const rows = Array.isArray(item.rows) ? item.rows : [];
       const totalVal = Number(item.totalAmount || rows.reduce((s, r) => s + Number(r.amount || 0), 0));
 
@@ -4030,9 +4027,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         ctx.font = "800 14.5px 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(window.t("colShortDate"), xDate + colDateW / 2, curY + headerH / 2);
-        ctx.fillText(window.t("colExpDetail"), xDetail + colDetailW / 2, curY + headerH / 2);
-        ctx.fillText(window.t("colAmountShort"), xAmt + colAmtW / 2, curY + headerH / 2);
+        ctx.fillText("تاریخ", xDate + colDateW / 2, curY + headerH / 2);
+        ctx.fillText("اخراجات کی تفصیل", xDetail + colDetailW / 2, curY + headerH / 2);
+        ctx.fillText("رقم", xAmt + colAmtW / 2, curY + headerH / 2);
 
         curY += headerH;
         halfRows.forEach((r) => {
@@ -4075,7 +4072,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
           ctx.textAlign = "center";
           const labelSpanW = halfW - colAmtW;
           const labelCenterX = hx + colAmtW + labelSpanW / 2;
-          ctx.fillText(isUr ? "کل رقم" : "Total Amount", labelCenterX, curY + totalRowH / 2);
+          ctx.fillText("کل رقم", labelCenterX, curY + totalRowH / 2);
 
           ctx.font = "900 16px 'Segoe UI', Tahoma, sans-serif";
           ctx.fillText(formatAmountComma(totalVal), xAmt + colAmtW / 2, curY + totalRowH / 2);
@@ -4127,8 +4124,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
         if (isExpCol && item.isFullTable && Array.isArray(item.rows)) {
           const yrLabel = item.year || "";
-          const tableTitle = l === "en" ? (item.titleEn || `Expenses of Year ${yrLabel}`) : (item.title || `سال ${yrLabel}ء کے اخراجات`);
-          const tableImgSrc = generateExpenseTableImageDataUrl(item, l);
+          const tableTitle = `سال ${yrLabel}ء کے اخراجات`;
+          const tableImgSrc = generateExpenseTableImageDataUrl(item);
           const printLabel = l === "en" ? "Print" : "پرنٹ";
           const cardActions = isAdminUser()
             ? `<div class="card-action-btns">${visToggleBtnHtml}<button type="button" class="btn btn-sm btn-edit" data-print-exp-id="${item.id}">${printLabel}</button><button type="button" class="btn btn-sm btn-danger" data-del-col="${colName}" data-del-id="${item.id}">${window.t("deleteBtn")}</button></div>`

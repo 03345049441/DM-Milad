@@ -635,7 +635,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
     .header-actions {
       display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 9px !important;
       margin-top: 4px !important;
     }
@@ -1067,7 +1067,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
             </div>
           </div>
           <div id="mainMenuControls" class="header-actions">
-            <button type="button" id="portalRefreshBtn" class="btn btn-refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg><span>Refresh</span></button>
             <button type="button" id="portalLangBtn" class="btn btn-secondary">اردو</button>
             <button type="button" id="logoutBtn" class="btn btn-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Logout</span></button>
           </div>
@@ -1276,7 +1275,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         tabLogin: "Login", tabRegister: "Create Account", loginPhone: "Phone Number", loginPass: "Password", lblSelectAccountRole: "Select Account", loginBtn: "Login",
         regName: "Full Name", regPhone: "Phone Number", regPass: "Password", regConfirmPass: "Confirm Password", regRole: "Account Type", regPhoto: "Profile Photo (Optional)",
         roleSelect: "Select Type", rolePublic: "Public", roleMgmt: "Management (Admin approval required)", roleAbroad: "Abroad (Admin approval required)", registerBtn: "Create Account", logoutBtn: "Logout", loading: "Loading...",
-        secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Income & Expense Accounts", accountsLedgerTitle: "Annual Income & Expense Accounts",
+        secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Income & Expense", accountsLedgerTitle: "Annual Income & Expense Accounts",
         currentBalanceLabel: "Current Available Balance", allYearsOption: "All Years (Overall)", totalIncomeLabel: "Total Income", totalExpenseLabel: "Total Expenses", selectLedgerYear: "Select Year:", addIncomeEntryBtn: "+ Add Income", addExpenseEntryBtn: "+ Add Expense",
         tabIncomeOnlyTable: "Income Table (Yearly)", tabClassicExpenseSheet: "Expense Table (Yearly)", colShortDate: "Date", colExpDetail: "Expense Detail", colIncDetail: "Income Detail", colAmountShort: "Amount",
         totalExpSheetLabel: "Total Expenses", totalIncSheetLabel: "Total Income", yearSheetHeading: "Expenses of Year {year}", yearIncomeHeading: "Income of Year {year}", incomeHeaderCol: "Income Table", expenseHeaderCol: "Expense Table",
@@ -2985,7 +2984,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       document.documentElement.lang = l; document.documentElement.dir = isUr ? "rtl" : "ltr"; document.body.dir = isUr ? "rtl" : "ltr";
       el("appTitle").textContent = window.t("appHeading");
       if (el("portalAppTitle")) el("portalAppTitle").textContent = window.t("appHeading");
-      el("portalRefreshBtn").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg><span>${window.t("refreshBtn")}</span>`;
       el("openAddWindowBtn").textContent = window.t("addBtn");
       if (el("headerBackBtn")) el("headerBackBtn").textContent = window.t("backNavBtn");
       if (el("notifOpenBtn")) el("notifOpenBtn").textContent = window.t("openAlertBtn");
@@ -3039,7 +3037,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       if (btn) btn.disabled = true;
       reloadAppBypassCache(isPortal);
     }
-    el("portalRefreshBtn").addEventListener("click", () => handleManualRefresh(true));
     el("tabLogin").addEventListener("click", () => {
       el("tabLogin").classList.add("active"); el("tabRegister").classList.remove("active");
       el("loginBox").style.display = "block"; el("registerForm").style.display = "none"; el("authMsg").className = "msg";

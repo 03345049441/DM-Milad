@@ -669,8 +669,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
     #roleMenu .menu-btn {
       position: relative !important;
-      min-height: 86px !important;
-      padding: 15px 14px !important;
+      min-height: 64px !important;
+      padding: 10px 12px !important;
       background: #fbf8ef !important;
       border: 1.5px solid #d4b26a !important;
       border-bottom: 2px solid #c6a154 !important;
@@ -690,7 +690,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
 
     #roleMenu .menu-btn::after { display: none !important; }
-    #roleMenu .menu-btn:last-child:nth-child(odd) { grid-column: 1 / -1 !important; justify-content: center !important; min-height: 78px !important; }
+    #roleMenu .menu-btn:last-child:nth-child(odd) { grid-column: 1 / -1 !important; justify-content: center !important; min-height: 60px !important; }
 
     #roleMenu .menu-btn .menu-icon-badge {
       width: 46px !important;
@@ -707,7 +707,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
 
     #roleMenu .menu-btn .menu-icon-badge svg { width: 20px !important; height: 20px !important; stroke-width: 2.2 !important; }
-    #roleMenu .menu-btn .menu-label-text { font-weight: 900 !important; color: #10241a !important; word-spacing: normal !important; }
+    #roleMenu .menu-btn .menu-label-text { font-weight: 900 !important; color: #10241a !important; word-spacing: 100vw !important; }
 
     #roleMenu .menu-btn:hover { background: #f8f3e4 !important; border-color: #c5a15b !important; transform: translateY(-1px) !important; box-shadow: 0 6px 14px rgba(180, 146, 74, 0.15) !important; }
     #roleMenu .menu-btn.active { background: linear-gradient(135deg, #145e3c 0%, #0b3b27 100%) !important; border-color: #c5a15b !important; color: #ffffff !important; }
@@ -727,7 +727,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
     @media (max-width: 390px) {
       #roleMenu.menu-grid { gap: 8px !important; }
-      #roleMenu .menu-btn { padding: 10px 9px !important; gap: 8px !important; font-size: 13.5px !important; min-height: 72px !important; }
+      #roleMenu .menu-btn { padding: 8px 9px !important; gap: 8px !important; font-size: 13px !important; min-height: 58px !important; }
       #roleMenu .menu-btn .menu-icon-badge { width: 36px !important; height: 36px !important; min-width: 36px !important; }
     }
     button:not(.menu-btn):not(.cal-day-btn):not(.custom-year-option):not(.custom-year-trigger) { border-radius: 999px !important; }
@@ -811,8 +811,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       box-shadow: 0 4px 10px rgba(155, 29, 34, 0.25) !important;
     }
     #roleMenu .menu-btn {
-      min-height: 82px !important;
-      padding: 13px 13px !important;
+      min-height: 64px !important;
+      padding: 10px 12px !important;
       background: linear-gradient(180deg, #fcfaf2 0%, #f8f4e8 100%) !important;
       border: 1.5px solid #d5b777 !important;
       border-bottom: 2px solid #c9a760 !important;
@@ -824,18 +824,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       box-shadow: 0 3px 9px rgba(180, 146, 74, 0.08) !important;
     }
     #roleMenu .menu-btn .menu-icon-badge {
-      width: 42px !important;
-      height: 42px !important;
-      min-width: 42px !important;
-      border-radius: 13px !important;
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      border-radius: 11px !important;
       background: #144d32 !important;
       border: 1px solid #0e3a25 !important;
       color: #ffffff !important;
       box-shadow: 0 2px 6px rgba(14, 58, 37, 0.18) !important;
     }
     #roleMenu .menu-btn .menu-icon-badge svg {
-      width: 21px !important;
-      height: 21px !important;
+      width: 19px !important;
+      height: 19px !important;
       stroke: #ffffff !important;
       stroke-width: 2.1 !important;
     }
@@ -1233,7 +1233,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         tabLogin: "لاگ ان", tabRegister: "نیا اکاؤنٹ", loginPhone: "فون نمبر", loginPass: "پاس ورڈ", lblSelectAccountRole: "اکاؤنٹ منتخب کریں", loginBtn: "لاگ ان کریں",
         regName: "پورا نام", regPhone: "فون نمبر", regPass: "پاس ورڈ", regConfirmPass: "پاس ورڈ کی تصدیق (دوبارہ لکھیں)", regRole: "اکاؤنٹ کی قسم", regPhoto: "پروفائل تصویر (اختیاری)",
         roleSelect: "منتخب کریں", rolePublic: "عام عوام", roleMgmt: "انتظامیہ (ایڈمن منظوری درکار)", roleAbroad: "بیرونِ ملک (ایڈمن منظوری درکار)", registerBtn: "اکاؤنٹ بنائیں", logoutBtn: "لاگ آؤٹ", loading: "لوڈ ہو رہا ہے...",
-        secPhotos: "تصاویر", secVideos: "ویڈیوز", secFunds: "فنڈز کی تفصیل", secExpenses: "اخراجات کی تفصیل", secAccountsLedger: "چندہ و<br>اخراجات", accountsLedgerTitle: "چندہ و اخراجات کا سالانہ حساب",
+        secPhotos: "تصاویر", secVideos: "ویڈیوز", secFunds: "فنڈز کی تفصیل", secExpenses: "اخراجات کی تفصیل", secAccountsLedger: "چندہ و اخراجات", accountsLedgerTitle: "چندہ و اخراجات کا سالانہ حساب",
         currentBalanceLabel: "موجودہ بقایا رقم", allYearsOption: "تمام سال (مجموعی)", totalIncomeLabel: "کل چندہ", totalExpenseLabel: "کل اخراجات", selectLedgerYear: "سال منتخب کریں:", addIncomeEntryBtn: "+ چندہ لکھیں", addExpenseEntryBtn: "+ اخراجات لکھیں",
         tabIncomeOnlyTable: "چندہ کا ٹیبل (سالانہ)", tabClassicExpenseSheet: "اخراجات کا ٹیبل (سالانہ)", colShortDate: "تاریخ", colExpDetail: "اخراجات کی تفصیل", colIncDetail: "چندہ کی تفصیل", colAmountShort: "رقم",
         totalExpSheetLabel: "مجموعی اخراجات", totalIncSheetLabel: "مجموعی چندہ", yearSheetHeading: "سال {year}ء کے اخراجات", yearIncomeHeading: "سال {year}ء کی چندہ", incomeHeaderCol: "چندہ کا ٹیبل", expenseHeaderCol: "اخراجات کا ٹیبل",
@@ -1275,7 +1275,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         tabLogin: "Login", tabRegister: "Create Account", loginPhone: "Phone Number", loginPass: "Password", lblSelectAccountRole: "Select Account", loginBtn: "Login",
         regName: "Full Name", regPhone: "Phone Number", regPass: "Password", regConfirmPass: "Confirm Password", regRole: "Account Type", regPhoto: "Profile Photo (Optional)",
         roleSelect: "Select Type", rolePublic: "Public", roleMgmt: "Management (Admin approval required)", roleAbroad: "Abroad (Admin approval required)", registerBtn: "Create Account", logoutBtn: "Logout", loading: "Loading...",
-        secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Funds &<br>Expenses", accountsLedgerTitle: "Annual Funds & Expense Accounts",
+        secPhotos: "Photos", secVideos: "Videos", secFunds: "Funds Details", secExpenses: "Expenses Detail", secAccountsLedger: "Funds & Expense", accountsLedgerTitle: "Annual Funds & Expense Accounts",
         currentBalanceLabel: "Current Available Balance", allYearsOption: "All Years (Overall)", totalIncomeLabel: "Total Funds", totalExpenseLabel: "Total Expenses", selectLedgerYear: "Select Year:", addIncomeEntryBtn: "+ Add Funds", addExpenseEntryBtn: "+ Add Expense",
         tabIncomeOnlyTable: "Funds Table (Yearly)", tabClassicExpenseSheet: "Expense Table (Yearly)", colShortDate: "Date", colExpDetail: "Expense Detail", colIncDetail: "Funds Detail", colAmountShort: "Amount",
         totalExpSheetLabel: "Total Expenses", totalIncSheetLabel: "Total Funds", yearSheetHeading: "Expenses of Year {year}", yearIncomeHeading: "Funds of Year {year}", incomeHeaderCol: "Funds Table", expenseHeaderCol: "Expense Table",

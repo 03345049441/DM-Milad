@@ -71,4 +71,56 @@ public class ReminderWorker extends Worker {
         if (member == null) return Result.success();
 
         // Only 5th and 6th of the month (6th is a second chance if there was no internet on the 5th)
-        Calendar cal = Calendar.get
+        Calendar cal = Calendar.getInstance();
+        int day = cal.get(Calendar.DAY_OF_MONTH);
+        if (day != 5 && day != 6) return Result.success();
+
+        // Only one reminder per month
+        String ym = cal.get(Calendar.YEAR) + "-" + (cal.get(Calendar.MONTH) + 1);
+        SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (ym.equals(sp.getString(KEY_NOTIFIED, ""))) return Result.success();
+
+        try {
+            boolean pending = FundChecker.isPending(member);
+            if (pending && showNotification(c)) {
+                sp.edit().putString(KEY_NOTIFIED, ym).apply();
+            }
+            return Result.success();
+        } catch (Exception e) {
+            // No internet or server problem: try again later
+            return Result.retry();
+        }
+    }
+
+    // Returns true if the notification was shown.
+    private static boolean showNotification(Context c) {
+        if (!NotificationManagerCompat.from(c).areNotificationsEnabled()) return false;
+        if (Build.VERSION.SDK_INT >= 33
+                && ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return false;
+        }
+
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel ch = new NotificationChannel(
+                    CHANNEL_ID, "فنڈ کی یاد دہانی", NotificationManager.IMPORTANCE_HIGH);
+            nm.createNotificationChannel(ch);
+        }
+
+        Intent intent = new Intent(c, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(
+                c, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(c, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("DM Milad")
+                .setContentText("اس مہینے کا فنڈ جمع کرنا ہے")
+                .setContentIntent(pi)
+                .setAutoCancel(true);
+
+        nm.notify(1001, builder.build());
+        return true;
+    }
+}

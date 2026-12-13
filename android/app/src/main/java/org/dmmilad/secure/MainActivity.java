@@ -17,6 +17,7 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -161,6 +162,21 @@ public class MainActivity extends FragmentActivity {
 
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient() {
+            // WhatsApp and other app links open in their own app, not inside this screen
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl().toString();
+                boolean web = url.startsWith("http://") || url.startsWith("https://");
+                boolean whatsapp = url.contains("wa.me/") || url.contains("api.whatsapp.com");
+                if (web && !whatsapp) return false;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "واٹس ایپ انسٹال نہیں ہے", Toast.LENGTH_LONG).show();
+                }
+                return true;
+            }
+
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);

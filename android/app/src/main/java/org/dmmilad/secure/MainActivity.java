@@ -9,6 +9,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.content.SharedPreferences;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.URLUtil;
@@ -27,8 +28,22 @@ public class MainActivity extends FragmentActivity {
     private static final String APP_URL = "https://03345049441.github.io/DM-Milad/";
     private static final int FILE_REQ = 1001;
 
+    private static final String SESSION_PREFS = "session_prefs";
+    private static final long LOGOUT_AFTER_MS = 5L * 60L * 1000L; // 5 minutes away = logout
+    private static boolean processAlive = false;   // false when the app process has just started
+
     private WebView web;
     private ValueCallback<Uri[]> filePathCallback;
+    private boolean logoutOnLoad = false;
+
+    private SharedPreferences session() {
+        return getSharedPreferences(SESSION_PREFS, Context.MODE_PRIVATE);
+    }
+
+    // Runs the web page's logout (used for 5-minute and app-closed logout)
+    private void webLogout() {
+        js("window.autoLogout && window.autoLogout()");
+    }
 
     // Methods the web page can call: AndroidBridge.xxx(...)
     public class Bridge {
@@ -136,7 +151,16 @@ public class MainActivity extends FragmentActivity {
         s.setAllowFileAccess(false);
 
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if (logoutOnLoad) {
+                    logoutOnLoad = false;
+                    view.postDelayed(MainActivity.this::webLogout, 2000);
+                }
+            }
+        });
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -173,6 +197,11 @@ public class MainActivity extends FragmentActivity {
             }
         });
 
+        boolean closedBefore = session().getBoolean("force_logout", false);
+        session().edit().remove("force_logout").apply();
+        logoutOnLoad = !processAlive || closedBefore;
+        processAlive = true;
+
         // Notification permission (Android 13 and above)
         if (Build.VERSION.SDK_INT >= 33
                 && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
@@ -184,6 +213,31 @@ public class MainActivity extends FragmentActivity {
         ReminderWorker.schedule(this);
 
         web.loadUrl(APP_URL);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        session().edit().putLong("stopped_at", System.currentTimeMillis()).apply();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        long stoppedAt = session().getLong("stopped_at", 0);
+        session().edit().putLong("stopped_at", 0).apply();
+        if (stoppedAt > 0 && System.currentTimeMillis() - stoppedAt >= LOGOUT_AFTER_MS) {
+            webLogout();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        // Closed from the recent apps list or with the back button: log out next time
+        if (!isChangingConfigurations()) {
+            session().edit().putBoolean("force_logout", true).apply();
+        }
+        super.onDestroy();
     }
 
     @Override

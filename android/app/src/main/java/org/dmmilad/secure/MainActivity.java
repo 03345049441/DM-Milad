@@ -18,7 +18,15 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
+import android.view.Gravity;
+import android.view.View;
+import android.graphics.Color;
+
+import java.io.File;
 
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
@@ -35,6 +43,7 @@ public class MainActivity extends FragmentActivity {
     private WebView web;
     private ValueCallback<Uri[]> filePathCallback;
     private boolean logoutOnLoad = false;
+    private View updateOverlay;   // shown when a newer version is published
 
     private SharedPreferences session() {
         return getSharedPreferences(SESSION_PREFS, Context.MODE_PRIVATE);
@@ -216,6 +225,80 @@ public class MainActivity extends FragmentActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (updateOverlay == null) {
+            UpdateChecker.check(this, new UpdateChecker.Listener() {
+                @Override
+                public void onNewVersion(String apkUrl) {
+                    showUpdateOverlay(apkUrl);
+                }
+
+                @Override
+                public void onNoUpdate() {
+                }
+            });
+        }
+    }
+
+    // Full-screen update screen: no other button works until the update is installed
+    private void showUpdateOverlay(final String apkUrl) {
+        if (updateOverlay != null) return;
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.WHITE);
+        box.setClickable(true);
+        int pad = (int) (24 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad, pad, pad);
+
+        TextView msg = new TextView(this);
+        msg.setText("ایپ کا نیا ورژن آ گیا ہے، اسے اپڈیٹ کریں");
+        msg.setTextSize(18);
+        msg.setTextColor(Color.BLACK);
+        msg.setGravity(Gravity.CENTER);
+        box.addView(msg);
+
+        final Button btn = new Button(this);
+        btn.setText("اپڈیٹ");
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = pad;
+        box.addView(btn, lp);
+
+        btn.setOnClickListener(v -> {
+            btn.setEnabled(false);
+            btn.setText("ڈاؤنلوڈ ہو رہی ہے...");
+            UpdateChecker.download(MainActivity.this, apkUrl, new UpdateChecker.DownloadListener() {
+                @Override
+                public void onProgress(int percent) {
+                    btn.setText("ڈاؤنلوڈ ہو رہی ہے... " + percent + "%");
+                }
+
+                @Override
+                public void onDone(File apk) {
+                    btn.setEnabled(true);
+                    boolean started = UpdateChecker.install(MainActivity.this, apk);
+                    btn.setText(started ? "اپڈیٹ کریں" : "اجازت دے کر دوبارہ اپڈیٹ دبائیں");
+                }
+
+                @Override
+                public void onFail(String message) {
+                    btn.setEnabled(true);
+                    btn.setText("دوبارہ کوشش کریں");
+                    Toast.makeText(MainActivity.this, "ڈاؤنلوڈ میں مسئلہ: " + message, Toast.LENGTH_LONG).show();
+                }
+            });
+        });
+
+        updateOverlay = box;
+        addContentView(box, new android.view.ViewGroup.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    @Override
     protected void onStop() {
         super.onStop();
         session().edit().putLong("stopped_at", System.currentTimeMillis()).apply();
@@ -253,6 +336,7 @@ public class MainActivity extends FragmentActivity {
 
     @Override
     public void onBackPressed() {
+        if (updateOverlay != null) return; // update is required: back does nothing
         if (web != null && web.canGoBack()) web.goBack();
         else super.onBackPressed();
     }

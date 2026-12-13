@@ -5,6 +5,8 @@ on:
     paths:
       - 'android/**'
       - '.github/workflows/build-apk.yml'
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,8 +25,18 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          BUILD_NUMBER: ${{ github.run_number }}
         run: gradle assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: DMMilad-APK
           path: android/app/build/outputs/apk/release/app-release.apk
+      - name: Publish update to repository
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk DMMilad.apk
+          printf '{"versionCode": %s, "versionName": "2.%s", "apk": "DMMilad.apk"}\n' "${{ github.run_number }}" "${{ github.run_number }}" > version.json
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add DMMilad.apk version.json
+          git commit -m "Publish APK build ${{ github.run_number }}" || echo "No changes"
+          git push

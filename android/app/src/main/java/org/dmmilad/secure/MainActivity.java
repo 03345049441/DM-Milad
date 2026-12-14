@@ -350,10 +350,26 @@ public class MainActivity extends FragmentActivity {
         }
     }
 
+    private long lastBackAt = 0;
+
     @Override
     public void onBackPressed() {
         if (updateOverlay != null) return; // update is required: back does nothing
-        if (web != null && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (web == null) {
+            super.onBackPressed();
+            return;
+        }
+        // First, let the web page close an open section (returns "true" if it did)
+        web.evaluateJavascript("window.nativeBack ? window.nativeBack() : false", value -> {
+            if ("true".equals(value)) return;
+            // On the main page: second back within 2 seconds closes the app
+            long now = System.currentTimeMillis();
+            if (now - lastBackAt < 2000) {
+                finish();
+            } else {
+                lastBackAt = now;
+                Toast.makeText(MainActivity.this, "ایپ بند کرنے کے لیے دوبارہ دبائیں", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

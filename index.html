@@ -1124,7 +1124,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     </div>
   </div>
   <script>
-window.MILAD_BUILD = "43";
+window.MILAD_BUILD = "44";
 
     window.getSectionSvgIcon = function(key) {
       const icons = {
@@ -3939,12 +3939,12 @@ window.MILAD_BUILD = "43";
       return ur ? {
         funds: "فنڈ کی تفصیل", members: "رجسٹرڈ ممبران", back: "← واپس", total: "کل رجسٹرڈ ممبران",
         mgmt: "انتظامیہ", abroad: "بیرونِ ملک", pub: "عوام", name: "ممبر", phone: "فون",
-        fund: "ماہانہ فنڈ", pass: "پاس ورڈ", status: "سٹیٹس", reset: "پاس ورڈ ری سیٹ", del: "مستقل حذف",
+        fund: "ماہانہ فنڈ", pass: "پاس ورڈ", status: "سٹیٹس", reset: "ری سیٹ", del: "مستقل حذف",
         delConfirm: "کیا آپ واقعی اس ممبر کو مستقل طور پر حذف کرنا چاہتے ہیں؟", yes: "حذف کریں", no: "منسوخ"
       } : {
         funds: "Funds Details", members: "Registered Members", back: "← Back", total: "Total registered members",
         mgmt: "Management", abroad: "Abroad", pub: "Public", name: "Member", phone: "Phone",
-        fund: "Monthly fund", pass: "Password", status: "Status", reset: "Reset password", del: "Delete permanently",
+        fund: "Monthly fund", pass: "Password", status: "Status", reset: "Reset", del: "Delete permanently",
         delConfirm: "Do you really want to delete this member permanently?", yes: "Delete", no: "Cancel"
       };
     }
@@ -4021,10 +4021,21 @@ window.MILAD_BUILD = "43";
     // Android back gesture: close the open section first (returns true if something was closed)
     window.nativeBack = () => {
       const sw = document.getElementById("sectionWindow");
-      const back = document.getElementById("popupSectionBackBtn") || document.getElementById("headerBackBtn");
-      if (sw && sw.style.display !== "none" && back) { back.click(); return true; }
+      if (!sw || sw.style.display === "none") return false;
+      const innerBack = sw.querySelector('[data-fm-tab=""]');
+      if (innerBack && window.appState.activeFundsMembersTab) { innerBack.click(); return true; }
+      const back = document.getElementById("popupSectionBackBtn") || document.getElementById("popupSectionCloseBtn");
+      if (back) { back.click(); return true; }
       return false;
     };
+    // Close button of the section window shows a home icon
+    (function setHomeIcon() {
+      const hb = document.getElementById("popupSectionCloseBtn");
+      if (!hb) return;
+      hb.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
+      hb.title = "Home";
+      hb.setAttribute("aria-label", "Home");
+    })();
     function isAdminUser() { return Boolean(window.appState.currentUser && window.appState.currentUser.role === "admin"); }
     function tsVal(docData) {
       if (!docData) return 0;
@@ -5004,12 +5015,12 @@ window.MILAD_BUILD = "43";
       const ML = membersLabels(ur);
       const navHtml = !activeSubTab
         ? `<div id="adminSummaryBox"></div><div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;"><button type="button" class="btn btn-primary" style="width:100%; padding:16px; font-size:16px;" data-fm-tab="funds">${ML.funds}</button><button type="button" class="btn btn-primary" style="width:100%; padding:16px; font-size:16px;" data-fm-tab="members">${ML.members}</button></div>`
-        : `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:8px 0 12px;"><button type="button" class="btn btn-secondary" data-fm-tab="">${ML.back}</button><span style="font-weight:600;">${activeSubTab === "funds" ? ML.funds : ML.members}</span></div>`;
+        : `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:8px 0 12px;"><div style="display:flex; align-items:center; gap:10px;"><span style="font-size:18px; font-weight:600; color:var(--text-primary);">${activeSubTab === "funds" ? ML.funds : ML.members}</span>${activeSubTab === "members" ? `<span style="background:#e6f2ec; color:#145e3c; border-radius:999px; padding:2px 12px; font-weight:600;">${allMembers.length}</span>` : ""}</div></div><button type="button" data-fm-tab="" style="display:none;"></button>`;
       let bodyHtml = "";
       if (activeSubTab === "funds") {
         bodyHtml = `<div><h4>${window.t("admFundsTableTitle")}</h4><div id="rabiBox"></div><div class="filter-panel-box"><div class="filter-grid-2"><div class="field" style="margin-bottom:0;"><label for="fundsViewSearchInput">${window.t("lblFundSearch")}</label><input id="fundsViewSearchInput" type="search" value="${String(window.appState.fundMemberSearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${window.t("fundSearchPlaceholder")}" /></div><div class="field" style="margin-bottom:0;"><label for="fundsViewMemberSelect">${window.t("lblFundSelectFilter")}</label><select id="fundsViewMemberSelect"></select></div></div></div><div id="fundsFilteredResultsHost"></div></div>`;
       } else if (activeSubTab === "members") {
-        bodyHtml = `<div><div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;"><span style="font-size:14px; color:var(--text-secondary);">${ML.total}</span><span style="font-size:26px; font-weight:500; color:var(--text-primary);">${allMembers.length}</span></div><div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${["management","abroad","public"].map((g) => `<button type="button" class="btn btn-sm ${(window.appState.memberGroup || "management") === g ? "btn-primary" : "btn-secondary"}" data-grp="${g}">${g === "management" ? ML.mgmt : g === "abroad" ? ML.abroad : ML.pub}</button>`).join("")}</div><div id="membersGridBox"></div></div>`;
+        bodyHtml = `<div><div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${["management","abroad","public"].map((g) => `<button type="button" class="btn btn-sm ${(window.appState.memberGroup || "management") === g ? "btn-primary" : "btn-secondary"}" data-grp="${g}">${g === "management" ? ML.mgmt : g === "abroad" ? ML.abroad : ML.pub}</button>`).join("")}</div><div id="membersGridBox"></div></div>`;
       }
       area.innerHTML = navHtml + bodyHtml;
 

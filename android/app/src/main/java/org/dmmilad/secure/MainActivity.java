@@ -58,6 +58,12 @@ public class MainActivity extends FragmentActivity {
     // Methods the web page can call: AndroidBridge.xxx(...)
     public class Bridge {
 
+        // The web page reports whether a section window is open (used by the back button)
+        @JavascriptInterface
+        public void setBackState(boolean open) {
+            sectionOpen = open;
+        }
+
         @JavascriptInterface
         public void setSecure(final boolean on) {
             runOnUiThread(() -> applySecure(on));
@@ -355,21 +361,18 @@ public class MainActivity extends FragmentActivity {
     @Override
     public void onBackPressed() {
         if (updateOverlay != null) return; // update is required: back does nothing
-        if (web == null) {
-            super.onBackPressed();
+        if (sectionOpen) {
+            // A section is open: the web page goes one step back (no waiting)
+            js("window.nativeBack && window.nativeBack()");
             return;
         }
-        // First, let the web page close an open section (returns "true" if it did)
-        web.evaluateJavascript("window.nativeBack ? window.nativeBack() : false", value -> {
-            if ("true".equals(value)) return;
-            // On the main page: second back within 2 seconds closes the app
-            long now = System.currentTimeMillis();
-            if (now - lastBackAt < 2000) {
-                finish();
-            } else {
-                lastBackAt = now;
-                Toast.makeText(MainActivity.this, "ایپ بند کرنے کے لیے دوبارہ دبائیں", Toast.LENGTH_SHORT).show();
-            }
-        });
+        // Main page: a second back within 2 seconds closes the app
+        long now = System.currentTimeMillis();
+        if (now - lastBackAt < 2000) {
+            finish();
+        } else {
+            lastBackAt = now;
+            Toast.makeText(this, "ایپ بند کرنے کے لیے دوبارہ دبائیں", Toast.LENGTH_SHORT).show();
+        }
     }
 }

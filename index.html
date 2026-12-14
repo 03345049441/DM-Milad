@@ -1124,7 +1124,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     </div>
   </div>
   <script>
-window.MILAD_BUILD = "44";
+window.MILAD_BUILD = "45";
 
     window.getSectionSvgIcon = function(key) {
       const icons = {
@@ -3951,19 +3951,27 @@ window.MILAD_BUILD = "44";
     function switchHtml(id, checked, attr) {
       return `<label style="position:relative; display:inline-block; width:44px; height:26px; cursor:pointer; vertical-align:middle;"><input type="checkbox" ${attr}="${id}" ${checked ? "checked" : ""} style="position:absolute; opacity:0; width:0; height:0;" /><span style="position:absolute; inset:0; background:${checked ? "#145e3c" : "#d6d3c4"}; border-radius:13px;"></span><span style="position:absolute; top:3px; left:${checked ? "21px" : "3px"}; width:20px; height:20px; background:#fff; border-radius:50%; box-shadow:0 1px 2px rgba(0,0,0,.25);"></span></label>`;
     }
-    // Members window: one column per member, first column (labels) stays on screen while scrolling
+    // Members window: one column per member; first column stays on screen while scrolling
     function renderMembersWindow(area, members) {
       const ur = window.appState.lang !== "en";
       const ML = membersLabels(ur);
       const grp = window.appState.memberGroup || "management";
       const box = document.getElementById("membersGridBox");
       if (!box) return;
-      const list = members.filter((m) => m.role === grp);
+      // Counts in the badges
+      ["management", "abroad", "public"].forEach((g) => {
+        const c = document.querySelector('[data-grp-count="' + g + '"]');
+        if (c) c.textContent = members.filter((x) => x.role === g).length;
+      });
+      const cnt = document.getElementById("membersCountBadge");
+      if (cnt) cnt.textContent = members.length;
+
+      const list = members.filter((x) => x.role === grp);
       const showFund = grp !== "abroad";
-      const head = (label) => `<th style="position:sticky; ${ur ? "right" : "left"}:0; z-index:2; background:#e6f2ec; padding:10px; min-width:110px; border:1px solid var(--border); font-weight:600; color:#145e3c; white-space:nowrap; text-align:${ur ? "right" : "left"};">${label}</th>`;
-      const cell = (html) => `<td style="padding:10px; min-width:140px; border:1px solid var(--border); text-align:center; vertical-align:middle; background:var(--surface-2);">${html}</td>`;
-      let rows = "";
-      rows += `<tr>${head(ML.name)}${list.map((m) => cell(esc(m.name || "-"))).join("")}</tr>`;
+      const line = "#b9b29a";
+      const head = (label) => `<th style="position:sticky; ${ur ? "right" : "left"}:0; z-index:2; background:#dcefe5; padding:10px; min-width:120px; border:1px solid ${line}; font-weight:700; color:#145e3c; white-space:nowrap; text-align:${ur ? "right" : "left"};">${label}</th>`;
+      const cell = (html, bg) => `<td style="padding:10px; min-width:140px; border:1px solid ${line}; text-align:center; vertical-align:middle; background:${bg || "#ffffff"};">${html}</td>`;
+      let rows = `<tr>${head(ML.name)}${list.map((m) => cell(`<b>${esc(m.name || "-")}</b>`, "#e9f6ef")).join("")}</tr>`;
       rows += `<tr>${head(ML.phone)}${list.map((m) => cell(esc(m.phone || "-"))).join("")}</tr>`;
       if (showFund) rows += `<tr>${head(ML.fund)}${list.map((m) => cell(switchHtml(m.id, m.monthlyFund !== false, "data-fund-switch"))).join("")}</tr>`;
       rows += `<tr>${head(ML.pass)}${list.map((m) => cell(`<button type="button" class="btn btn-sm btn-secondary" data-reset-id="${m.id}">${ML.reset}</button>`)).join("")}</tr>`;
@@ -3973,21 +3981,21 @@ window.MILAD_BUILD = "44";
         return cell(`<div>${switchHtml(m.id, active, "data-status-switch")}</div>${del}`);
       }).join("")}</tr>`;
       box.innerHTML = list.length
-        ? `<div style="overflow-x:auto; border:1px solid var(--border); border-radius:10px; direction:${ur ? "rtl" : "ltr"};"><table style="border-collapse:collapse;"><tbody>${rows}</tbody></table></div>`
+        ? `<div style="overflow-x:auto; border:1px solid ${line}; border-radius:10px; direction:${ur ? "rtl" : "ltr"};"><table style="border-collapse:collapse;"><tbody>${rows}</tbody></table></div>`
         : `<div style="color:var(--text-muted); padding:12px;">${ur ? "اس گروپ میں کوئی ممبر نہیں" : "No members in this group"}</div>`;
 
-      const refresh = () => renderFundsAndMembersDetails(area);
-      area.querySelectorAll("[data-grp]").forEach((b) => b.addEventListener("click", () => {
-        window.appState.memberGroup = b.dataset.grp;
-        refresh();
-      }));
       box.querySelectorAll("[data-fund-switch]").forEach((cb) => cb.addEventListener("change", async () => {
-        try { await updateDoc(doc(db, "users", cb.dataset.fundSwitch), { monthlyFund: cb.checked }); } catch (e) { alert(e.message || e); }
-        refresh();
+        const m = members.find((x) => x.id === cb.dataset.fundSwitch);
+        try { await updateDoc(doc(db, "users", cb.dataset.fundSwitch), { monthlyFund: cb.checked }); if (m) m.monthlyFund = cb.checked; }
+        catch (e) { alert(e.message || e); }
+        renderMembersWindow(area, members);
       }));
       box.querySelectorAll("[data-status-switch]").forEach((cb) => cb.addEventListener("change", async () => {
-        try { await updateDoc(doc(db, "users", cb.dataset.statusSwitch), { status: cb.checked ? "active" : "inactive" }); } catch (e) { alert(e.message || e); }
-        refresh();
+        const m = members.find((x) => x.id === cb.dataset.statusSwitch);
+        const st = cb.checked ? "active" : "inactive";
+        try { await updateDoc(doc(db, "users", cb.dataset.statusSwitch), { status: st }); if (m) m.status = st; }
+        catch (e) { alert(e.message || e); }
+        renderMembersWindow(area, members);
       }));
       box.querySelectorAll("[data-reset-id]").forEach((rb) => rb.addEventListener("click", () => {
         const mm = members.find((x) => x.id === rb.dataset.resetId);
@@ -3996,8 +4004,12 @@ window.MILAD_BUILD = "44";
       box.querySelectorAll("[data-delete-id]").forEach((db2) => db2.addEventListener("click", async () => {
         const ok = await askConfirm(ML.delConfirm, ML.yes, ML.no);
         if (!ok) return;
-        try { await deleteDoc(doc(db, "users", db2.dataset.deleteId)); } catch (e) { alert(e.message || e); }
-        refresh();
+        try {
+          await deleteDoc(doc(db, "users", db2.dataset.deleteId));
+          const i = members.findIndex((x) => x.id === db2.dataset.deleteId);
+          if (i >= 0) members.splice(i, 1);
+        } catch (e) { alert(e.message || e); }
+        renderMembersWindow(area, members);
       }));
     }
     // Fingerprint icon on the login screen (shown only when fingerprint login is on)
@@ -4028,6 +4040,33 @@ window.MILAD_BUILD = "44";
       if (back) { back.click(); return true; }
       return false;
     };
+    // Step back inside the members window (returns true if it went one step back)
+    window.nativeBackStep = () => {
+      const sw = document.getElementById("sectionWindow");
+      if (!sw || sw.style.display === "none") return false;
+      const innerBack = sw.querySelector('[data-fm-tab=""]');
+      if (innerBack && window.appState.activeFundsMembersTab) { innerBack.click(); return true; }
+      return false;
+    };
+    (function setTopBackButton() {
+      const bb = document.getElementById("popupSectionBackBtn");
+      if (!bb) return;
+      bb.style.background = "#1d4ed8";
+      bb.style.borderColor = "#93c5fd";
+      bb.addEventListener("click", (e) => {
+        if (window.nativeBackStep && window.nativeBackStep()) { e.stopImmediatePropagation(); e.preventDefault(); }
+      }, true);
+    })();
+    (function syncBackStateToApp() {
+      const sw = document.getElementById("sectionWindow");
+      if (!sw) return;
+      const send = () => {
+        const b = window.AndroidBridge;
+        if (b && typeof b.setBackState === "function") b.setBackState(sw.style.display !== "none");
+      };
+      new MutationObserver(send).observe(sw, { attributes: true, attributeFilter: ["style"] });
+      send();
+    })();
     // Close button of the section window shows a home icon
     (function setHomeIcon() {
       const hb = document.getElementById("popupSectionCloseBtn");
@@ -5015,12 +5054,12 @@ window.MILAD_BUILD = "44";
       const ML = membersLabels(ur);
       const navHtml = !activeSubTab
         ? `<div id="adminSummaryBox"></div><div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;"><button type="button" class="btn btn-primary" style="width:100%; padding:16px; font-size:16px;" data-fm-tab="funds">${ML.funds}</button><button type="button" class="btn btn-primary" style="width:100%; padding:16px; font-size:16px;" data-fm-tab="members">${ML.members}</button></div>`
-        : `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:8px 0 12px;"><div style="display:flex; align-items:center; gap:10px;"><span style="font-size:18px; font-weight:600; color:var(--text-primary);">${activeSubTab === "funds" ? ML.funds : ML.members}</span>${activeSubTab === "members" ? `<span style="background:#e6f2ec; color:#145e3c; border-radius:999px; padding:2px 12px; font-weight:600;">${allMembers.length}</span>` : ""}</div></div><button type="button" data-fm-tab="" style="display:none;"></button>`;
+        : `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:8px 0 12px;"><div style="display:flex; align-items:center; gap:10px;"><span style="font-size:18px; font-weight:600; color:var(--text-primary);">${activeSubTab === "funds" ? ML.funds : ML.members}</span>${activeSubTab === "members" ? `<span id="membersCountBadge" style="background:#e6f2ec; color:#145e3c; border-radius:999px; padding:2px 12px; font-weight:600;">${allMembers.length}</span>` : ""}</div></div><button type="button" data-fm-tab="" style="display:none;"></button>`;
       let bodyHtml = "";
       if (activeSubTab === "funds") {
         bodyHtml = `<div><h4>${window.t("admFundsTableTitle")}</h4><div id="rabiBox"></div><div class="filter-panel-box"><div class="filter-grid-2"><div class="field" style="margin-bottom:0;"><label for="fundsViewSearchInput">${window.t("lblFundSearch")}</label><input id="fundsViewSearchInput" type="search" value="${String(window.appState.fundMemberSearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${window.t("fundSearchPlaceholder")}" /></div><div class="field" style="margin-bottom:0;"><label for="fundsViewMemberSelect">${window.t("lblFundSelectFilter")}</label><select id="fundsViewMemberSelect"></select></div></div></div><div id="fundsFilteredResultsHost"></div></div>`;
       } else if (activeSubTab === "members") {
-        bodyHtml = `<div><div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${["management","abroad","public"].map((g) => `<button type="button" class="btn btn-sm ${(window.appState.memberGroup || "management") === g ? "btn-primary" : "btn-secondary"}" data-grp="${g}">${g === "management" ? ML.mgmt : g === "abroad" ? ML.abroad : ML.pub}</button>`).join("")}</div><div id="membersGridBox"></div></div>`;
+        bodyHtml = `<div><div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${["management","abroad","public"].map((g) => `<button type="button" class="btn btn-sm ${(window.appState.memberGroup || "management") === g ? "btn-primary" : "btn-secondary"}" data-grp="${g}">${g === "management" ? ML.mgmt : g === "abroad" ? ML.abroad : ML.pub}<span data-grp-count="${g}" style="margin-left:6px; background:rgba(255,255,255,.25); border-radius:999px; padding:1px 8px;">${allMembers.filter((x) => x.role === g).length}</span></button>`).join("")}</div><div id="membersGridBox"></div></div>`;
       }
       area.innerHTML = navHtml + bodyHtml;
 
@@ -5032,6 +5071,15 @@ window.MILAD_BUILD = "44";
         if (viewMemberSel) viewMemberSel.addEventListener("change", () => { window.appState.selectedFundMemberPhone = viewMemberSel.value; refreshFundsFilterView(area); });
       } else if (activeSubTab === "members") {
         renderMembersWindow(area, allMembers);
+        area.querySelectorAll("[data-grp]").forEach((gb) => gb.addEventListener("click", () => {
+          window.appState.memberGroup = gb.dataset.grp;
+          area.querySelectorAll("[data-grp]").forEach((x) => {
+            const on = x.dataset.grp === gb.dataset.grp;
+            x.classList.toggle("btn-primary", on);
+            x.classList.toggle("btn-secondary", !on);
+          });
+          renderMembersWindow(area, allMembers);
+        }));
       }
       if (silent && (prevScrollY > 0 || prevScrollX > 0)) requestAnimationFrame(() => window.scrollTo({ top: prevScrollY, left: prevScrollX, behavior: "instant" }));
     }

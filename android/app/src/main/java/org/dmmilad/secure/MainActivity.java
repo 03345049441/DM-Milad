@@ -357,6 +357,7 @@ public class MainActivity extends FragmentActivity {
     }
 
     private long lastBackAt = 0;
+    private volatile boolean sectionOpen = false;   // reported by the web page
 
     @Override
     public void onBackPressed() {

@@ -58,6 +58,56 @@ public class MainActivity extends FragmentActivity {
     // Methods the web page can call: AndroidBridge.xxx(...)
     public class Bridge {
 
+        // Opens the phone's print screen for a table (choose "Save as PDF")
+        @JavascriptInterface
+        public void printHtml(final String jobName, final String html) {
+            runOnUiThread(() -> {
+                final WebView pw = new WebView(MainActivity.this);
+                pw.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public void onPageFinished(WebView view, String url) {
+                        android.print.PrintManager pm = (android.print.PrintManager) getSystemService(Context.PRINT_SERVICE);
+                        pm.print(jobName, view.createPrintDocumentAdapter(jobName), new android.print.PrintAttributes.Builder().build());
+                    }
+                });
+                printWebHolder = pw;
+                pw.loadDataWithBaseURL(null, html, "text/html", "utf-8", null);
+            });
+        }
+
+        // Saves a file (CSV, backup) sent by the web page into the phone's Downloads folder
+        @JavascriptInterface
+        public void saveFile(final String name, final String mime, final String base64) {
+            new Thread(() -> {
+                try {
+                    byte[] data = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+                    final String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        android.content.ContentValues v = new android.content.ContentValues();
+                        v.put(android.provider.MediaStore.Downloads.DISPLAY_NAME, safe);
+                        v.put(android.provider.MediaStore.Downloads.MIME_TYPE, mime);
+                        v.put(android.provider.MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                        Uri uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                        if (uri == null) throw new Exception("no uri");
+                        try (java.io.OutputStream os = getContentResolver().openOutputStream(uri)) {
+                            os.write(data);
+                        }
+                    } else {
+                        java.io.File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                        java.io.File f = new java.io.File(dir, safe);
+                        try (java.io.FileOutputStream os = new java.io.FileOutputStream(f)) {
+                            os.write(data);
+                        }
+                    }
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                            "فائل Downloads میں محفوظ ہو گئی: " + safe, Toast.LENGTH_LONG).show());
+                } catch (Exception e) {
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                            "فائل محفوظ نہیں ہو سکی", Toast.LENGTH_LONG).show());
+                }
+            }).start();
+        }
+
         // The web page reports whether a section window is open (used by the back button)
         @JavascriptInterface
         public void setBackState(boolean open) {
@@ -358,6 +408,7 @@ public class MainActivity extends FragmentActivity {
 
     private long lastBackAt = 0;
     private volatile boolean sectionOpen = false;   // reported by the web page
+    private WebView printWebHolder;   // keeps the print page alive while the print screen is open
 
     @Override
     public void onBackPressed() {

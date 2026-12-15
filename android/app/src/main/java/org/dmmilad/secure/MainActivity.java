@@ -66,8 +66,11 @@ public class MainActivity extends FragmentActivity {
                 pw.setWebViewClient(new WebViewClient() {
                     @Override
                     public void onPageFinished(WebView view, String url) {
-                        android.print.PrintManager pm = (android.print.PrintManager) getSystemService(Context.PRINT_SERVICE);
-                        pm.print(jobName, view.createPrintDocumentAdapter(jobName), new android.print.PrintAttributes.Builder().build());
+                        // wait a moment so the web font can load before printing
+                        view.postDelayed(() -> {
+                            android.print.PrintManager pm = (android.print.PrintManager) getSystemService(Context.PRINT_SERVICE);
+                            pm.print(jobName, view.createPrintDocumentAdapter(jobName), new android.print.PrintAttributes.Builder().build());
+                        }, 2000);
                     }
                 });
                 printWebHolder = pw;

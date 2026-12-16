@@ -1011,6 +1011,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
           <input id="regName" type="text" placeholder="Full Name" />
         </div>
         <div class="field">
+          <label id="lblRegNameUr" for="regNameUr">Name in Urdu (required)</label>
+          <input id="regNameUr" type="text" dir="rtl" placeholder="اپنا نام اردو میں لکھیں" />
+        </div>
+        <div class="field">
           <label id="lblRegPhone" for="regPhone">Phone Number</label>
           <input id="regPhone" type="tel" placeholder="03001234567" />
         </div>
@@ -1124,7 +1128,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     </div>
   </div>
   <script>
-window.MILAD_BUILD = "53";
+window.MILAD_BUILD = "54";
 
     window.getSectionSvgIcon = function(key) {
       const icons = {
@@ -3005,6 +3009,8 @@ window.MILAD_BUILD = "53";
       el("lblSelectAccountRole").textContent = window.t("lblSelectAccountRole");
       el("loginBtn").textContent = window.t("loginBtn");
       el("lblRegName").textContent = window.t("regName");
+      el("lblRegNameUr").textContent = window.appState.lang === "en" ? "Name in Urdu (required)" : "نام اردو میں (لازمی)";
+      el("regNameUr").placeholder = window.appState.lang === "en" ? "Write your name in Urdu" : "اپنا نام اردو میں لکھیں";
       el("lblRegPhone").textContent = window.t("regPhone");
       el("lblRegPass").textContent = window.t("regPass");
       el("lblRegConfirmPass").textContent = window.t("regConfirmPass");
@@ -3950,14 +3956,40 @@ window.MILAD_BUILD = "53";
       window.__usersCache = { t: Date.now(), rows };
       return { forEach: (fn) => rows.forEach((r) => fn({ id: r.id, data: () => r.data })) };
     }
+    function askText(title, placeholder, initial) {
+      return new Promise((resolve) => {
+        const ur = window.appState.lang !== "en";
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:99999; padding:16px;";
+        const box = document.createElement("div");
+        box.style.cssText = "background:#fff; color:#0f172a; border-radius:14px; padding:18px; max-width:340px; width:100%; font-size:15px;";
+        const h = document.createElement("div");
+        h.style.cssText = "font-weight:bold; margin-bottom:10px;";
+        h.textContent = title;
+        const inp = document.createElement("input");
+        inp.type = "text"; inp.dir = "rtl"; inp.value = initial || ""; inp.placeholder = placeholder || "";
+        inp.style.cssText = "width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px; box-sizing:border-box;";
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex; gap:8px;";
+        const no = document.createElement("button");
+        no.type = "button"; no.className = "btn btn-secondary"; no.style.flex = "1"; no.textContent = ur ? "منسوخ" : "Cancel";
+        const yes = document.createElement("button");
+        yes.type = "button"; yes.className = "btn btn-primary"; yes.style.flex = "1"; yes.textContent = ur ? "محفوظ کریں" : "Save";
+        const done = (v) => { wrap.remove(); resolve(v); };
+        no.addEventListener("click", () => done(null));
+        yes.addEventListener("click", () => done(inp.value.trim()));
+        row.append(no, yes); box.append(h, inp, row); wrap.append(box); document.body.append(wrap);
+        inp.focus();
+      });
+    }
     function membersLabels(ur) {
       return ur ? {
-        search: "تلاش (نام یا فون)", funds: "فنڈ کی تفصیل", members: "رجسٹرڈ ممبران", back: "← واپس", total: "کل رجسٹرڈ ممبران",
+        nameUr: "اردو نام", edit: "تبدیل", askNameUr: "اردو نام لکھیں", nameUrBad: "نام اردو حروف میں لکھیں", search: "تلاش (نام یا فون)", funds: "فنڈ کی تفصیل", members: "رجسٹرڈ ممبران", back: "← واپس", total: "کل رجسٹرڈ ممبران",
         mgmt: "انتظامیہ", abroad: "بیرونِ ملک", pub: "عوام", name: "ممبر", phone: "فون",
         fund: "ماہانہ فنڈ", pass: "پاس ورڈ", status: "سٹیٹس", reset: "ری سیٹ", del: "مستقل حذف",
         delConfirm: "کیا آپ واقعی اس ممبر کو مستقل طور پر حذف کرنا چاہتے ہیں؟", yes: "حذف کریں", no: "منسوخ"
       } : {
-        search: "Search (name or phone)", funds: "Funds Details", members: "Registered Members", back: "← Back", total: "Total registered members",
+        nameUr: "Urdu name", edit: "Edit", askNameUr: "Enter Urdu name", nameUrBad: "Write the name in Urdu letters", search: "Search (name or phone)", funds: "Funds Details", members: "Registered Members", back: "← Back", total: "Total registered members",
         mgmt: "Management", abroad: "Abroad", pub: "Public", name: "Member", phone: "Phone",
         fund: "Monthly fund", pass: "Password", status: "Status", reset: "Reset", del: "Delete permanently",
         delConfirm: "Do you really want to delete this member permanently?", yes: "Delete", no: "Cancel"
@@ -3988,6 +4020,7 @@ window.MILAD_BUILD = "53";
       const head = (label) => `<th style="position:sticky; ${ur ? "right" : "left"}:0; z-index:2; background:#dcefe5; padding:10px; min-width:120px; border:1px solid ${line}; font-weight:700; color:#145e3c; white-space:nowrap; text-align:${ur ? "right" : "left"};">${label}</th>`;
       const cell = (html, bg) => `<td style="padding:10px; min-width:140px; border:1px solid ${line}; text-align:center; vertical-align:middle; background:${bg || "#ffffff"};">${html}</td>`;
       let rows = `<tr>${head(ML.name)}${list.map((m) => cell(`<b>${esc(m.name || "-")}</b>`, "#e9f6ef")).join("")}</tr>`;
+      rows += `<tr>${head(ML.nameUr)}${list.map((m) => cell(`<div>${m.nameUr ? esc(m.nameUr) : '<span style="color:#b91c1c;">—</span>'}</div><button type="button" class="btn btn-sm btn-secondary" data-nameur-id="${m.id}" style="margin-top:6px;">${ML.edit}</button>`)).join("")}</tr>`;
       rows += `<tr>${head(ML.phone)}${list.map((m) => cell(esc(m.phone || "-"))).join("")}</tr>`;
       if (showFund) rows += `<tr>${head(ML.fund)}${list.map((m) => cell(switchHtml(m.id, m.monthlyFund !== false, "data-fund-switch"))).join("")}</tr>`;
       rows += `<tr>${head(ML.pass)}${list.map((m) => cell(`<button type="button" class="btn btn-sm btn-secondary" data-reset-id="${m.id}">${ML.reset}</button>`)).join("")}</tr>`;
@@ -4011,6 +4044,15 @@ window.MILAD_BUILD = "53";
         const st = cb.checked ? "active" : "inactive";
         try { await updateDoc(doc(db, "users", cb.dataset.statusSwitch), { status: st }); if (m) m.status = st; }
         catch (e) { alert(e.message || e); }
+        renderMembersWindow(area, members);
+      }));
+      box.querySelectorAll("[data-nameur-id]").forEach((nb) => nb.addEventListener("click", async () => {
+        const m = members.find((x) => x.id === nb.dataset.nameurId);
+        if (!m) return;
+        const v = await askText(ML.askNameUr + ": " + (m.name || ""), "", m.nameUr || "");
+        if (v === null) return;
+        if (!v || !/[\u0600-\u06FF]/.test(v)) { alert(ML.nameUrBad); return; }
+        try { await updateDoc(doc(db, "users", m.id), { nameUr: v }); m.nameUr = v; } catch (e) { alert(e.message || e); }
         renderMembersWindow(area, members);
       }));
       box.querySelectorAll("[data-reset-id]").forEach((rb) => rb.addEventListener("click", () => {
@@ -4124,7 +4166,7 @@ window.MILAD_BUILD = "53";
       const y = String(year);
       const MN = ur ? AR_MONTHS_UR : AR_MONTHS_EN;
       const nameByPhone = {};
-      (await loadUsersCached()).forEach((d) => { const u = d.data(); if (u.phone && !nameByPhone[u.phone]) nameByPhone[u.phone] = u.name || u.phone; });
+      (await loadUsersCached()).forEach((d) => { const u = d.data(); if (u.phone && !nameByPhone[u.phone]) nameByPhone[u.phone] = u.nameUr || u.name || u.phone; });
 
       const fundsSnap = await getDocs(collection(db, "funds"));
       const monthly = {};
@@ -4171,40 +4213,107 @@ window.MILAD_BUILD = "53";
       const totalExp = exps.reduce((s, r) => s + r.amount, 0);
       return { year: y, funds, exps, totalFunds, totalExp };
     }
-    function buildAnnualReportHtml(d, ur, opts) {
-      const L = ur
-        ? { title: "سال " + d.year + "ء کی تفصیلات", date: "تاریخ", fd: "فنڈز کی تفصیل", ex: "اخراجات کی تفصیل", amt: "رقم", tf: "مجموعی فنڈز", te: "مجموعی اخراجات", other: "دیگر تفصیلات", reg: "نیازمند", on: "تاریخ", sign: "دستخط" }
-        : { title: "Details of Year " + d.year, date: "Date", fd: "Funds Detail", ex: "Expense Detail", amt: "Amount", tf: "Total Funds", te: "Total Expenses", other: "Other Details", reg: "Regards,", on: "Date", sign: "Signature" };
-      const MN = ur ? AR_MONTHS_UR : AR_MONTHS_EN;
+    function arCss() {
+      const font = "'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',serif";
+      return "body{font-family:" + font + ";color:#000;margin:0;padding:0;direction:rtl}"
+        + ".page{page-break-after:always}.page:last-child{page-break-after:auto}"
+        + ".title{border:2px solid #000;text-align:center;font-weight:700;font-size:22px;padding:10px 4px;margin-bottom:6px}"
+        + ".title2{border:2px solid #000;text-align:center;font-weight:700;font-size:26px;padding:12px 4px;margin-bottom:6px}"
+        + "table{width:100%;border-collapse:collapse;table-layout:fixed}"
+        + "td,th{border:1.5px solid #000;padding:2px 4px;font-size:12px;word-wrap:break-word;line-height:1.9}"
+        + "th{background:#000;color:#fff;font-weight:700;font-size:13px}.c{text-align:center}.t{text-align:right}.sm{font-size:0.85em}"
+        + ".tot td{background:#d4d4d4;font-weight:700}"
+        + ".note{text-align:center;font-weight:700;font-size:14px;margin-top:8px}"
+        + ".other{margin-top:10px;font-size:13px;line-height:2.1;white-space:pre-wrap}"
+        + ".foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-size:13px;gap:12px}"
+        + ".logo{width:75%;max-width:430px;display:block;margin-top:8px}.sig{margin-top:22px}";
+    }
+    // Builds the report pages (always Urdu). "Other details" only appears when the record goes beyond one A4 page.
+    async function buildAnnualReportHtml(d, opts) {
+      const MN = AR_MONTHS_UR;
       const now = new Date();
       const endDay = (Number(d.year) < now.getFullYear()) ? { dd: 31, m: 12 } : { dd: now.getDate(), m: now.getMonth() + 1 };
       const dateText = endDay.dd + " " + MN[endDay.m - 1] + " " + d.year;
       const cell3 = (r) => r ? '<td class="c">' + r.date + '</td><td class="t">' + r.detail + '</td><td class="c">' + arFmt(r.amount) + "</td>" : "<td></td><td></td><td></td>";
       const n = Math.max(d.funds.length, d.exps.length);
-      let body = "";
-      for (let i = 0; i < n; i++) body += "<tr>" + cell3(d.funds[i]) + cell3(d.exps[i]) + "</tr>";
-      const endLabel = "31/12";
-      const totals = '<tr class="tot"><td class="c">' + endLabel + '</td><td class="c">' + L.tf + '</td><td class="c">' + arFmt(d.totalFunds) + '</td><td class="c">' + endLabel + '</td><td class="c">' + L.te + '</td><td class="c">' + arFmt(d.totalExp) + "</td></tr>";
+      const rowsHtml = [];
+      for (let i = 0; i < n; i++) rowsHtml.push("<tr>" + cell3(d.funds[i]) + cell3(d.exps[i]) + "</tr>");
+      const totals = '<tr class="tot"><td class="c">31/12</td><td class="c">مجموعی فنڈز</td><td class="c">' + arFmt(d.totalFunds) + '</td><td class="c">31/12</td><td class="c">مجموعی اخراجات</td><td class="c">' + arFmt(d.totalExp) + "</td></tr>";
+      const cols = '<colgroup><col style="width:9%"><col style="width:33%"><col style="width:8%"><col style="width:9%"><col style="width:33%"><col style="width:8%"></colgroup>';
+      const head = "<thead><tr><th>تاریخ</th><th>فنڈز کی تفصیل</th><th>رقم</th><th>تاریخ</th><th>اخراجات کی تفصیل</th><th>رقم</th></tr></thead>";
+      const titleHtml = '<div class="title">سال ' + d.year + "ء کی تفصیلات</div>";
+      const title2Html = '<div class="title2">دیگر تفصیلات برائے سال ' + d.year + "ء</div>";
+      const noteHtml = '<div class="note">(مزید تفصیلات اس صفحہ کے دوسرے طرف)</div>';
       const other = String(opts.other || "").trim();
+      const otherHtml = other ? '<div class="other">' + esc(other) + "</div>" : "";
       const who = esc(opts.name || "");
       const role = [opts.designation, opts.org].filter(Boolean).map(esc).join(" ");
-      const font = ur ? "'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',serif" : "Arial,Helvetica,sans-serif";
-      return '<html dir="' + (ur ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><style>'
-        + "@page{margin:10mm}body{font-family:" + font + ";color:#000;margin:0;padding:6px}"
-        + ".title{border:1.5px solid #000;text-align:center;font-weight:700;font-size:20px;padding:" + (ur ? "10px 4px" : "6px 4px") + ";margin-bottom:6px}"
-        + "table{width:100%;border-collapse:collapse;table-layout:fixed}"
-        + "td,th{border:1px solid #000;padding:3px 4px;font-size:11px;word-wrap:break-word;line-height:" + (ur ? "1.9" : "1.4") + "}"
-        + "th{background:#000;color:#fff;font-weight:700}.c{text-align:center}.t{text-align:" + (ur ? "right" : "left") + "}.sm{font-size:0.85em}"
-        + ".tot td{background:#d4d4d4;font-weight:700}thead{display:table-header-group}tr{page-break-inside:avoid}"
-        + ".other{margin-top:10px;font-size:12px;line-height:" + (ur ? "2.2" : "1.6") + ";white-space:pre-wrap}.other b{display:block;font-size:14px}"
-        + ".foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-size:12px;gap:12px;page-break-inside:avoid}"
-        + ".logo{width:75%;max-width:430px;display:block;margin-top:8px}.sig{margin-top:22px}</style></head><body>"
-        + '<div class="title">' + esc(L.title) + "</div>"
-        + '<table><colgroup><col style="width:8%"><col style="width:34%"><col style="width:8%"><col style="width:8%"><col style="width:34%"><col style="width:8%"></colgroup>'
-        + "<thead><tr><th>" + L.date + "</th><th>" + L.fd + "</th><th>" + L.amt + "</th><th>" + L.date + "</th><th>" + L.ex + "</th><th>" + L.amt + "</th></tr></thead><tbody>" + body + totals + "</tbody></table>"
-        + (other ? '<div class="other"><b>' + L.other + "</b>" + esc(other) + "</div>" : "")
-        + '<div class="foot"><div style="flex:1"><div>' + L.reg + " <b>" + who + "</b>" + (role ? " (" + role + ")" : "") + '</div><img class="logo" src="' + ANNUAL_LOGO + '"></div>'
-        + '<div style="white-space:nowrap"><div>' + L.on + ": " + dateText + '</div><div class="sig">' + L.sign + ": ____________</div></div></div></body></html>";
+      const footHtml = '<div class="foot"><div style="flex:1"><div>نیازمند <b>' + who + "</b>" + (role ? " (" + role + ")" : "") + '</div><img class="logo" src="' + ANNUAL_LOGO + '"></div>'
+        + '<div style="white-space:nowrap"><div>تاریخ: ' + dateText + '</div><div class="sig">دستخط: ____________</div></div></div>';
+      const css = arCss();
+
+      // 1) measure every block with the same style in a hidden frame
+      const frame = document.createElement("iframe");
+      frame.style.cssText = "position:fixed; left:-10000px; top:0; width:718px; height:1200px; border:0; visibility:hidden;";
+      document.body.appendChild(frame);
+      await new Promise((res) => {
+        frame.onload = res;
+        frame.srcdoc = '<html dir="rtl"><head><meta charset="utf-8"><style>' + css + "</style></head><body>"
+          + '<div id="mT">' + titleHtml + '</div><div id="mT2">' + title2Html + '</div><div id="mN">' + noteHtml + "</div>"
+          + '<table id="mTbl">' + cols + head + "<tbody>" + rowsHtml.join("") + totals + "</tbody></table>"
+          + '<div id="mO">' + otherHtml + '</div><div id="mF">' + footHtml + "</div></body></html>";
+      });
+      const fdoc = frame.contentDocument, fwin = frame.contentWindow;
+      const mh = (el) => {
+        if (!el) return 0;
+        const cs = fwin.getComputedStyle(el);
+        return el.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      };
+      const mHeight = (id) => { const w = fdoc.getElementById(id); return w && w.firstElementChild ? mh(w.firstElementChild) : 0; };
+      const titleH = mHeight("mT"), title2H = mHeight("mT2"), noteH = mHeight("mN"), otherH = mHeight("mO"), footH = mHeight("mF");
+      const theadH = fdoc.querySelector("#mTbl thead").getBoundingClientRect().height;
+      const rowH = [];
+      fdoc.querySelectorAll("#mTbl tbody tr").forEach((tr) => rowH.push(tr.getBoundingClientRect().height));
+      const totalsH = rowH.pop();
+      frame.remove();
+
+      // 2) split into A4 pages (printable height about 1047px, with some spare room)
+      const H = 1047 * 0.92;
+      const pages = [];
+      let cur, cap, title2Used = false;
+      const open = (title, tH, withHead) => { cur = { title, from: 0, to: 0, head: withHead, totals: false, other: false, foot: false, note: false }; cap = H - tH - (withHead ? theadH : 0); pages.push(cur); };
+      const openNext = (withHead) => { if (!title2Used) { title2Used = true; open(title2Html, title2H, withHead); } else open("", 0, withHead); };
+      const sumRows = rowH.reduce((a, b) => a + b, 0);
+      if (titleH + theadH + sumRows + totalsH + footH <= H) {
+        open(titleHtml, titleH, true);
+        cur.from = 0; cur.to = n; cur.totals = true; cur.foot = true;
+      } else {
+        open(titleHtml, titleH, true);
+        cur.note = true; cap -= noteH;
+        let i = 0;
+        for (;;) {
+          cur.from = i;
+          while (i < n && rowH[i] <= cap) { cap -= rowH[i]; i++; }
+          cur.to = i;
+          if (i >= n) break;
+          openNext(true);
+        }
+        if (totalsH <= cap) { cur.totals = true; cap -= totalsH; }
+        else { openNext(true); cur.from = n; cur.to = n; cur.totals = true; cap -= totalsH; }
+        if (otherH) { if (otherH > cap) { openNext(false); } cur.other = true; cap -= otherH; }
+        if (footH > cap) openNext(false);
+        cur.foot = true;
+      }
+      // 3) write the pages
+      const pageHtml = (p) => {
+        let h = '<div class="page">' + p.title;
+        if (p.head && (p.to > p.from || p.totals)) h += "<table>" + cols + head + "<tbody>" + rowsHtml.slice(p.from, p.to).join("") + (p.totals ? totals : "") + "</tbody></table>";
+        if (p.note) h += noteHtml;
+        if (p.other) h += otherHtml;
+        if (p.foot) h += footHtml;
+        return h + "</div>";
+      };
+      return '<html dir="rtl"><head><meta charset="utf-8"><style>' + css + "</style></head><body>" + pages.map(pageHtml).join("") + "</body></html>";
     }
     async function renderAnnualReportSection(area) {
       if (!isAdminUser()) { area.innerHTML = "<div class='item-box'>Admin only</div>"; return; }
@@ -4226,8 +4335,8 @@ window.MILAD_BUILD = "53";
         + "<div " + lab + ">" + L.name + '</div><input id="arName" type="text" ' + inp + " />"
         + "<div " + lab + ">" + L.des + '</div><input id="arDes" type="text" ' + inp + " />"
         + "<div " + lab + ">" + L.org + '</div><input id="arOrg" type="text" ' + inp + " />"
-        + '<div style="display:flex; gap:8px;"><button type="button" id="arSave" class="btn btn-secondary" style="flex:1;">' + L.save + '</button><button type="button" id="arMake" class="btn btn-primary" style="flex:1;">' + L.make + "</button></div>"
-        + '<div id="arStatus" style="margin-top:12px; font-size:14px; font-weight:600; min-height:20px;"></div><div style="font-size:12px; color:var(--text-muted); margin-top:10px;">' + L.note + '</div><div style="font-size:11px; color:#94a3b8; margin-top:6px;">v53</div></div>';
+        + '<div><button type="button" id="arMake" class="btn btn-primary" style="width:100%;">' + L.make + "</button></div>"
+        + '<div id="arStatus" style="margin-top:12px; font-size:14px; font-weight:600; min-height:20px;"></div><div style="font-size:12px; color:var(--text-muted); margin-top:10px;">' + L.note + '</div><div style="font-size:11px; color:#94a3b8; margin-top:6px;">v54</div></div>';
       const fill = () => {
         const yc = (cfg.years && cfg.years[year]) || {};
         el("arOpening").value = (yc.opening === "" || yc.opening == null) ? "" : yc.opening;
@@ -4255,11 +4364,6 @@ window.MILAD_BUILD = "53";
       const T = ur
         ? { saving: "محفوظ ہو رہا ہے...", saved: "محفوظ ہو گیا", slow: "انٹرنیٹ سست ہے، محفوظ ہونے میں دیر ہو رہی ہے", loading: "ڈیٹا لایا جا رہا ہے...", building: "رپورٹ بنائی جا رہی ہے...", opening: "پرنٹ سکرین کھل رہی ہے...", err: "مسئلہ: " }
         : { saving: "Saving...", saved: "Saved", slow: "Internet is slow, saving is taking time", loading: "Loading data...", building: "Building the report...", opening: "Opening the print screen...", err: "Problem: " };
-      el("arSave").addEventListener("click", async () => {
-        status(T.saving);
-        try { await withTimeout(save(), 10000); status(T.saved); }
-        catch (e) { status(e && e.message === "timeout" ? T.slow : T.err + (e && e.message ? e.message : e), true); }
-      });
       el("arMake").addEventListener("click", async () => {
         const btn = el("arMake");
         btn.disabled = true;
@@ -4268,10 +4372,10 @@ window.MILAD_BUILD = "53";
           const f = readForm();
           save().catch(() => {});   // saving continues in the background
           status(T.loading);
-          const data = await withTimeout(gatherAnnualData(year, ur, f), 30000);
+          const data = await withTimeout(gatherAnnualData(year, true, f), 30000);
           step = T.building;
           status(T.building);
-          const html = buildAnnualReportHtml(data, ur, f);
+          const html = await buildAnnualReportHtml(data, f);
           step = T.opening;
           status(T.opening);
           const b = window.AndroidBridge;
@@ -5704,8 +5808,10 @@ window.MILAD_BUILD = "53";
       const l = window.appState.lang;
       if (!db) return window.showAuthMsg(l === "en" ? "Database not connected." : "ڈیٹا بیس کنیکٹ نہیں ہے۔", "error");
       const name = el("regName").value.trim(), phone = window.normalizePhone(el("regPhone").value), password = el("regPass").value, confirmPass = el("regConfirmPass").value, role = el("regRole").value;
+      const nameUr = el("regNameUr").value.trim();
       const photoFileInp = el("regPhotoInput"), photoFile = photoFileInp && photoFileInp.files ? photoFileInp.files[0] : null;
       if (!name || !window.isValidPhone(phone) || password.length < 6 || !role) return window.showAuthMsg(l === "en" ? "Fill all fields properly (password at least 6 chars)." : "تمام معلومات درست لکھیں (پاس ورڈ کم از کم 6 حروف کا ہو)۔", "error");
+      if (!nameUr || !/[\u0600-\u06FF]/.test(nameUr)) return window.showAuthMsg(l === "en" ? "Please write your name in Urdu." : "اپنا نام اردو میں لکھیں۔", "error");
       if (password !== confirmPass) return window.showAuthMsg(window.t("passMismatch"), "error");
       el("registerBtn").disabled = true;
       let regUser = null, createdNow = false;
@@ -5728,7 +5834,7 @@ window.MILAD_BUILD = "53";
         if (regCropCtrl && regCropCtrl.hasImage()) photoUrl = regCropCtrl.exportCroppedDataUrl(360, 0.78);
         else if (photoFile) photoUrl = await fileToDataUrl(photoFile, 480, 0.72);
         const status = role === "public" ? "active" : "pending_approval";
-        await setDoc(doc(collection(db, "users")), { name, phone, uid: regUser.uid, role, status, photoUrl, createdAt: serverTimestamp() });
+        await setDoc(doc(collection(db, "users")), { name, nameUr, phone, uid: regUser.uid, role, status, photoUrl, createdAt: serverTimestamp() });
         await signOut(auth);
         el("registerForm").reset(); if (regCropCtrl) regCropCtrl.reset();
         window.showAuthMsg(role === "public" ? (l === "en" ? "Account created! You can login now." : "اکاؤنٹ بن گیا! اب آپ لاگ ان کر سکتے ہیں۔") : (l === "en" ? "Request submitted! Awaiting Admin approval." : "درخواست بھیج دی گئی! ایڈمن کی منظوری کا انتظار کریں۔"), "success");

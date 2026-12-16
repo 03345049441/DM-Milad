@@ -63,14 +63,17 @@ public class MainActivity extends FragmentActivity {
         public void printHtml(final String jobName, final String html) {
             runOnUiThread(() -> {
                 final WebView pw = new WebView(MainActivity.this);
+                final boolean[] printStarted = {false};
                 pw.setWebViewClient(new WebViewClient() {
                     @Override
                     public void onPageFinished(WebView view, String url) {
-                        // wait a moment so the web font can load before printing
-                        view.postDelayed(() -> {
+                        if (printStarted[0]) return;
+                        printStarted[0] = true;
+                        // wait a moment so fonts can load; a Handler is used because this page is not on screen
+                        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
                             android.print.PrintManager pm = (android.print.PrintManager) getSystemService(Context.PRINT_SERVICE);
                             pm.print(jobName, view.createPrintDocumentAdapter(jobName), new android.print.PrintAttributes.Builder().build());
-                        }, 2000);
+                        }, 1500);
                     }
                 });
                 printWebHolder = pw;

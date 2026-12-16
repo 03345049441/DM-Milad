@@ -72,7 +72,10 @@ public class MainActivity extends FragmentActivity {
                         // wait a moment so fonts can load; a Handler is used because this page is not on screen
                         new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
                             android.print.PrintManager pm = (android.print.PrintManager) getSystemService(Context.PRINT_SERVICE);
-                            pm.print(jobName, view.createPrintDocumentAdapter(jobName), new android.print.PrintAttributes.Builder().build());
+                            pm.print(jobName, view.createPrintDocumentAdapter(jobName), new android.print.PrintAttributes.Builder()
+                                    .setMediaSize(android.print.PrintAttributes.MediaSize.ISO_A4)
+                                    .setMinMargins(new android.print.PrintAttributes.Margins(394, 394, 394, 394))
+                                    .build());
                         }, 1500);
                     }
                 });

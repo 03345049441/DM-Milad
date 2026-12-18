@@ -5374,15 +5374,17 @@ window.MILAD_BUILD = "56";
       });
     }
     function codeMemberFormHtml() {
+      const en = window.appState.lang === "en";
       return `<div class="filter-panel-box" style="margin-bottom:12px;">
-        <h4 style="margin-top:0;">نیا ممبر (کوڈ کے ساتھ)</h4>
-        <div class="field"><label for="cmName">ممبر کا نام (اردو)</label><input id="cmName" type="text"></div>
-        <div class="field"><label for="cmCode">ممبر کوڈ (نمبر اور حروف)</label><input id="cmCode" type="text"></div>
+        <h4 style="margin-top:0;">${en ? "New Member" : "نیا ممبر"}</h4>
+        <div class="field"><label for="cmName">${en ? "Name" : "نام"}</label><input id="cmName" type="text"></div>
+        <div class="field"><label for="cmCode">${en ? "Code" : "کوڈ"}</label><input id="cmCode" type="text"></div>
         <div id="cmMsg" style="margin-top:6px; font-size:14px;"></div>
-        <button type="button" id="cmSaveBtn" class="btn btn-primary" style="width:100%; margin-top:8px;">محفوظ کریں</button>
+        <button type="button" id="cmSaveBtn" class="btn btn-primary" style="width:100%; margin-top:8px;">${en ? "Save" : "محفوظ کریں"}</button>
       </div>`;
     }
     function bindCodeMemberForm(area) {
+      const en = window.appState.lang === "en";
       const btn = area.querySelector("#cmSaveBtn");
       if (!btn) return;
       btn.addEventListener("click", async () => {
@@ -5390,16 +5392,16 @@ window.MILAD_BUILD = "56";
         const nameUr = area.querySelector("#cmName").value.trim();
         const code = area.querySelector("#cmCode").value.trim().toUpperCase();
         msg.textContent = "";
-        if (!nameUr || !/[\u0600-\u06FF]/.test(nameUr)) { msg.textContent = "نام اردو میں لکھیں۔"; return; }
-        if (!/^[A-Z0-9]{3,20}$/.test(code)) { msg.textContent = "کوڈ صرف نمبر اور حروف کا ہو (3 سے 20 حروف)۔"; return; }
+        if (!nameUr) { msg.textContent = en ? "Please enter the name." : "نام لکھیں۔"; return; }
+        if (!/^[A-Z0-9]{3,20}$/.test(code)) { msg.textContent = en ? "Code: letters and numbers only (3 to 20)." : "کوڈ صرف نمبر اور حروف کا ہو (3 سے 20 حروف)۔"; return; }
         try {
           const ref = doc(db, "member_codes", code);
           const existing = await getDoc(ref);
-          if (existing.exists()) { msg.textContent = "یہ کوڈ پہلے سے استعمال ہو چکا ہے۔"; return; }
+          if (existing.exists()) { msg.textContent = en ? "This code is already used." : "یہ کوڈ پہلے سے استعمال ہو چکا ہے۔"; return; }
           await setDoc(ref, { nameUr, code, createdAt: serverTimestamp() });
-          window.showAdminMsg("ممبر شامل ہو گیا۔", "success");
+          window.showAdminMsg(en ? "Member added." : "ممبر شامل ہو گیا۔", "success");
           await renderFundsAndMembersDetails(area);
-        } catch (err) { msg.textContent = "خرابی: " + (err && err.message ? err.message : err); }
+        } catch (err) { msg.textContent = (en ? "Error: " : "خرابی: ") + (err && err.message ? err.message : err); }
       });
     }
 
@@ -5427,7 +5429,7 @@ window.MILAD_BUILD = "56";
       fundsSnap.forEach((d) => {
         const norm = window.normalizeFundRecord({ id: d.id, ...d.data() });
         const amt = Number(norm.amount || 0), mKey = norm.memberPhone || "", mName = memberNamesMap[mKey] || mKey || "-";
-        if (mKey && !mKey.startsWith("removed:") && !memberOptionsMap.has(mKey)) memberOptionsMap.set(mKey, { phone: mKey, name: mName });
+        
         allFundItems.push({ ...norm, memberPhone: mKey, memberName: mName, amount: amt });
       });
       allFundItems.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));

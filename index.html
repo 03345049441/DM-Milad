@@ -5367,7 +5367,7 @@ window.MILAD_BUILD = "56";
           const userName = btn.dataset.removeUserName, hostCell = btn.closest("td") || btn.parentElement;
           window.showInlineConfirm(hostCell, window.t("confirmRemoveMember", { name: userName }), async () => {
             btn.disabled = true;
-            try { await deleteDoc(doc(db, "users", btn.dataset.removeUserId)); window.showAdminMsg(window.t("memberRemovedMsg"), "success"); await renderFundsAndMembersDetails(area); }
+            try { const uRef = doc(db, "users", btn.dataset.removeUserId); const uSnap = await getDoc(uRef); const uData = uSnap.exists() ? uSnap.data() : {}; const archRef = await addDoc(collection(db, "removed_members"), { name: uData.name || "", nameUr: uData.nameUr || "", phone: uData.phone || "", role: uData.role || "", removedAt: serverTimestamp(), restored: false }); if (uData.phone) { const fSnap = await getDocs(query(collection(db, "funds"), where("memberPhone", "==", uData.phone))); for (const f of fSnap.docs) { await updateDoc(doc(db, "funds", f.id), { memberPhone: "removed:" + archRef.id }); } } await deleteDoc(uRef); window.showAdminMsg(window.t("memberRemovedMsg"), "success"); await renderFundsAndMembersDetails(area); }
             catch (err) { btn.disabled = false; window.showAdminMsg(err && err.message ? err.message : "Error", "error"); }
           });
         });
@@ -5417,6 +5417,7 @@ window.MILAD_BUILD = "56";
       });
       allMembers.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
       cachedAllMembers = allMembers;
+      try { const remSnap = await getDocs(collection(db, "removed_members")); remSnap.forEach((d) => { const r = d.data(); memberNamesMap["removed:" + d.id] = (r.nameUr || r.name || r.phone || "") + " (ختم شدہ)"; }); } catch (e) {}
       const fundsSnap = (window.appState.activeFundsMembersTab === "funds") ? await getDocs(collection(db, "funds")) : { forEach: () => {} };
       const allFundItems = [], memberOptionsMap = new Map();
       let codeSnap = { forEach: () => {} };
@@ -5426,7 +5427,7 @@ window.MILAD_BUILD = "56";
       fundsSnap.forEach((d) => {
         const norm = window.normalizeFundRecord({ id: d.id, ...d.data() });
         const amt = Number(norm.amount || 0), mKey = norm.memberPhone || "", mName = memberNamesMap[mKey] || mKey || "-";
-        if (mKey && !memberOptionsMap.has(mKey)) memberOptionsMap.set(mKey, { phone: mKey, name: mName });
+        if (mKey && !mKey.startsWith("removed:") && !memberOptionsMap.has(mKey)) memberOptionsMap.set(mKey, { phone: mKey, name: mName });
         allFundItems.push({ ...norm, memberPhone: mKey, memberName: mName, amount: amt });
       });
       allFundItems.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));

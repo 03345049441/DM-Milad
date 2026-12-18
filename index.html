@@ -1563,7 +1563,11 @@ window.MILAD_BUILD = "56";
         }
       };
     };
-    window.formatPurposeLabel = (rawPurpose, fundMonths = null, fundYear = "", purposeUr = "", purposeEn = "") => {
+    window.fundPeriodsOf = (x) => {
+      if (Array.isArray(x.fundPeriods) && x.fundPeriods.length) return x.fundPeriods.map((p) => ({ year: String(p.year), months: (p.months || []).map(Number) }));
+      return [{ year: String(x.fundYear || ""), months: (x.fundMonths || []).map(Number) }];
+    };
+    window.formatPurposeLabel = (rawPurpose, fundMonths = null, fundYear = "", purposeUr = "", purposeEn = "", fundPeriods = null) => {
       const lang = window.appState.lang || "en";
       const val = String(rawPurpose || "").trim();
       const matched = FUND_PURPOSES.find((p) => p.id === val || p.ur === val || p.en.toLowerCase() === val.toLowerCase());
@@ -1578,9 +1582,9 @@ window.MILAD_BUILD = "56";
         baseLabel = matched ? (matched[lang] || matched.en) : val;
       }
       if (window.isMonthlyPurposeValue(val)) {
-        const periodStr = window.formatFundMonthsPeriod(fundMonths, fundYear);
-        if (periodStr) {
-          return `${baseLabel}<br><span class="purpose-sub-tag" dir="auto">${periodStr}</span>`;
+        const periodStrs = (Array.isArray(fundPeriods) && fundPeriods.length ? fundPeriods.map((p) => window.formatFundMonthsPeriod(p.months, p.year)) : [window.formatFundMonthsPeriod(fundMonths, fundYear)]).filter(Boolean);
+        if (periodStrs.length) {
+          return `${baseLabel}` + periodStrs.map((s) => `<br><span class="purpose-sub-tag" dir="auto">${s}</span>`).join("");
         }
       }
       return `<span dir="auto">${baseLabel}</span>`;
@@ -1731,7 +1735,7 @@ window.MILAD_BUILD = "56";
         return `<option value="${y}" ${isSelected ? "selected" : ""}>${y}</option>`;
       }).join("");
     };
-    window.buildMonthlyPeriodPickerHtml = (prefix, selectedMonths = [], selectedYear = "") => {
+    window.buildMonthlyPeriodPickerHtml = (prefix, selectedMonths = [], selectedYear = "", second = null) => {
       const lang = window.appState.lang || "en";
       const years = window.getOrderedYears2000To2050();
       const targetYr = Number(selectedYear) || years[years.length - 1];
@@ -1745,6 +1749,8 @@ window.MILAD_BUILD = "56";
             <span>${m[lang] || m.en}</span>
           </label>`;
       }).join("");
+      const second2Set = new Set(second && Array.isArray(second.months) ? second.months.map(Number) : []);
+      const months2Html = FUND_MONTHS.map((m) => { const c = second2Set.has(m.num); return `<label class="month-chip ${c ? "checked" : ""}"><input type="checkbox" data-${prefix}-month2 value="${m.num}" ${c ? "checked" : ""} /><span>${m[lang] || m.en}</span></label>`; }).join("");
       return `
         <div class="monthly-picker-box">
           <div class="field" style="margin-bottom:8px;">
@@ -1755,9 +1761,16 @@ window.MILAD_BUILD = "56";
             <label>${window.t("lblFundMonths")}</label>
             <div class="months-grid">${monthsHtml}</div>
           </div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-sm btn-secondary" data-${prefix}-other-btn style="width:100%;">${lang === "ur" ? "دوسرا سال (Other Year)" : "Other Year"}</button>
+          </div>
+          <div data-${prefix}-second-box style="display:${second && second.open ? "block" : "none"}; margin-top:10px;">
+            <div class="field" style="margin-bottom:8px;"><label for="${prefix}Year2Select">${window.t("lblFundYear")}</label><select id="${prefix}Year2Select" class="date-ltr">${window.buildYearOptionsRange(second && second.year ? Number(second.year) : targetYr + 1)}</select></div>
+            <div><label>${window.t("lblFundMonths")}</label><div class="months-grid">${months2Html}</div></div>
+          </div>
         </div>`;
     };
-    window.setupMonthlyPurposeController = ({ purposeSelectId, containerId, prefix, initialMonths = null, initialYear = "", syncDateInputId = "" }) => {
+    window.setupMonthlyPurposeController = ({ purposeSelectId, containerId, prefix, initialMonths = null, initialYear = "", syncDateInputId = "", initialPeriods = null }) => {
       const purposeEl = el(purposeSelectId);
       const boxEl = el(containerId);
       if (!purposeEl || !boxEl) return { getSelection: () => ({ fundMonths: [], fundYear: "" }), reset: () => {} };
@@ -1770,6 +1783,10 @@ window.MILAD_BUILD = "56";
       let savedMonths = Array.isArray(initialMonths) ? initialMonths.map((n) => Number(n)).filter((n) => n >= 1 && n <= 12) : [];
       let lastSyncedDateYear = getSyncedDateYear();
       let savedYear = initialYear ? String(initialYear) : (lastSyncedDateYear || String(Math.max(2026, new Date().getFullYear())));
+      const initSecond = Array.isArray(initialPeriods) && initialPeriods.length > 1 ? initialPeriods[1] : null;
+      let savedMonths2 = initSecond && Array.isArray(initSecond.months) ? initSecond.months.map((n) => Number(n)) : [];
+      let savedYear2 = initSecond ? String(initSecond.year) : "";
+      let secondOpen = !!initSecond;
       const renderBox = () => {
         if (!window.isMonthlyPurposeValue(purposeEl.value)) {
           boxEl.style.display = "none";
@@ -1781,7 +1798,7 @@ window.MILAD_BUILD = "56";
           if (dtYr) { savedYear = dtYr; lastSyncedDateYear = dtYr; }
         }
         boxEl.style.display = "block";
-        boxEl.innerHTML = window.buildMonthlyPeriodPickerHtml(prefix, savedMonths, savedYear);
+        boxEl.innerHTML = window.buildMonthlyPeriodPickerHtml(prefix, savedMonths, savedYear, { open: secondOpen, months: savedMonths2, year: savedYear2 || String(Number(savedYear) + 1) });
         const yrEl = el(`${prefix}YearSelect`);
         if (yrEl) {
           window.attachYearRangeScrollHelper(yrEl);
@@ -1794,6 +1811,22 @@ window.MILAD_BUILD = "56";
             savedMonths = Array.from(boxEl.querySelectorAll(`[data-${prefix}-month]:checked`))
               .map((inp) => Number(inp.value))
               .sort((a, b) => a - b);
+          });
+        });
+        const y2El = el(`${prefix}Year2Select`);
+        if (y2El) { window.attachYearRangeScrollHelper(y2El); y2El.addEventListener("change", () => { savedYear2 = y2El.value; }); }
+        const otherBtn = boxEl.querySelector(`[data-${prefix}-other-btn]`);
+        const second2Box = boxEl.querySelector(`[data-${prefix}-second-box]`);
+        if (otherBtn && second2Box) otherBtn.addEventListener("click", () => {
+          secondOpen = !secondOpen;
+          second2Box.style.display = secondOpen ? "block" : "none";
+          if (secondOpen && !savedYear2) { savedYear2 = String(Number(savedYear) + 1); if (y2El) y2El.value = savedYear2; }
+        });
+        boxEl.querySelectorAll(`[data-${prefix}-month2]`).forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const chip = cb.closest(".month-chip");
+            if (chip) chip.classList.toggle("checked", cb.checked);
+            savedMonths2 = Array.from(boxEl.querySelectorAll(`[data-${prefix}-month2]:checked`)).map((inp) => Number(inp.value)).sort((a, b) => a - b);
           });
         });
       };
@@ -1824,10 +1857,23 @@ window.MILAD_BUILD = "56";
           const months = Array.from(boxEl.querySelectorAll(`[data-${prefix}-month]:checked`))
             .map((inp) => Number(inp.value))
             .sort((a, b) => a - b);
-          return { fundMonths: months, fundYear: yrEl ? String(yrEl.value) : savedYear };
+          const firstYear = yrEl ? String(yrEl.value) : savedYear;
+          const periods = [{ year: firstYear, months }];
+          if (secondOpen) {
+            const months2 = Array.from(boxEl.querySelectorAll(`[data-${prefix}-month2]:checked`)).map((inp) => Number(inp.value)).sort((a, b) => a - b);
+            const y2El = el(`${prefix}Year2Select`);
+            const year2 = y2El ? String(y2El.value) : savedYear2;
+            if (months2.length) {
+              const same = periods.find((p) => p.year === year2);
+              if (same) same.months = Array.from(new Set([...same.months, ...months2])).sort((a, b) => a - b);
+              else periods.push({ year: year2, months: months2 });
+            }
+          }
+          return { fundMonths: months, fundYear: firstYear, fundPeriods: periods.length > 1 ? periods : [] };
         },
         reset: () => {
           savedMonths = [];
+          savedMonths2 = []; savedYear2 = ""; secondOpen = false;
           lastSyncedDateYear = getSyncedDateYear();
           savedYear = lastSyncedDateYear || String(Math.max(2026, new Date().getFullYear()));
           renderBox();
@@ -2581,7 +2627,7 @@ window.MILAD_BUILD = "56";
             </div>
           </div>`;
         if (typeof window.upgradeDateInputs === "function") window.upgradeDateInputs(entryArea);
-        const editMonthlyCtrl = window.setupMonthlyPurposeController({ purposeSelectId: "editFundPurpose", containerId: "editFundMonthlyContainer", prefix: "editFund", initialMonths: item.fundMonths, initialYear: item.fundYear });
+        const editMonthlyCtrl = window.setupMonthlyPurposeController({ purposeSelectId: "editFundPurpose", containerId: "editFundMonthlyContainer", prefix: "editFund", initialMonths: item.fundMonths, initialYear: item.fundYear, initialPeriods: item.fundPeriods || null });
         const initialOtherText = (window.appState.lang === "ur" ? (item.purposeUr || item.purposeEn) : (item.purposeEn || item.purposeUr)) || "";
         const editOtherCtrl = window.setupOtherPurposeController({ purposeSelectId: "editFundPurpose", containerId: "editFundOtherContainer", inputId: "editFundOtherInput", initialText: initialOtherText });
         el("cancelFundEditBtn").addEventListener("click", async () => { await window.closeEditWindowAndRestoreScroll(); });
@@ -2606,7 +2652,7 @@ window.MILAD_BUILD = "56";
             if (window.appState.handlers.saveFundRecordEdit) {
               await window.appState.handlers.saveFundRecordEdit(item.id, {
                 date: nextDate, amount: nextAmount, purpose: nextPurpose, purposeUr: nextPurposeUr, purposeEn: nextPurposeEn,
-                fundMonths: window.isMonthlyPurposeValue(nextPurpose) ? monthlyData.fundMonths : [],
+                fundPeriods: window.isMonthlyPurposeValue(nextPurpose) ? (monthlyData.fundPeriods || []) : [], fundMonths: window.isMonthlyPurposeValue(nextPurpose) ? monthlyData.fundMonths : [],
                 fundYear: window.isMonthlyPurposeValue(nextPurpose) ? monthlyData.fundYear : ""
               });
             }
@@ -3584,7 +3630,7 @@ window.MILAD_BUILD = "56";
         const recs = await loadFundRecords();
         const rabi = await getRabiMonth(year);
         const yearlyPaid = new Set(), monthPaid = new Set();
-        recs.forEach((x) => { const p = x.memberPhone || x.phone; if (!mgmtPhones.has(p) || String(x.fundYear) !== year) return; if (isYearlyRec(x)) yearlyPaid.add(p); if ((x.fundMonths || []).includes(month)) monthPaid.add(p); });
+        recs.forEach((x) => { const p = x.memberPhone || x.phone; if (!mgmtPhones.has(p)) return; if (isYearlyRec(x) && String(x.fundYear) === year) yearlyPaid.add(p); window.fundPeriodsOf(x).forEach((pp) => { if (pp.year === year && pp.months.includes(month)) monthPaid.add(p); }); });
         const items = mgmt.filter((m) => (month === rabi ? !yearlyPaid.has(m.phone) : !monthPaid.has(m.phone)));
         const d = { ur, items };
         try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) {}
@@ -3627,7 +3673,7 @@ window.MILAD_BUILD = "56";
           const recs = await loadFundRecords();
           const rabi = await getRabiMonth(year);
           const set = new Set(); let yearlyDone = false;
-          recs.forEach((x) => { if ((x.memberPhone || x.phone) === u.phone && String(x.fundYear) === year) { (x.fundMonths || []).forEach((m) => set.add(Number(m))); if (isYearlyRec(x)) yearlyDone = true; } });
+          recs.forEach((x) => { if ((x.memberPhone || x.phone) !== u.phone) return; window.fundPeriodsOf(x).forEach((pp) => { if (pp.year === year) pp.months.forEach((m) => set.add(Number(m))); }); if (isYearlyRec(x) && String(x.fundYear) === year) yearlyDone = true; });
           const due = [];
           for (let m = 1; m <= month; m++) if (m !== rabi && !set.has(m)) due.push(URDU_MONTHS[m - 1]);
           if (month === rabi && !yearlyDone && !due.length) due.push(URDU_MONTHS[month - 1] + " (سالانہ فنڈ)");
@@ -4177,17 +4223,27 @@ window.MILAD_BUILD = "56";
       fundsSnap.forEach((d) => {
         const f = d.data();
         const p = parseDateParts(f.date);
-        if (!p || p.yyyy !== y) return;
+        if (!p) return;
         const amount = Number(f.amount || 0);
         if (window.isMonthlyPurposeValue(f.purpose)) {
-          let months = Array.isArray(f.fundMonths) ? f.fundMonths.map(Number).filter((m) => m >= 1 && m <= 12) : [];
-          if (!months.length) months = [Number(p.mm)];
-          months.forEach((m) => {
+          const allPeriods = window.fundPeriodsOf(f).map((pp) => ({ year: pp.year, months: pp.months.filter((m) => m >= 1 && m <= 12) })).filter((pp) => pp.months.length);
+          let inY, totalMonths;
+          if (allPeriods.length) {
+            totalMonths = allPeriods.reduce((s, pp) => s + pp.months.length, 0);
+            inY = allPeriods.filter((pp) => pp.year === y).reduce((acc, pp) => acc.concat(pp.months), []);
+          } else {
+            if (p.yyyy !== y) return;
+            totalMonths = 1; inY = [Number(p.mm)];
+          }
+          if (!inY.length) return;
+          const share = amount / (totalMonths || 1);
+          inY.forEach((m) => {
             if (!monthly[m]) monthly[m] = { amount: 0, ts: 0, dd: "", mm: "" };
-            monthly[m].amount += amount / months.length;
+            monthly[m].amount += share;
             if (p.ts >= monthly[m].ts) { monthly[m].ts = p.ts; monthly[m].dd = p.dd; monthly[m].mm = p.mm; }
           });
         } else {
+          if (p.yyyy !== y) return;
           const name = nameByPhone[f.memberPhone] || f.memberPhone || "";
           const purpose = ur ? (f.purposeUr || f.purpose || "") : (f.purposeEn || f.purpose || "");
           funds.push({ ts: p.ts, date: p.dd + "/" + p.mm, detail: esc(name) + (purpose ? ' <span class="sm">(' + esc(purpose) + ")</span>" : ""), amount });
@@ -4591,7 +4647,7 @@ window.MILAD_BUILD = "56";
         <tr>
           <td>${window.formatDDMMYYYY(f.date)}</td>
           <td>${f.amount}</td>
-          <td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td>
+          <td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn, f.fundPeriods)}</td>
         </tr>`).join("");
       area.innerHTML = `
         <h4>${window.t("fundsTitle", { total })}</h4>
@@ -5278,7 +5334,7 @@ window.MILAD_BUILD = "56";
       const addInBannerHtml = showAddInBanner ? `<button type="button" id="bannerAddMemberFundBtn" class="btn btn-sm btn-primary" style="width:auto;">${window.t("addBtn")}</button>` : "";
       const bannerHtml = `<div class="member-total-banner"><div>${totalBannerText}: ${totalAmount}</div>${addInBannerHtml}</div>`;
       if (!filteredFundItems.length) return `${bannerHtml}<div class='item-box'>${window.t("noFunds")}</div>`;
-      return `${bannerHtml}<div class="table-wrap"><table><thead><tr><th>${window.t("colDate")}</th>${showMemberCol ? `<th>${window.t("colMember")}</th>` : ""}<th>${window.t("colAmount")}</th><th>${window.t("colPurpose")}</th><th>${window.t("colActions")}</th></tr></thead><tbody>${filteredFundItems.map((f) => `<tr><td>${window.formatDDMMYYYY(f.date)}</td>${showMemberCol ? `<td>${f.memberName}</td>` : ""}<td>${Number(f.amount || 0)}</td><td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn)}</td><td><div class="row-actions" style="margin-top:0;"><button type="button" class="btn btn-sm btn-edit" data-edit-id="${f.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-id="${f.id}">${window.t("deleteBtn")}</button></div></td></tr>`).join("")}</tbody></table></div><div id="fundEditPanel" class="edit-box" style="display:none;"></div>`;
+      return `${bannerHtml}<div class="table-wrap"><table><thead><tr><th>${window.t("colDate")}</th>${showMemberCol ? `<th>${window.t("colMember")}</th>` : ""}<th>${window.t("colAmount")}</th><th>${window.t("colPurpose")}</th><th>${window.t("colActions")}</th></tr></thead><tbody>${filteredFundItems.map((f) => `<tr><td>${window.formatDDMMYYYY(f.date)}</td>${showMemberCol ? `<td>${f.memberName}</td>` : ""}<td>${Number(f.amount || 0)}</td><td>${window.formatPurposeLabel(f.purpose, f.fundMonths, f.fundYear, f.purposeUr, f.purposeEn, f.fundPeriods)}</td><td><div class="row-actions" style="margin-top:0;"><button type="button" class="btn btn-sm btn-edit" data-edit-id="${f.id}">${window.t("editBtn")}</button><button type="button" class="btn btn-sm btn-danger" data-del-id="${f.id}">${window.t("deleteBtn")}</button></div></td></tr>`).join("")}</tbody></table></div><div id="fundEditPanel" class="edit-box" style="display:none;"></div>`;
     }
     function bindFundsTableActions(area, allFundItems) {
       const addBannerBtn = area.querySelector("#bannerAddMemberFundBtn");
@@ -5782,7 +5838,7 @@ window.MILAD_BUILD = "56";
             const tr = await window.translateCustomPurpose(customText); purposeUr = tr.purposeUr; purposeEn = tr.purposeEn;
           }
           window.appState.selectedFundMemberPhone = memberPhone;
-          await addDoc(collection(db, "funds"), { memberPhone, date, amount, purpose, purposeUr, purposeEn, fundMonths: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundMonths : [], fundYear: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundYear : "", createdAt: serverTimestamp() });
+          await addDoc(collection(db, "funds"), { memberPhone, date, amount, purpose, purposeUr, purposeEn, fundPeriods: window.isMonthlyPurposeValue(purpose) ? (monthlyData.fundPeriods || []) : [], fundMonths: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundMonths : [], fundYear: window.isMonthlyPurposeValue(purpose) ? monthlyData.fundYear : "", createdAt: serverTimestamp() });
           invalidateSectionCache("funds_members");
           el("fundAmount").value = ""; el("fundPurpose").value = ""; addMonthlyCtrl.reset(); addOtherCtrl.reset();
           window.appState.addWindowOpen = false; syncAddWindowVisibility("funds_members");

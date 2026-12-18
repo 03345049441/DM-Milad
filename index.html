@@ -4218,6 +4218,8 @@ window.MILAD_BUILD = "56";
       (await loadUsersCached()).forEach((d) => { const u = d.data(); if (u.phone && !nameByPhone[u.phone]) nameByPhone[u.phone] = u.nameUr || u.name || u.phone; });
 
       const fundsSnap = await getDocs(collection(db, "funds"));
+      const rabi = Number(await getRabiMonth(y)) || 0;
+      let yearlyTotal = 0, yearlyCount = 0;
       const monthly = {};
       const funds = [];
       fundsSnap.forEach((d) => {
@@ -4242,6 +4244,9 @@ window.MILAD_BUILD = "56";
             monthly[m].amount += share;
             if (p.ts >= monthly[m].ts) { monthly[m].ts = p.ts; monthly[m].dd = p.dd; monthly[m].mm = p.mm; }
           });
+        } else if (rabi && isYearlyRec(f)) {
+          if (String(f.fundYear || p.yyyy) !== y) return;
+          yearlyTotal += amount; yearlyCount += 1;
         } else {
           if (p.yyyy !== y) return;
           const name = nameByPhone[f.memberPhone] || f.memberPhone || "";
@@ -4251,8 +4256,11 @@ window.MILAD_BUILD = "56";
       });
       Object.keys(monthly).forEach((k) => {
         const mo = monthly[k];
-        funds.push({ ts: mo.ts, date: mo.dd + "/" + mo.mm, detail: ur ? "اراکین تنظیم کا ماہانہ فنڈ برائے ماہ " + MN[k - 1] : "Monthly fund of members for " + MN[k - 1], amount: Math.round(mo.amount) });
+        funds.push({ ts: new Date(Number(y), Number(k) - 1, 10).getTime(), date: "10/" + String(k).padStart(2, "0"), detail: ur ? "اراکینِ تنظیم کا ماہانہ فنڈ برائے " + MN[k - 1] : "Members' monthly fund for " + MN[k - 1], amount: Math.round(mo.amount) });
       });
+      if (rabi && yearlyCount) {
+        funds.push({ ts: new Date(Number(y), rabi - 1, 10).getTime(), date: "10/" + String(rabi).padStart(2, "0"), detail: ur ? "اراکینِ تنظیم کا سالانہ فنڈ برائے " + MN[rabi - 1] : "Members' yearly fund for " + MN[rabi - 1], amount: Math.round(yearlyTotal) });
+      }
       funds.sort((a, b) => a.ts - b.ts);
       if (opts.opening !== "" && opts.opening != null && !isNaN(Number(opts.opening))) {
         funds.unshift({ ts: 0, date: "01/01", detail: ur ? "پچھلے سال کی بقایا رقم" : "Previous year balance", amount: Number(opts.opening) });
@@ -4285,7 +4293,7 @@ window.MILAD_BUILD = "56";
         + ".note{text-align:center;font-weight:700;font-size:14px;margin-top:8px}"
         + ".other{margin-top:10px;font-size:13px;line-height:2.1;white-space:pre-wrap}"
         + ".foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-size:13px;gap:12px}"
-        + ".logo{width:75%;max-width:430px;display:block;margin-top:8px}.sig{margin-top:22px}";
+        + ".cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}.logo{width:75%;max-width:430px;display:block;margin-top:8px}.sig{margin-top:22px}";
     }
     // Builds the report pages (always Urdu). "Other details" only appears when the record goes beyond one A4 page.
     async function buildAnnualReportHtml(d, opts) {
@@ -4293,13 +4301,15 @@ window.MILAD_BUILD = "56";
       const now = new Date();
       const endDay = (Number(d.year) < now.getFullYear()) ? { dd: 31, m: 12 } : { dd: now.getDate(), m: now.getMonth() + 1 };
       const dateText = endDay.dd + " " + MN[endDay.m - 1] + " " + d.year;
-      const cell3 = (r) => r ? '<td class="c">' + r.date + '</td><td class="t">' + r.detail + '</td><td class="c">' + arFmt(r.amount) + "</td>" : "<td></td><td></td><td></td>";
+      const rowHtml = (r) => '<tr><td class="c">' + r.date + '</td><td class="t">' + r.detail + '</td><td class="c">' + arFmt(r.amount) + "</td></tr>";
       const n = Math.max(d.funds.length, d.exps.length);
-      const rowsHtml = [];
-      for (let i = 0; i < n; i++) rowsHtml.push("<tr>" + cell3(d.funds[i]) + cell3(d.exps[i]) + "</tr>");
-      const totals = '<tr class="tot"><td class="c">31/12</td><td class="c">مجموعی فنڈز</td><td class="c">' + arFmt(d.totalFunds) + '</td><td class="c">31/12</td><td class="c">مجموعی اخراجات</td><td class="c">' + arFmt(d.totalExp) + "</td></tr>";
-      const cols = '<colgroup><col style="width:9%"><col style="width:33%"><col style="width:8%"><col style="width:9%"><col style="width:33%"><col style="width:8%"></colgroup>';
-      const head = "<thead><tr><th>تاریخ</th><th>فنڈز کی تفصیل</th><th>رقم</th><th>تاریخ</th><th>اخراجات کی تفصیل</th><th>رقم</th></tr></thead>";
+      const rowsF = d.funds.map(rowHtml);
+      const rowsE = d.exps.map(rowHtml);
+      const totF = '<tr class="tot"><td class="c">31/12</td><td class="c">مجموعی فنڈز</td><td class="c">' + arFmt(d.totalFunds) + "</td></tr>";
+      const totE = '<tr class="tot"><td class="c">31/12</td><td class="c">مجموعی اخراجات</td><td class="c">' + arFmt(d.totalExp) + "</td></tr>";
+      const cols = '<colgroup><col style="width:22%"><col style="width:56%"><col style="width:22%"></colgroup>';
+      const headF = "<thead><tr><th>تاریخ</th><th>فنڈز کی تفصیل</th><th>رقم</th></tr></thead>";
+      const headE = "<thead><tr><th>تاریخ</th><th>اخراجات کی تفصیل</th><th>رقم</th></tr></thead>";
       const titleHtml = '<div class="title">سال ' + d.year + "ء کی تفصیلات</div>";
       const title2Html = '<div class="title2">دیگر تفصیلات برائے سال ' + d.year + "ء</div>";
       const noteHtml = '<div class="note">(مزید تفصیلات اس صفحہ کے دوسرے طرف)</div>';
@@ -4311,7 +4321,7 @@ window.MILAD_BUILD = "56";
         + '<div style="white-space:nowrap"><div>تاریخ: ' + dateText + '</div><div class="sig">دستخط: ____________</div></div></div>';
       const css = arCss();
 
-      // 1) measure every block with the same style in a hidden frame
+      // 1) measure every block in a hidden frame (funds and expenses tables side by side)
       const frame = document.createElement("iframe");
       frame.style.cssText = "position:fixed; left:-10000px; top:0; width:718px; height:1200px; border:0; visibility:hidden;";
       document.body.appendChild(frame);
@@ -4319,8 +4329,9 @@ window.MILAD_BUILD = "56";
         frame.onload = res;
         frame.srcdoc = '<html dir="rtl"><head><meta charset="utf-8"><style>' + css + "</style></head><body>"
           + '<div id="mT">' + titleHtml + '</div><div id="mT2">' + title2Html + '</div><div id="mN">' + noteHtml + "</div>"
-          + '<table id="mTbl">' + cols + head + "<tbody>" + rowsHtml.join("") + totals + "</tbody></table>"
-          + '<div id="mO">' + otherHtml + '</div><div id="mF">' + footHtml + "</div></body></html>";
+          + '<div class="cols"><div id="mF"><table>' + cols + headF + "<tbody>" + rowsF.join("") + totF + "</tbody></table></div>"
+          + '<div id="mE"><table>' + cols + headE + "<tbody>" + rowsE.join("") + totE + "</tbody></table></div></div>"
+          + '<div id="mO">' + otherHtml + '</div><div id="mFt">' + footHtml + "</div></body></html>";
       });
       const fdoc = frame.contentDocument, fwin = frame.contentWindow;
       const mh = (el) => {
@@ -4329,11 +4340,14 @@ window.MILAD_BUILD = "56";
         return el.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
       };
       const mHeight = (id) => { const w = fdoc.getElementById(id); return w && w.firstElementChild ? mh(w.firstElementChild) : 0; };
-      const titleH = mHeight("mT"), title2H = mHeight("mT2"), noteH = mHeight("mN"), otherH = mHeight("mO"), footH = mHeight("mF");
-      const theadH = fdoc.querySelector("#mTbl thead").getBoundingClientRect().height;
+      const titleH = mHeight("mT"), title2H = mHeight("mT2"), noteH = mHeight("mN"), otherH = mHeight("mO"), footH = mHeight("mFt");
+      const theadH = Math.max(fdoc.querySelector("#mF thead").getBoundingClientRect().height, fdoc.querySelector("#mE thead").getBoundingClientRect().height);
+      const heights = (sel) => Array.from(fdoc.querySelectorAll(sel)).map((tr) => tr.getBoundingClientRect().height);
+      const fH = heights("#mF tbody tr"), eH = heights("#mE tbody tr");
+      const totFH = fH.pop(), totEH = eH.pop();
+      const totalsH = Math.max(totFH || 0, totEH || 0);
       const rowH = [];
-      fdoc.querySelectorAll("#mTbl tbody tr").forEach((tr) => rowH.push(tr.getBoundingClientRect().height));
-      const totalsH = rowH.pop();
+      for (let i = 0; i < n; i++) rowH.push(Math.max(fH[i] || 0, eH[i] || 0));
       frame.remove();
 
       // 2) split into A4 pages (printable height about 1047px, with some spare room)
@@ -4363,10 +4377,14 @@ window.MILAD_BUILD = "56";
         if (footH > cap) openNext(false);
         cur.foot = true;
       }
+
       // 3) write the pages
       const pageHtml = (p) => {
         let h = '<div class="page">' + p.title;
-        if (p.head && (p.to > p.from || p.totals)) h += "<table>" + cols + head + "<tbody>" + rowsHtml.slice(p.from, p.to).join("") + (p.totals ? totals : "") + "</tbody></table>";
+        if (p.to > p.from || p.totals) {
+          h += '<div class="cols"><div><table>' + cols + headF + "<tbody>" + rowsF.slice(p.from, p.to).join("") + (p.totals ? totF : "") + "</tbody></table></div>"
+            + "<div><table>" + cols + headE + "<tbody>" + rowsE.slice(p.from, p.to).join("") + (p.totals ? totE : "") + "</tbody></table></div></div>";
+        }
         if (p.note) h += noteHtml;
         if (p.other) h += otherHtml;
         if (p.foot) h += footHtml;

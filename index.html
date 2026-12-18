@@ -3535,15 +3535,18 @@ window.MILAD_BUILD = "56";
       });
     }
     async function labelYearlyRows() {
-      const y = String(new Date().getFullYear());
-      const r = await getRabiMonth(y);
-      if (!r) return;
+      const ur = window.appState.lang !== "en";
+      const names = monthNames(ur);
       document.querySelectorAll("td").forEach((td) => {
         if (td.dataset.rabiLabeled) return;
-        if (/^(Yearly Fund|سالانہ فنڈ)/i.test(td.textContent.trim())) {
-          td.dataset.rabiLabeled = "1";
-          td.insertAdjacentHTML("beforeend", `<br><span class="purpose-sub-tag" dir="auto">${monthNames(window.appState.lang !== "en")[r - 1]} ${y}</span>`);
-        }
+        if (!/^(Yearly Fund|سالانہ فنڈ)/i.test(td.textContent.trim())) return;
+        const row = td.closest("tr");
+        const dateCell = row ? row.querySelector("td") : null;
+        const m = dateCell ? dateCell.textContent.trim().match(/(\d{2})\/(\d{2})\/(\d{4})/) : null;
+        if (!m) return;
+        td.dataset.rabiLabeled = "1";
+        const month = Number(m[2]), year = m[3];
+        td.insertAdjacentHTML("beforeend", `<br><span class="purpose-sub-tag" dir="auto">${names[month - 1]} ${year}</span>`);
       });
     }
     function renderAdminSummary(box, d) {

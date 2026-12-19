@@ -392,8 +392,12 @@ public class MainActivity extends FragmentActivity {
         super.onStart();
         long stoppedAt = session().getLong("stopped_at", 0);
         session().edit().putLong("stopped_at", 0).apply();
-        if (stoppedAt > 0 && System.currentTimeMillis() - stoppedAt >= LOGOUT_AFTER_MS) {
+        long away = stoppedAt > 0 ? System.currentTimeMillis() - stoppedAt : 0;
+        if (stoppedAt > 0 && away >= LOGOUT_AFTER_MS) {
             webLogout();
+        } else if (stoppedAt > 0 && away >= 30000 && web != null) {
+            // Came back from the background: load the latest web app (picks up new updates without closing the app)
+            web.loadUrl(APP_URL);
         }
     }
 

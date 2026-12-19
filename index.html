@@ -4292,7 +4292,7 @@ window.MILAD_BUILD = "56";
         + ".tot td{background:#d4d4d4;font-weight:700}"
         + ".note{text-align:center;font-weight:400;font-size:10px;color:#444;margin-top:6px}"
         + ".other{margin-top:10px;font-size:13px;line-height:2.1;white-space:pre-wrap}"
-        + ".foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-size:13px;gap:12px}"
+        + ".foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-size:15px;gap:12px}"
         + ".cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}.logo{width:75%;max-width:430px;display:block;margin-top:8px}.sig{margin-top:22px}";
     }
     // Builds the report pages (always Urdu). "Other details" only appears when the record goes beyond one A4 page.
@@ -4838,7 +4838,7 @@ window.MILAD_BUILD = "56";
               <h4 style="margin:0; border:none; background:none; padding:0; color:${totalRowColor};">${headingText}</h4>
               <span class="badge">${scopeLabel}</span>
             </div>
-            <div class="table-wrap" ${isIncome ? "" : 'data-print-kind="expense" data-all-years="' + (isAllYears ? "1" : "0") + '"'}>
+            <div class="table-wrap" ${isIncome ? "" : 'data-print-kind="expense" data-all-years="' + (isAllYears ? "1" : "0") + '" data-year="' + (isAllYears ? "" : String(activeYear || "")) + '"'}>
               <table>
                 <thead>
                   <tr>
@@ -5610,8 +5610,26 @@ window.MILAD_BUILD = "56";
         document.head.appendChild(s);
       });
     }
+    async function loadSignerForPrint() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "annualReport"));
+        return snap.exists() ? snap.data() : {};
+      } catch (e) { return {}; }
+    }
+    function buildLedgerFooterHtml(wrap, sig) {
+      const esc3 = (x) => String(x || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const yr = wrap.dataset.year || "";
+      const now = new Date();
+      const dd = yr ? "31" : String(now.getDate()).padStart(2, "0");
+      const mm = yr ? 12 : now.getMonth() + 1;
+      const yy = yr || String(now.getFullYear());
+      const dateText = dd + " " + AR_MONTHS_UR[mm - 1] + " " + yy;
+      const role = [sig.designation, sig.org].filter(Boolean).map(esc3).join(" ");
+      return `<div class="lx-foot"><div style="flex:1"><div>نیازمند – <b>${esc3(sig.name)}</b>${role ? " (" + role + ")" : ""}</div><img class="lx-logo" src="${ANNUAL_LOGO}"></div>`
+        + `<div style="white-space:nowrap"><div>تاریخ: ${dateText}</div><div style="margin-top:22px">دستخط: ____________</div></div></div>`;
+    }
     // Ledger expense table printed in the annual-report layout (image-2 style)
-    function buildLedgerExpenseReportFragment(wrap, title) {
+    function buildLedgerExpenseReportFragment(wrap, title, sig) {
       const allYears = wrap.dataset.allYears === "1";
       const esc2 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const rows = [];
@@ -5644,6 +5662,8 @@ window.MILAD_BUILD = "56";
         .lx th{background:#000;color:#fff;font-size:13px}
         .lx td.t{text-align:right}
         .lx tr.tot td{background:#d4d4d4;font-weight:700}
+        .lx-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;font-size:15px;gap:12px}
+        .lx-logo{width:75%;max-width:430px;display:block;margin-top:8px}
       </style>
       <div class="lx">
         <div class="lx-title">${esc2(title)}</div>
@@ -5652,6 +5672,7 @@ window.MILAD_BUILD = "56";
           <thead><tr><th>تاریخ</th><th>اخراجات کی تفصیل</th><th>رقم</th><th>تاریخ</th><th>اخراجات کی تفصیل</th><th>رقم</th></tr></thead>
           <tbody>${body}</tbody>
         </table>
+        ${buildLedgerFooterHtml(wrap, sig || {})}
       </div>`;
     }
     async function printTablePdf(wrap) {
@@ -5670,7 +5691,7 @@ window.MILAD_BUILD = "56";
         tbl.querySelectorAll("th").forEach((c) => { c.style.background = "#e5e7eb"; });
         area.append(h, tbl);
       } else {
-        area.innerHTML = buildLedgerExpenseReportFragment(wrap, title);
+        area.innerHTML = buildLedgerExpenseReportFragment(wrap, title, await loadSignerForPrint());
       }
       document.body.appendChild(area);
       try {
@@ -5692,7 +5713,8 @@ window.MILAD_BUILD = "56";
       const ur = window.appState.lang !== "en";
       const title = tableTitleOf(wrap) || "Milad";
       if (wrap.dataset.printKind === "expense") {
-        b.printHtml("milad-table-" + new Date().toISOString().slice(0, 10), '<html dir="rtl"><head><meta charset="utf-8"></head><body>' + buildLedgerExpenseReportFragment(wrap, title) + "</body></html>");
+        const sigData = await loadSignerForPrint();
+        b.printHtml("milad-table-" + new Date().toISOString().slice(0, 10), '<html dir="rtl"><head><meta charset="utf-8"></head><body>' + buildLedgerExpenseReportFragment(wrap, title, sigData) + "</body></html>");
         return;
       }
       const tbl = cleanTableClone(wrap);

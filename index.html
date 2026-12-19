@@ -4292,8 +4292,8 @@ window.MILAD_BUILD = "56";
         + ".tot td{background:#d4d4d4;font-weight:700}"
         + ".note{text-align:center;font-weight:400;font-size:10px;color:#444;margin-top:6px}"
         + ".other{margin-top:10px;font-size:13px;line-height:2.1;white-space:pre-wrap}"
-        + ".foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-size:15px;gap:12px}"
-        + ".cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}.logo{width:75%;max-width:430px;display:block;margin-top:8px}.sig{margin-top:22px}";
+        + ".foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px;font-size:20px;gap:12px}"
+        + ".cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}.logo{width:90%;max-width:520px;display:block;margin-top:14px}.sig{margin-top:22px}";
     }
     // Builds the report pages (always Urdu). "Other details" only appears when the record goes beyond one A4 page.
     async function buildAnnualReportHtml(d, opts) {
@@ -5625,12 +5625,18 @@ window.MILAD_BUILD = "56";
       const yy = yr || String(now.getFullYear());
       const dateText = dd + " " + AR_MONTHS_UR[mm - 1] + " " + yy;
       const role = [sig.designation, sig.org].filter(Boolean).map(esc3).join(" ");
-      return `<div class="lx-foot"><div style="flex:1"><div>نیازمند – <b>${esc3(sig.name)}</b>${role ? " (" + role + ")" : ""}</div><img class="lx-logo" src="${ANNUAL_LOGO}"></div>`
-        + `<div style="white-space:nowrap"><div>تاریخ: ${dateText}</div><div style="margin-top:22px">دستخط: ____________</div></div></div>`;
+      return `<div class="lx-foot">`
+        + `<div class="lx-nb">نیازمند</div>`
+        + `<div class="lx-nm"><b>${esc3(sig.name)}</b>${role ? " (" + role + ")" : ""}</div>`
+        + `<div class="lx-row"><span>تاریخ: ${dateText}</span><span>دستخط: ____________</span></div>`
+        + `<img class="lx-logo" src="${ANNUAL_LOGO}">`
+        + `</div>`;
     }
     // Ledger expense table printed in the annual-report layout (image-2 style)
     function buildLedgerExpenseReportFragment(wrap, title, sig) {
       const allYears = wrap.dataset.allYears === "1";
+      const yearAttr = wrap.dataset.year || "";
+      title = allYears || !yearAttr ? "تمام سالوں کے اخراجات کی تفصیل" : ("سال " + yearAttr + "ء کے اخراجات کی تفصیل");
       const esc2 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const rows = [];
       wrap.querySelectorAll("tbody tr").forEach((tr) => {
@@ -5662,8 +5668,11 @@ window.MILAD_BUILD = "56";
         .lx th{background:#000;color:#fff;font-size:13px}
         .lx td.t{text-align:right}
         .lx tr.tot td{background:#d4d4d4;font-weight:700}
-        .lx-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;font-size:15px;gap:12px}
-        .lx-logo{width:75%;max-width:430px;display:block;margin-top:8px}
+        .lx-foot{margin-top:40px;font-size:21px;line-height:2.2}
+        .lx-foot .lx-nb{text-align:center;font-size:26px;font-weight:700}
+        .lx-foot .lx-nm{text-align:center;font-size:22px}
+        .lx-foot .lx-row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:20px}
+        .lx-logo{width:100%;display:block;margin-top:28px}
       </style>
       <div class="lx">
         <div class="lx-title">${esc2(title)}</div>

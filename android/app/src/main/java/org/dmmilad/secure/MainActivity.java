@@ -233,9 +233,9 @@ public class MainActivity extends FragmentActivity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
-                boolean web = url.startsWith("http://") || url.startsWith("https://");
-                boolean whatsapp = url.contains("wa.me/") || url.contains("api.whatsapp.com");
-                if (web && !whatsapp) return false;
+                // Only this app's own page stays inside the app (it alone may use the native bridge).
+                // Any other website or link opens in the phone's browser instead.
+                if (url.startsWith(APP_URL) || url.startsWith("about:") || url.startsWith("blob:") || url.startsWith("data:")) return false;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                 } catch (Exception e) {

@@ -4325,8 +4325,8 @@ window.MILAD_BUILD = "56";
       };
     })();
     // ---------- Annual report (admin only) ----------
-    let ANNUAL_LOGO = "annual_logo.png";
-window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).catch(function () {});
+    let ANNUAL_LOGO = "annual_banner.png";
+window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).catch(function () {});
     const AR_MONTHS_UR = ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"];
     const AR_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     function arFmt(n) { return Number(n || 0).toLocaleString("en-IN"); }
@@ -4440,9 +4440,9 @@ window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).ca
       const footHtml = '<style>'
         + '.ar-banner{position:relative;container-type:inline-size;margin-top:14px;break-inside:avoid;page-break-inside:avoid;}'
         + '.ar-banner img{display:block;width:100%;height:auto;}'
-        + '.ar-banner .ar-year{position:absolute;left:1.5%;top:80%;transform:translateY(-50%);font-size:2.6cqw;line-height:1;font-weight:700;color:#000;white-space:nowrap;}'
+        + '.ar-banner .ar-date{position:absolute;right:76.85%;top:84.8%;transform:translateY(-50%);font-size:2.4cqw;line-height:1;font-weight:700;color:#000;white-space:nowrap;direction:rtl;}'
         + '</style>'
-        + '<div class="ar-banner"><img src="' + ANNUAL_LOGO + '" alt=""><div class="ar-year">' + d.year + "ء</div></div>";
+        + '<div class="ar-banner"><img src="' + ANNUAL_LOGO + '" alt=""><div class="ar-date">تاریخ: ' + dateText + "ء</div></div>";
       const css = arCss();
 
       // 1) measure every block in a hidden frame (funds and expenses tables side by side)

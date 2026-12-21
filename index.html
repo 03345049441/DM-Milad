@@ -4433,10 +4433,12 @@ window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).ca
       const noteHtml = '<div class="note">(مزید تفصیلات اس صفحہ کے دوسرے طرف)</div>';
       const other = String(opts.other || "").trim();
       const otherHtml = other ? '<div class="other">' + esc(other) + "</div>" : "";
-      const who = esc(opts.name || "");
-      const role = [opts.designation, opts.org].filter(Boolean).map(esc).join(" ");
-      const footHtml = '<div class="foot"><div style="flex:1"><div>نیازمند – <b>' + who + "</b>" + (role ? " (" + role + ")" : "") + '</div><img class="logo" src="' + ANNUAL_LOGO + '"></div>'
-        + '<div style="white-space:nowrap"><div>تاریخ: ' + dateText + '</div><div class="sig">دستخط: ____________</div></div></div>';
+      const footHtml = '<style>'
+        + '.ar-banner{position:relative;container-type:inline-size;margin-top:14px;break-inside:avoid;page-break-inside:avoid;}'
+        + '.ar-banner img{display:block;width:100%;height:auto;}'
+        + '.ar-banner .ar-year{position:absolute;left:0.4%;top:72%;transform:translateY(-50%);font-size:2.6cqw;font-size:18px;font-weight:700;direction:ltr;color:#000;white-space:nowrap;}'
+        + '</style>'
+        + '<div class="ar-banner"><img src="' + ANNUAL_LOGO + '" alt=""><div class="ar-year">' + d.year + "ء</div></div>";
       const css = arCss();
 
       // 1) measure every block in a hidden frame (funds and expenses tables side by side)
@@ -4535,9 +4537,7 @@ window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).ca
         + "<div " + lab + ">" + L.year + '</div><select id="arYear" ' + inp + ">" + years.map((y) => '<option value="' + y + '"' + (String(y) === year ? " selected" : "") + ">" + y + "</option>").join("") + "</select>"
         + "<div " + lab + ">" + L.open + '</div><input id="arOpening" type="number" inputmode="numeric" ' + inp + " />"
         + "<div " + lab + ">" + L.other + '</div><textarea id="arOther" rows="5" ' + inp + "></textarea>"
-        + "<div " + lab + ">" + L.name + '</div><input id="arName" type="text" ' + inp + " />"
-        + "<div " + lab + ">" + L.des + '</div><input id="arDes" type="text" ' + inp + " />"
-        + "<div " + lab + ">" + L.org + '</div><input id="arOrg" type="text" ' + inp + " />"
+                + "<div " + lab + ">" + L.org + '</div><input id="arOrg" type="text" ' + inp + " />"
         + '<div style="display:flex;gap:8px;align-items:center;"><button type="button" id="arMake" class="btn btn-primary" style="flex:1;">' + L.make + "</button>" + window.logoBtnHtml("annual") + "</div>"
         + '<div id="arStatus" style="margin-top:12px; font-size:14px; font-weight:600; min-height:20px;"></div><div style="font-size:12px; color:var(--text-muted); margin-top:10px;">' + L.note + '</div><div style="font-size:11px; color:#94a3b8; margin-top:6px;">v55</div></div>';
       const fill = () => {
@@ -4545,15 +4545,13 @@ window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).ca
         el("arOpening").value = (yc.opening === "" || yc.opening == null) ? "" : yc.opening;
         el("arOther").value = yc.other || "";
       };
-      el("arName").value = cfg.name || "";
-      el("arDes").value = cfg.designation || "";
       el("arOrg").value = cfg.org || "";
       fill();
       el("arYear").addEventListener("change", () => { year = el("arYear").value; window.appState.annualYear = year; fill(); });
       const readForm = () => ({
         opening: el("arOpening").value.trim() === "" ? "" : Number(el("arOpening").value),
         other: el("arOther").value,
-        name: el("arName").value.trim(), designation: el("arDes").value.trim(), org: el("arOrg").value.trim()
+        name: "", designation: "", org: el("arOrg").value.trim()
       });
       const save = async () => {
         const f = readForm();

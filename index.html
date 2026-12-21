@@ -985,7 +985,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 </style>
 <style id="pdf-page-bg">
   body.portal-bg { background: linear-gradient(rgba(255,255,255,.22), rgba(255,255,255,.22)), url("page_bg.jpg") center / cover no-repeat fixed !important; }
-  body.portal-bg #portalCard { background: rgba(255,255,255,.35) !important; box-shadow: none !important; }
+  body.portal-bg #portalCard { background: transparent !important; box-shadow: none !important; border: none !important; }
+  /* a section window is open: the menu behind it is hidden, so only the page background shows */
+  body.portal-bg.section-popup-open #portalCard { visibility: hidden !important; }
   body.portal-bg .sticky-header-zone { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; border: none !important; }
   /* inner windows: no dark/blur layer, so the dome shows; the window itself is a light see-through panel */
   body.portal-bg #sectionWindow.section-popup-modal { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

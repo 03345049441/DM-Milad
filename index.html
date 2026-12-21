@@ -993,7 +993,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   body.portal-bg .sticky-header-zone { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; border: none !important; }
   /* inner windows: no dark/blur layer, so the dome shows; the window itself is a light see-through panel */
   body.portal-bg #sectionWindow.section-popup-modal { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-  body.portal-bg #sectionWindow.section-popup-modal .section-popup-dialog { background: rgba(255,254,250,.72) !important; }
+  body.portal-bg #sectionWindow.section-popup-modal .section-popup-dialog { background: rgba(255,254,250,.45) !important; }
 </style>
 </head>
 <body class="no-select">
@@ -4440,7 +4440,7 @@ window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).ca
       const footHtml = '<style>'
         + '.ar-banner{position:relative;container-type:inline-size;margin-top:14px;break-inside:avoid;page-break-inside:avoid;}'
         + '.ar-banner img{display:block;width:100%;height:auto;}'
-        + '.ar-banner .ar-year{position:absolute;left:2.5%;top:70%;transform:translateY(-50%);font-size:2.2cqw;font-weight:700;direction:ltr;color:#000;white-space:nowrap;}'
+        + '.ar-banner .ar-year{position:absolute;left:1.5%;top:84%;transform:translateY(-50%);font-size:2.6cqw;font-weight:700;color:#000;white-space:nowrap;unicode-bidi:bidi-override;direction:ltr;}'
         + '</style>'
         + '<div class="ar-banner"><img src="' + ANNUAL_LOGO + '" alt=""><div class="ar-year">' + d.year + "ء</div></div>";
       const css = arCss();
@@ -4541,21 +4541,19 @@ window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).ca
         + "<div " + lab + ">" + L.year + '</div><select id="arYear" ' + inp + ">" + years.map((y) => '<option value="' + y + '"' + (String(y) === year ? " selected" : "") + ">" + y + "</option>").join("") + "</select>"
         + "<div " + lab + ">" + L.open + '</div><input id="arOpening" type="number" inputmode="numeric" ' + inp + " />"
         + "<div " + lab + ">" + L.other + '</div><textarea id="arOther" rows="5" ' + inp + "></textarea>"
-                + "<div " + lab + ">" + L.org + '</div><input id="arOrg" type="text" ' + inp + " />"
-        + '<div style="display:flex;gap:8px;align-items:center;"><button type="button" id="arMake" class="btn btn-primary" style="flex:1;">' + L.make + "</button>" + window.logoBtnHtml("annual") + "</div>"
+                        + '<div style="display:flex;gap:8px;align-items:center;"><button type="button" id="arMake" class="btn btn-primary" style="flex:1;">' + L.make + "</button>" + window.logoBtnHtml("annual") + "</div>"
         + '<div id="arStatus" style="margin-top:12px; font-size:14px; font-weight:600; min-height:20px;"></div><div style="font-size:12px; color:var(--text-muted); margin-top:10px;">' + L.note + '</div><div style="font-size:11px; color:#94a3b8; margin-top:6px;">v55</div></div>';
       const fill = () => {
         const yc = (cfg.years && cfg.years[year]) || {};
         el("arOpening").value = (yc.opening === "" || yc.opening == null) ? "" : yc.opening;
         el("arOther").value = yc.other || "";
       };
-      el("arOrg").value = cfg.org || "";
       fill();
       el("arYear").addEventListener("change", () => { year = el("arYear").value; window.appState.annualYear = year; fill(); });
       const readForm = () => ({
         opening: el("arOpening").value.trim() === "" ? "" : Number(el("arOpening").value),
         other: el("arOther").value,
-        name: "", designation: "", org: el("arOrg").value.trim()
+        name: "", designation: "", org: ""
       });
       const save = async () => {
         const f = readForm();

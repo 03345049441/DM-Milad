@@ -4438,7 +4438,7 @@ window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).ca
       const footHtml = '<style>'
         + '.ar-banner{position:relative;container-type:inline-size;margin-top:14px;break-inside:avoid;page-break-inside:avoid;}'
         + '.ar-banner img{display:block;width:100%;height:auto;}'
-        + '.ar-banner .ar-year{position:absolute;left:0.4%;top:72%;transform:translateY(-50%);font-size:2.6cqw;font-size:18px;font-weight:700;direction:ltr;color:#000;white-space:nowrap;}'
+        + '.ar-banner .ar-year{position:absolute;left:2.5%;top:70%;transform:translateY(-50%);font-size:2.2cqw;font-weight:700;direction:ltr;color:#000;white-space:nowrap;}'
         + '</style>'
         + '<div class="ar-banner"><img src="' + ANNUAL_LOGO + '" alt=""><div class="ar-year">' + d.year + "ء</div></div>";
       const css = arCss();
@@ -4479,9 +4479,9 @@ window.__toDataUrl("annual_logo.png").then(function (d) { ANNUAL_LOGO = d; }).ca
       const open = (title, tH, withHead) => { cur = { title, from: 0, to: 0, head: withHead, totals: false, other: false, foot: false, note: false }; cap = H - tH - (withHead ? theadH : 0); pages.push(cur); };
       const openNext = (withHead) => { if (!title2Used) { title2Used = true; open(title2Html, title2H, withHead); } else open("", 0, withHead); };
       const sumRows = rowH.reduce((a, b) => a + b, 0);
-      if (titleH + theadH + sumRows + totalsH + footH <= H) {
+      if (titleH + theadH + sumRows + totalsH + otherH + footH <= H) {
         open(titleHtml, titleH, true);
-        cur.from = 0; cur.to = n; cur.totals = true; cur.foot = true;
+        cur.from = 0; cur.to = n; cur.totals = true; cur.other = otherH > 0; cur.foot = true;
       } else {
         open(titleHtml, titleH, true);
         cur.note = true; cap -= noteH;

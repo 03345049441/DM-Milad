@@ -985,7 +985,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 </style>
 <style id="pdf-page-bg">
   body.portal-bg, body.auth-bg { background: linear-gradient(rgba(255,255,255,.22), rgba(255,255,255,.22)), url("page_bg.jpg") center / cover no-repeat fixed !important; }
-  body.auth-bg #authCard { background: rgba(255,255,255,.35) !important; box-shadow: none !important; border: none !important; }
+  body.auth-bg #authCard { background: rgba(255,255,255,.18) !important; box-shadow: none !important; border: none !important; }
+  /* "Powered by" block under each window: soft white frame */
+  .app-footer { border: 1.5px solid rgba(255,255,255,.75) !important; border-radius: 12px !important; padding: 10px 12px !important; margin-top: 14px !important; background: rgba(255,255,255,.10) !important; }
   body.portal-bg #portalCard { background: transparent !important; box-shadow: none !important; border: none !important; }
   /* a section window is open: the menu behind it is hidden, so only the page background shows */
   body.portal-bg.section-popup-open #portalCard { visibility: hidden !important; }

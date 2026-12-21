@@ -984,7 +984,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   #portalBannerWrap img#portalBannerImg { display: block !important; margin: 0 auto !important; width: 100% !important; max-width: none !important; height: auto !important; border-radius: 18px !important; box-shadow: 0 4px 14px rgba(0,0,0,.18) !important; }
 </style>
 <style id="pdf-page-bg">
-  body.portal-bg { background: linear-gradient(rgba(255,255,255,.22), rgba(255,255,255,.22)), url("page_bg.jpg") center / cover no-repeat fixed !important; }
+  body.portal-bg, body.auth-bg { background: linear-gradient(rgba(255,255,255,.22), rgba(255,255,255,.22)), url("page_bg.jpg") center / cover no-repeat fixed !important; }
+  body.auth-bg #authCard { background: rgba(255,255,255,.35) !important; box-shadow: none !important; border: none !important; }
   body.portal-bg #portalCard { background: transparent !important; box-shadow: none !important; border: none !important; }
   /* a section window is open: the menu behind it is hidden, so only the page background shows */
   body.portal-bg.section-popup-open #portalCard { visibility: hidden !important; }
@@ -1182,6 +1183,12 @@ document.addEventListener("DOMContentLoaded", function () {
   var sync = function () { document.body.classList.toggle("portal-bg", pc.style.display !== "none"); };
   new MutationObserver(sync).observe(pc, { attributes: true, attributeFilter: ["style"] });
   sync();
+  var ac = document.getElementById("authCard");
+  if (ac) {
+    var syncAuth = function () { document.body.classList.toggle("auth-bg", pc.style.display === "none"); };
+    new MutationObserver(syncAuth).observe(pc, { attributes: true, attributeFilter: ["style"] });
+    syncAuth();
+  }
 });
 // PDF/print credit: faint centered "Powered by / name / phone" on every printed page (print pages), and in html2pdf files
 window.PDF_CREDIT_LINES = ["Powered by", "Qasim Nawaz", "03345049441"];
@@ -4440,7 +4447,7 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
       const footHtml = '<style>'
         + '.ar-banner{position:relative;container-type:inline-size;margin-top:14px;break-inside:avoid;page-break-inside:avoid;}'
         + '.ar-banner img{display:block;width:100%;height:auto;}'
-        + '.ar-banner .ar-date{position:absolute;right:80%;top:84.8%;transform:translateY(-50%);font-size:3cqw;line-height:1;font-weight:700;color:#000;white-space:nowrap;direction:rtl;}'
+        + '.ar-banner .ar-date{position:absolute;right:79%;top:84.8%;transform:translateY(-50%);font-size:2.2cqw;line-height:1;font-weight:700;color:#000;white-space:nowrap;direction:rtl;}'
         + '</style>'
         + '<div class="ar-banner"><img src="' + ANNUAL_LOGO + '" alt=""><div class="ar-date">تاریخ: ' + dateText + "ء</div></div>";
       const css = arCss();

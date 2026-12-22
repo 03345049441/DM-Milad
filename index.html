@@ -1002,11 +1002,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 <style id="powered-gold-text">
   body footer.app-footer, .app-footer { border: none !important; background: none !important; box-shadow: none !important; padding: 4px 0 !important; margin-top: 10px !important; }
   .app-footer .footer-powered, .app-footer .footer-name, .app-footer .footer-phone { color: #D4AF37 !important; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+  /* the white box that wraps the footer on the menu screen: remove it, keep only the gold text */
+  body.portal-bg div:has(> footer.app-footer), body.portal-bg section:has(> footer.app-footer) { background: transparent !important; border: none !important; box-shadow: none !important; padding-bottom: 0 !important; }
 </style>
 <style id="report-no-gap">
   .page { gap: 0 !important; row-gap: 0 !important; }
   #mT, #mT2, #mN, .title, .title2 { margin: 0 !important; }
   #mT + .cols, .title + .cols, .title + table { margin-top: 0 !important; }
+</style>
+<style id="menu-footer-off">
+  body.portal-bg footer.app-footer, body.portal-bg .app-footer { display: none !important; }
 </style>
 </head>
 <body class="no-select">

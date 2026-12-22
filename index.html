@@ -1224,8 +1224,8 @@ window.logoBtnHtml = function (key) {
     (on ? "background:#15803d;color:#ffffff;border:1px solid #15803d;" : "background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8;") +
     '">' + (window.appState && window.appState.lang === "en" ? (on ? "✓ Logo" : "Logo") : (on ? "✓ لوگو" : "لوگو")) + '</button>';
 };
-window.pdfCreditHtml = function () {
-  var style = "position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;color:rgba(110,120,130,0.22);font-family:Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.6;pointer-events:none;white-space:nowrap;z-index:9999;";
+window.pdfCreditHtml = function (fixedMode) {
+  var style = (fixedMode ? "position:fixed;" : "position:absolute;") + "left:0;right:0;transform:translateY(-50%);text-align:center;color:rgba(110,120,130,0.22);font-family:Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.6;pointer-events:none;white-space:nowrap;z-index:9999;";
   var block = function (top) {
     return '<div class="pdf-credit" aria-hidden="true" style="' + style + 'top:' + top + ';">' + window.PDF_CREDIT_LINES.join("<br>") + '</div>';
   };
@@ -1237,14 +1237,14 @@ window.stripPdfCredit = function (html) {
     .replace(/<style>html,body\{position:relative\}<\/style>/g, "")
     .replace(/<div class="pdf-credit"[^>]*>[\s\S]*?<\/div>/g, "");
 };
-window.withPdfCredit = function (html, on) {
+window.withPdfCredit = function (html, on, fixedMode) {
   var h = String(html == null ? "" : html);
   if (on !== true) return h;
-  var credit = window.pdfCreditHtml();
+  var credit = window.pdfCreditHtml(fixedMode === true);
   return /<\/body>/i.test(h) ? h.replace(/<\/body>/i, credit + "</body>") : h + credit;
 };
-window.printHtmlCredit = function (bridge, name, html, logoOn) {
-  return bridge.printHtml(name, window.withPdfCredit(html, logoOn === true));
+window.printHtmlCredit = function (bridge, name, html, logoOn, fixedMode) {
+  return bridge.printHtml(name, window.withPdfCredit(html, logoOn === true, fixedMode === true));
 };
 document.addEventListener("click", function (e) {
   var t = e.target && e.target.closest ? e.target.closest("[data-logo-key]") : null;
@@ -6339,19 +6339,19 @@ function buildLedgerExpenseReportFragment(wrap, title, sig) {
       const logoOn = window.isPdfLogoOn(wrap.dataset.logoKey) || (!!window.appState && !!window.appState.currentUser && window.appState.currentUser.role !== "admin");
       if (wrap.dataset.printKind === "combined") {
         const sigC = await loadSignerForPrint();
-        window.printHtmlCredit(b, "milad-table-" + new Date().toISOString().slice(0, 10), '<html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"></head><body>' + buildCombinedReportFragment(wrap, title, sigC) + "</body></html>", logoOn);
+        window.printHtmlCredit(b, "milad-table-" + new Date().toISOString().slice(0, 10), '<html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"></head><body>' + buildCombinedReportFragment(wrap, title, sigC) + "</body></html>", logoOn, true);
         return;
       }
       if (wrap.dataset.printKind === "expense") {
         const sigData = await loadSignerForPrint();
-        window.printHtmlCredit(b, "milad-table-" + new Date().toISOString().slice(0, 10), '<html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"></head><body>' + buildLedgerExpenseReportFragment(wrap, title, sigData) + "</body></html>", logoOn);
+        window.printHtmlCredit(b, "milad-table-" + new Date().toISOString().slice(0, 10), '<html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"></head><body>' + buildLedgerExpenseReportFragment(wrap, title, sigData) + "</body></html>", logoOn, true);
         return;
       }
       const tbl = cleanTableClone(wrap);
       tbl.querySelectorAll("th, td").forEach((c) => { c.style.cssText = "border:1px solid #444; padding:6px; text-align:center;"; });
       tbl.querySelectorAll("th").forEach((c) => { c.style.background = "#e5e7eb"; });
       const html = '<html dir="' + (ur ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><style>body{font-family:sans-serif;padding:12px;color:#000}h2{font-size:18px;margin:0 0 10px}table{width:100%;border-collapse:collapse;font-size:12px}</style></head><body><h2>' + esc(title) + '</h2>' + tbl.outerHTML + '</body></html>';
-      window.printHtmlCredit(b, "milad-table-" + new Date().toISOString().slice(0, 10), html, logoOn);
+      window.printHtmlCredit(b, "milad-table-" + new Date().toISOString().slice(0, 10), html, logoOn, true);
     }
     function addTableTools() {
       document.querySelectorAll(".table-wrap").forEach((wrap) => {
@@ -6364,9 +6364,12 @@ function buildLedgerExpenseReportFragment(wrap, title, sig) {
         bar.append(mk("CSV", downloadTableCsv));
         bar.append(mk("PDF", printTablePdfApp));
         if (!wrap.dataset.logoKey) wrap.dataset.logoKey = "tbl-" + Math.random().toString(36).slice(2, 10);
-        const logoHolder = document.createElement("span");
-        logoHolder.innerHTML = window.logoBtnHtml(wrap.dataset.logoKey);
-        bar.append(logoHolder.firstChild);
+        const adminNow = !!window.appState && !!window.appState.currentUser && window.appState.currentUser.role === "admin";
+        if (adminNow) {
+          const logoHolder = document.createElement("span");
+          logoHolder.innerHTML = window.logoBtnHtml(wrap.dataset.logoKey);
+          bar.append(logoHolder.firstChild);
+        }
         if (wrap.dataset.addKind) {
           const addLabel = wrap.dataset.addKind === "Funds" ? window.t("addIncomeEntryBtn") : window.t("addExpenseEntryBtn");
           const addBtn = document.createElement("button");

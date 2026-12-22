@@ -144,7 +144,7 @@
     .rich-edit:empty:before { content: attr(data-placeholder); color: #94a3b8; }
     html[lang="ur"] .rich-edit, html[lang="ur"] .rich-edit * { font-weight: 400 !important; }
     html[lang="ur"] .rich-edit b, html[lang="ur"] .rich-edit strong { font-weight: 700 !important; }
-.rich-edit b, td b, .reply-box b { -webkit-text-stroke: 1.8px currentColor; }
+.rich-edit b, .reply-box b { -webkit-text-stroke: 1.8px currentColor; }
     .ledger-view-select { width: 100%; padding: 12px 14px; font-size: 17px; font-weight: 800; border: 2px solid #15803d; border-radius: 12px; background: #f0fdf4; color: #14532d; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
     th, td { border: 1px solid #cbd5e1; padding: 7px; text-align: start; vertical-align: middle; }
@@ -4212,6 +4212,21 @@ window.MILAD_BUILD = "56";
       return `<label style="position:relative; display:inline-block; width:44px; height:26px; cursor:pointer; vertical-align:middle;"><input type="checkbox" ${attr}="${id}" ${checked ? "checked" : ""} style="position:absolute; opacity:0; width:0; height:0;" /><span style="position:absolute; inset:0; background:${checked ? "#145e3c" : "#d6d3c4"}; border-radius:13px;"></span><span style="position:absolute; top:3px; left:${checked ? "21px" : "3px"}; width:20px; height:20px; background:#fff; border-radius:50%; box-shadow:0 1px 2px rgba(0,0,0,.25);"></span></label>`;
     }
     // Members window: one column per member; first column stays on screen while scrolling
+    async function archiveRemovedMember(uid, code) {
+      const uRef = doc(db, "users", uid);
+      const uSnap = await getDoc(uRef);
+      const uData = uSnap.exists() ? uSnap.data() : {};
+      const archRef = await addDoc(collection(db, "removed_members"), { name: uData.name || "", nameUr: uData.nameUr || "", phone: uData.phone || "", role: uData.role || "", code: code, removedAt: serverTimestamp(), restored: false });
+      if (uData.phone) {
+        const fSnap = await getDocs(query(collection(db, "funds"), where("memberPhone", "==", uData.phone)));
+        for (const f of fSnap.docs) { await updateDoc(doc(db, "funds", f.id), { memberPhone: "removed:" + archRef.id }); }
+      }
+      await deleteDoc(uRef);
+    }
+    async function codeIsFree(code) {
+      const [c1, c2] = await Promise.all([getDoc(doc(db, "member_codes", code)), getDocs(query(collection(db, "removed_members"), where("code", "==", code)))]);
+      return !c1.exists() && c2.empty;
+    }
     function renderMembersWindow(area, members) {
       const ur = window.appState.lang !== "en";
       const ML = membersLabels(ur);
@@ -4272,15 +4287,30 @@ window.MILAD_BUILD = "56";
         const mm = members.find((x) => x.id === rb.dataset.resetId);
         if (mm) adminResetPassword(mm);
       }));
-      box.querySelectorAll("[data-delete-id]").forEach((db2) => db2.addEventListener("click", async () => {
-        const ok = await askConfirm(ML.delConfirm, ML.yes, ML.no);
-        if (!ok) return;
-        try {
-          await deleteDoc(doc(db, "users", db2.dataset.deleteId));
-          const i = members.findIndex((x) => x.id === db2.dataset.deleteId);
-          if (i >= 0) members.splice(i, 1);
-        } catch (e) { alert(e.message || e); }
-        renderMembersWindow(area, members);
+      box.querySelectorAll("[data-delete-id]").forEach((db2) => db2.addEventListener("click", () => {
+        const hostCell = db2.closest("td") || db2.parentElement;
+        if (!hostCell || hostCell.querySelector(".remove-code-box")) return;
+        const cb = document.createElement("div");
+        cb.className = "remove-code-box";
+        cb.style.cssText = "margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;";
+        cb.innerHTML = '<input type="text" class="remove-code-input" placeholder="کوڈ (مثلاً A12)" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; min-width:120px;" /><button type="button" class="btn btn-sm btn-primary remove-code-ok">ریموو کریں</button><button type="button" class="btn btn-sm btn-secondary remove-code-cancel">منسوخ</button><div class="remove-code-msg" style="width:100%; color:#b91c1c; font-size:13px;"></div>';
+        hostCell.appendChild(cb);
+        cb.querySelector(".remove-code-cancel").addEventListener("click", () => cb.remove());
+        cb.querySelector(".remove-code-ok").addEventListener("click", async () => {
+          const msgEl = cb.querySelector(".remove-code-msg");
+          const code = String(cb.querySelector(".remove-code-input").value || "").trim().toUpperCase();
+          msgEl.textContent = "";
+          if (!/^[A-Z0-9]{2,20}$/.test(code)) { msgEl.textContent = "کوڈ صرف حروف اور نمبر کا ہو (2 تا 20)۔"; return; }
+          try {
+            if (!(await codeIsFree(code))) { msgEl.textContent = "یہ کوڈ پہلے سے استعمال ہو چکا ہے۔"; return; }
+            db2.disabled = true;
+            await archiveRemovedMember(db2.dataset.deleteId, code);
+            const i = members.findIndex((x) => x.id === db2.dataset.deleteId);
+            if (i >= 0) members.splice(i, 1);
+            window.showAdminMsg(window.t("memberRemovedMsg"), "success");
+          } catch (e) { db2.disabled = false; msgEl.textContent = "خرابی: " + (e && e.message ? e.message : e); return; }
+          renderMembersWindow(area, members);
+        });
       }));
     }
     // Fingerprint icon on the login screen (shown only when fingerprint login is on)
@@ -6017,6 +6047,7 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
       });
       allMembers.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
       cachedAllMembers = allMembers;
+      try { const allF = await getDocs(collection(db, "funds")); await fixMissingFundUids(allF.docs.map((d) => ({ id: d.id, ...d.data() }))); } catch (e) {}
       let removedList = []; try { const remSnap = await getDocs(collection(db, "removed_members")); remSnap.forEach((d) => { const r = d.data(); if (r.restored !== true) removedList.push({ id: d.id, ...r }); memberNamesMap["removed:" + d.id] = (r.nameUr || r.name || r.phone || "") + " (ختم شدہ)"; }); } catch (e) {}
       const renderRemovedBox = (area2, list) => {
         const ur2 = window.appState.lang !== "en";

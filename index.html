@@ -3920,7 +3920,9 @@ window.MILAD_BUILD = "56";
       const userDigits = String((u && u.phone) || "").replace(/\D/g, "").slice(-10);
       const isAdmin = !!u && (u.role === "admin" || u.id === "built_in_admin" || (!!adminDigits && userDigits === adminDigits));
       const inNewApp = !!window.AndroidBridge;
-      if (!u || isAdmin || inNewApp) { if (old) old.remove(); return; }
+      // show only inside an Android WebView shell (the old app), never in a normal browser
+      const inWebViewShell = /;\s*wv\)/i.test(navigator.userAgent || "");
+      if (!u || isAdmin || inNewApp || !inWebViewShell) { if (old) old.remove(); return; }
       if (old) return;
       const wrap = document.createElement("div");
       wrap.id = "migrationNotice";
@@ -3929,8 +3931,14 @@ window.MILAD_BUILD = "56";
         <div style="font-weight:bold; font-size:18px; margin-bottom:10px;">یہ ایپ منتقل ہو گئی ہے</div>
         <div style="margin-bottom:16px;">لہٰذا نئی ایپ ڈاؤن لوڈ کریں</div>
         <a href="DMMilad.apk" download style="display:block; background:#0f7a4a; color:#ffffff; border-radius:12px; padding:12px; text-decoration:none; font-weight:bold;">نئی ایپ ڈاؤن لوڈ کریں</a>
+        <button type="button" id="migLogout" style="margin-top:10px; display:block; width:100%; background:#b91c1c; color:#ffffff; border:none; border-radius:12px; padding:12px; font-weight:bold; font-size:15px; cursor:pointer;">لاگ آؤٹ کریں</button>
       </div>`;
       document.body.appendChild(wrap);
+      const migBtn = wrap.querySelector("#migLogout");
+      if (migBtn) migBtn.addEventListener("click", () => {
+        wrap.remove(); document.body.style.overflow = "";
+        const lb = document.getElementById("logoutBtn"); if (lb) lb.click();
+      });
       document.body.style.overflow = "hidden";
     }
     let lastBuildCheck = 0;

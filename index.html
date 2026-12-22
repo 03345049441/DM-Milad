@@ -3909,7 +3909,7 @@ window.MILAD_BUILD = "56";
     function maybeMigrationNotice() {
       const u = window.appState.currentUser;
       const old = document.getElementById("migrationNotice");
-      const isAdmin = !!u && (u.role === "admin" || u.id === "built_in_admin");
+      const isAdmin = !!u && (u.role === "admin" || u.id === "built_in_admin" || (typeof BUILT_IN_ADMIN !== "undefined" && !!BUILT_IN_ADMIN && u.phone === BUILT_IN_ADMIN.phone));
       const inNewApp = !!window.AndroidBridge;
       if (!u || isAdmin || inNewApp) { if (old) old.remove(); return; }
       if (old) return;

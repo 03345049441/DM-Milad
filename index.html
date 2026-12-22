@@ -6347,8 +6347,10 @@ function buildLedgerExpenseReportFragment(wrap, title, sig) {
     }
     // PDF in the app: the phone's print screen opens, choose "Save as PDF"
     async function printTablePdfApp(wrap) {
-      const b = window.AndroidBridge;
-      if (!(b && typeof b.printHtml === "function")) return printTablePdf(wrap);
+      // in a normal browser there is no app bridge: open the same print layout in a new tab and print (Save as PDF)
+      const b = (window.AndroidBridge && typeof window.AndroidBridge.printHtml === "function")
+        ? window.AndroidBridge
+        : { printHtml: (name, html) => { const w = window.open("", "_blank"); if (!w) return; w.document.write(html); w.document.close(); setTimeout(() => w.print(), 800); } };
       const ur = window.appState.lang !== "en";
       const title = tableTitleOf(wrap) || "Milad";
       const logoOn = window.isPdfLogoOn(wrap.dataset.logoKey) || (!!window.appState && !!window.appState.currentUser && window.appState.currentUser.role !== "admin");

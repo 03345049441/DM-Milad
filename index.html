@@ -3973,7 +3973,7 @@ window.MILAD_BUILD = "56";
       try { if (window.AndroidBridge && window.AndroidBridge.setSecure) window.AndroidBridge.setSecure(secure); } catch (e) {}
     }
     const _openPortalBase = window.openPortal;
-    window.openPortal = (opts) => { const r = _openPortalBase(opts); syncSecureMode(); syncMemberToNative(); setTimeout(syncMemberToNative, 1500); setTimeout(maybeMigrationNotice, 400); setTimeout(() => buildHomeBlock().catch(() => {}), 500); return r; };
+    window.openPortal = (opts) => { const r = _openPortalBase(opts); syncSecureMode(); syncMemberToNative(); setTimeout(syncMemberToNative, 1500); setTimeout(maybeMigrationNotice, 400); [1200, 2500, 5000].forEach((t) => setTimeout(maybeMigrationNotice, t)); setTimeout(() => buildHomeBlock().catch(() => {}), 500); return r; };
     syncSecureMode();
     setTimeout(maybeMigrationNotice, 1500);
     function fpBridge() { const b = window.AndroidBridge; return b && typeof b.fpIsOn === "function" ? b : null; }

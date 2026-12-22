@@ -6365,30 +6365,14 @@ function buildLedgerExpenseReportFragment(wrap, title, sig) {
         return;
       }
       const tbl = cleanTableClone(wrap);
-      // member's own table: a line with the member's name and phone, just above the total line
+      tbl.querySelectorAll("th, td").forEach((c) => { c.style.cssText = "border:1px solid #444; padding:6px; text-align:center;"; });
+      tbl.querySelectorAll("th").forEach((c) => { c.style.background = "#e5e7eb"; });
+      // member's own table: name and phone above the title
       const meUser = window.appState.currentUser || {};
       const meName = meUser.name || meUser.nameUr || "";
       const mePhone = meUser.phone || "";
-      if (meUser.role !== "admin" && meName) {
-        const cols = (tbl.querySelectorAll("thead tr")[0] || { cells: [] }).cells.length || 1;
-        const tr = document.createElement("tr");
-        const td = document.createElement("td");
-        td.colSpan = cols;
-        td.textContent = meName + (mePhone ? " (" + mePhone + ")" : "");
-        td.style.cssText = "font-weight:700; text-align:center; border:1px solid #444; padding:6px;";
-        tr.appendChild(td);
-        if (tbl.tFoot && tbl.tFoot.rows.length) {
-          tbl.tFoot.insertBefore(tr, tbl.tFoot.rows[0]);
-        } else {
-          const body = tbl.tBodies[0] || tbl;
-          const rows = body.rows ? Array.from(body.rows) : [];
-          const lastRow = rows[rows.length - 1];
-          if (lastRow && body.insertBefore) body.insertBefore(tr, lastRow); else body.appendChild(tr);
-        }
-      }
-      tbl.querySelectorAll("th, td").forEach((c) => { c.style.cssText = "border:1px solid #444; padding:6px; text-align:center;"; });
-      tbl.querySelectorAll("th").forEach((c) => { c.style.background = "#e5e7eb"; });
-      const html = '<html dir="' + (ur ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><style>body{font-family:sans-serif;padding:12px;color:#000}h2{font-size:18px;margin:0 0 10px}table{width:100%;border-collapse:collapse;font-size:12px}</style></head><body><h2>' + esc(title) + '</h2>' + tbl.outerHTML + '</body></html>';
+      const nameLine = (meUser.role !== "admin" && meName) ? '<div style="font-weight:700;text-align:center;margin:0 0 8px;font-size:15px;">' + esc(meName + (mePhone ? " (" + mePhone + ")" : "")) + '</div>' : "";
+      const html = '<html dir="' + (ur ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><style>body{font-family:sans-serif;padding:12px;color:#000}h2{font-size:18px;margin:0 0 10px}table{width:100%;border-collapse:collapse;font-size:12px}</style></head><body>' + nameLine + '<h2>' + esc(title) + '</h2>' + tbl.outerHTML + '</body></html>';
       window.printHtmlCredit(b, "milad-table-" + new Date().toISOString().slice(0, 10), html, logoOn, true);
     }
     function addTableTools() {

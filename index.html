@@ -5788,7 +5788,12 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
       try {
         const codeRef = doc(db, "member_codes", code);
         const codeSnap = await getDoc(codeRef);
-        if (!codeSnap.exists()) { msg.textContent = "یہ کوڈ درست نہیں ہے۔"; return; }
+        if (!codeSnap.exists()) {
+          const remQ = await getDocs(query(collection(db, "removed_members"), where("code", "==", code)));
+          const remDocs = remQ.docs.filter((d) => d.data().restored !== true);
+          if (!remDocs.length) { msg.textContent = "یہ کوڈ درست نہیں ہے۔"; return; }
+          return verifyRemovedWithCode(userId, code, remDocs[0], card, area, monthlyFundYes, msg);
+        }
         const userRef = doc(db, "users", userId);
         const userSnap = await getDoc(userRef);
         const userData = userSnap.data() || {};
@@ -5805,6 +5810,24 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
           } catch (err) { msg.textContent = "خرابی: " + (err && err.message ? err.message : err); }
         });
       } catch (err) { msg.textContent = "خرابی: " + (err && err.message ? err.message : err); }
+    }
+    async function verifyRemovedWithCode(userId, code, remDoc, card, area, monthlyFundYes, msg) {
+      const userRef = doc(db, "users", userId);
+      const userSnap = await getDoc(userRef);
+      const userData = userSnap.data() || {};
+      const r = remDoc.data();
+      const userName = userData.nameUr || userData.name || userData.phone || "";
+      window.showInlineConfirm(card, `کوڈ ${code} (${r.nameUr || r.name || code}) کو ${userName} کے اکاؤنٹ سے جوڑیں؟`, async () => {
+        try {
+          const fSnap = await getDocs(query(collection(db, "funds"), where("memberPhone", "==", "removed:" + remDoc.id)));
+          window.__fundsCache = null;
+          for (const f of fSnap.docs) { await updateDoc(doc(db, "funds", f.id), { memberPhone: userData.phone || "", memberUid: userData.uid || "" }); }
+          await updateDoc(userRef, { status: "active", monthlyFund: monthlyFundYes });
+          await updateDoc(doc(db, "removed_members", remDoc.id), { restored: true, restoredUid: userData.uid || "" });
+          window.showAdminMsg("ممبر ویری فائی ہو گیا۔", "success");
+          await renderApprovalsSection(area);
+        } catch (err) { msg.textContent = "خرابی: " + (err && err.message ? err.message : err); }
+      });
     }
     async function renderApprovalsSection(area) {
       const snap = await getDocs(query(collection(db, "users"), where("status", "==", "pending_approval")));
@@ -5913,11 +5936,35 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
       });
       host.querySelectorAll("[data-remove-user-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const userName = btn.dataset.removeUserName, hostCell = btn.closest("td") || btn.parentElement;
-          window.showInlineConfirm(hostCell, window.t("confirmRemoveMember", { name: userName }), async () => {
-            btn.disabled = true;
-            try { const uRef = doc(db, "users", btn.dataset.removeUserId); const uSnap = await getDoc(uRef); const uData = uSnap.exists() ? uSnap.data() : {}; const archRef = await addDoc(collection(db, "removed_members"), { name: uData.name || "", nameUr: uData.nameUr || "", phone: uData.phone || "", role: uData.role || "", removedAt: serverTimestamp(), restored: false }); if (uData.phone) { const fSnap = await getDocs(query(collection(db, "funds"), where("memberPhone", "==", uData.phone))); for (const f of fSnap.docs) { await updateDoc(doc(db, "funds", f.id), { memberPhone: "removed:" + archRef.id }); } } await deleteDoc(uRef); window.showAdminMsg(window.t("memberRemovedMsg"), "success"); await renderFundsAndMembersDetails(area); }
-            catch (err) { btn.disabled = false; window.showAdminMsg(err && err.message ? err.message : "Error", "error"); }
+          const hostCell = btn.closest("td") || btn.parentElement;
+          if (!hostCell || hostCell.querySelector(".remove-code-box")) return;
+          const box = document.createElement("div");
+          box.className = "remove-code-box";
+          box.style.cssText = "margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;";
+          box.innerHTML = '<input type="text" class="remove-code-input" placeholder="کوڈ (مثلاً A12)" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; min-width:120px;" /><button type="button" class="btn btn-sm btn-primary remove-code-ok">ریموو کریں</button><button type="button" class="btn btn-sm btn-secondary remove-code-cancel">منسوخ</button><div class="remove-code-msg" style="width:100%; color:#b91c1c; font-size:13px;"></div>';
+          hostCell.appendChild(box);
+          box.querySelector(".remove-code-cancel").addEventListener("click", () => box.remove());
+          box.querySelector(".remove-code-ok").addEventListener("click", async () => {
+            const msgEl = box.querySelector(".remove-code-msg");
+            const code = String(box.querySelector(".remove-code-input").value || "").trim().toUpperCase();
+            msgEl.textContent = "";
+            if (!/^[A-Z0-9]{2,20}$/.test(code)) { msgEl.textContent = "کوڈ صرف حروف اور نمبر کا ہو (2 تا 20)۔"; return; }
+            try {
+              const [c1, c2] = await Promise.all([getDoc(doc(db, "member_codes", code)), getDocs(query(collection(db, "removed_members"), where("code", "==", code)))]);
+              if (c1.exists() || !c2.empty) { msgEl.textContent = "یہ کوڈ پہلے سے استعمال ہو چکا ہے۔"; return; }
+              btn.disabled = true;
+              const uRef = doc(db, "users", btn.dataset.removeUserId);
+              const uSnap = await getDoc(uRef);
+              const uData = uSnap.exists() ? uSnap.data() : {};
+              const archRef = await addDoc(collection(db, "removed_members"), { name: uData.name || "", nameUr: uData.nameUr || "", phone: uData.phone || "", role: uData.role || "", code: code, removedAt: serverTimestamp(), restored: false });
+              if (uData.phone) {
+                const fSnap = await getDocs(query(collection(db, "funds"), where("memberPhone", "==", uData.phone)));
+                for (const f of fSnap.docs) { await updateDoc(doc(db, "funds", f.id), { memberPhone: "removed:" + archRef.id }); }
+              }
+              await deleteDoc(uRef);
+              window.showAdminMsg(window.t("memberRemovedMsg"), "success");
+              await renderFundsAndMembersDetails(area);
+            } catch (err) { btn.disabled = false; msgEl.textContent = "خرابی: " + (err && err.message ? err.message : err); }
           });
         });
       });
@@ -5968,7 +6015,19 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
       });
       allMembers.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
       cachedAllMembers = allMembers;
-      try { const remSnap = await getDocs(collection(db, "removed_members")); remSnap.forEach((d) => { const r = d.data(); memberNamesMap["removed:" + d.id] = (r.nameUr || r.name || r.phone || "") + " (ختم شدہ)"; }); } catch (e) {}
+      let removedList = []; try { const remSnap = await getDocs(collection(db, "removed_members")); remSnap.forEach((d) => { const r = d.data(); if (r.restored !== true) removedList.push({ id: d.id, ...r }); memberNamesMap["removed:" + d.id] = (r.nameUr || r.name || r.phone || "") + " (ختم شدہ)"; }); } catch (e) {}
+      const renderRemovedBox = (area2, list) => {
+        const ur2 = window.appState.lang !== "en";
+        const box2 = document.getElementById("membersGridBox");
+        if (!box2) return;
+        const rl = { management: "انتظامیہ", abroad: "بیرونِ ملک", public: "عام عوام" };
+        const cellS = "padding:8px; border:1px solid #b9b29a;";
+        const rows2 = list.map((r) => `<tr><td style="${cellS}">${esc(r.nameUr || r.name || "-")}</td><td dir="ltr" style="${cellS}">${esc(r.phone || "-")}</td><td style="${cellS}"><b>${esc(r.code || "-")}</b></td><td style="${cellS}">${esc(rl[r.role] || r.role || "-")}</td></tr>`).join("");
+        box2.innerHTML = list.length
+          ? `<div style="overflow-x:auto;"><table style="border-collapse:collapse; width:100%; direction:${ur2 ? "rtl" : "ltr"};"><thead><tr><th style="${cellS}">${ur2 ? "نام" : "Name"}</th><th style="${cellS}">${ur2 ? "فون" : "Phone"}</th><th style="${cellS}">${ur2 ? "کوڈ" : "Code"}</th><th style="${cellS}">${ur2 ? "پچھلا خانہ" : "Previous group"}</th></tr></thead><tbody>${rows2}</tbody></table></div>`
+          : `<div style="color:var(--text-muted); padding:12px;">${ur2 ? "کوئی ریموو شدہ ممبر نہیں" : "No removed members"}</div>`;
+      };
+      const renderMembersOrRemoved = () => (window.appState.memberGroup || "management") === "removed" ? renderRemovedBox(area, removedList) : renderMembersWindow(area, allMembers);
       const fundsSnap = (window.appState.activeFundsMembersTab === "funds") ? await getDocs(collection(db, "funds")) : { forEach: () => {} };
       const allFundItems = [], memberOptionsMap = new Map();
       let codeSnap = { forEach: () => {} };
@@ -5993,7 +6052,7 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
       if (activeSubTab === "funds") {
         bodyHtml = `<div>${codeMemberFormHtml()}<h4>${window.t("admFundsTableTitle")}</h4><div id="rabiBox"></div><div class="filter-panel-box"><div class="filter-grid-2"><div class="field" style="margin-bottom:0;"><label for="fundsViewSearchInput">${window.t("lblFundSearch")}</label><input id="fundsViewSearchInput" type="search" value="${String(window.appState.fundMemberSearchQuery || "").replace(/"/g, "&quot;")}" placeholder="${window.t("fundSearchPlaceholder")}" /></div><div class="field" style="margin-bottom:0;"><label for="fundsViewMemberSelect">${window.t("lblFundSelectFilter")}</label><select id="fundsViewMemberSelect"></select></div></div></div><div id="fundsFilteredResultsHost"></div></div>`;
       } else if (activeSubTab === "members") {
-        bodyHtml = `<div><div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${["management","abroad","public"].map((g) => `<button type="button" class="btn btn-sm ${(window.appState.memberGroup || "management") === g ? "btn-primary" : "btn-secondary"}" data-grp="${g}">${g === "management" ? ML.mgmt : g === "abroad" ? ML.abroad : ML.pub}<span data-grp-count="${g}" style="margin-left:6px; background:rgba(255,255,255,.25); border-radius:999px; padding:1px 8px;">${allMembers.filter((x) => x.role === g).length}</span></button>`).join("")}</div><div id="membersGridBox"></div><input id="membersSearchInput" type="text" value="${esc(window.appState.memberSearch || "")}" placeholder="${ML.search}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:10px; margin:0 0 12px; box-sizing:border-box;"></div>`;
+        bodyHtml = `<div><div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${["management","abroad","public","removed"].map((g) => `<button type="button" class="btn btn-sm ${(window.appState.memberGroup || "management") === g ? "btn-primary" : "btn-secondary"}" data-grp="${g}">${g === "removed" ? (window.appState.lang !== "en" ? "ریموو" : "Removed") : g === "management" ? ML.mgmt : g === "abroad" ? ML.abroad : ML.pub}<span data-grp-count="${g}" style="margin-left:6px; background:rgba(255,255,255,.25); border-radius:999px; padding:1px 8px;">${g === "removed" ? removedList.length : allMembers.filter((x) => x.role === g).length}</span></button>`).join("")}</div><div id="membersGridBox"></div><input id="membersSearchInput" type="text" value="${esc(window.appState.memberSearch || "")}" placeholder="${ML.search}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:10px; margin:0 0 12px; box-sizing:border-box;"></div>`;
       }
       area.innerHTML = navHtml + bodyHtml;
 
@@ -6005,7 +6064,7 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
         if (viewSearchInp) viewSearchInp.addEventListener("input", () => { window.appState.fundMemberSearchQuery = viewSearchInp.value; refreshFundsFilterView(area); });
         if (viewMemberSel) viewMemberSel.addEventListener("change", () => { window.appState.selectedFundMemberPhone = viewMemberSel.value; refreshFundsFilterView(area); });
       } else if (activeSubTab === "members") {
-        renderMembersWindow(area, allMembers);
+        renderMembersOrRemoved();
         area.querySelectorAll("[data-grp]").forEach((gb) => gb.addEventListener("click", () => {
           window.appState.memberGroup = gb.dataset.grp;
           area.querySelectorAll("[data-grp]").forEach((x) => {
@@ -6013,7 +6072,7 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
             x.classList.toggle("btn-primary", on);
             x.classList.toggle("btn-secondary", !on);
           });
-          renderMembersWindow(area, allMembers);
+          renderMembersOrRemoved();
         }));
       }
       const msIn = document.getElementById("membersSearchInput");

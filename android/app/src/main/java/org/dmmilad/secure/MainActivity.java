@@ -84,6 +84,41 @@ public class MainActivity extends FragmentActivity {
             });
         }
 
+        // Saves a JPG image sent by the web page into Pictures/Milad (shows in the Gallery)
+        @JavascriptInterface
+        public void saveImage(final String name, final String base64) {
+            new Thread(() -> {
+                try {
+                    byte[] data = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+                    final String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        android.content.ContentValues v = new android.content.ContentValues();
+                        v.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, safe);
+                        v.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                        v.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Milad");
+                        Uri uri = getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                        if (uri == null) throw new Exception("no uri");
+                        try (java.io.OutputStream os = getContentResolver().openOutputStream(uri)) {
+                            os.write(data);
+                        }
+                    } else {
+                        java.io.File dir = new java.io.File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Milad");
+                        dir.mkdirs();
+                        java.io.File f = new java.io.File(dir, safe);
+                        try (java.io.FileOutputStream os = new java.io.FileOutputStream(f)) {
+                            os.write(data);
+                        }
+                        android.media.MediaScannerConnection.scanFile(MainActivity.this, new String[]{f.getAbsolutePath()}, new String[]{"image/jpeg"}, null);
+                    }
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                            "تصویر گیلری میں محفوظ ہو گئی: " + safe, Toast.LENGTH_LONG).show());
+                } catch (Exception e) {
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                            "تصویر محفوظ نہیں ہو سکی", Toast.LENGTH_LONG).show());
+                }
+            }).start();
+        }
+
         // Saves a file (CSV, backup) sent by the web page into the phone's Downloads folder
         @JavascriptInterface
         public void saveFile(final String name, final String mime, final String base64) {

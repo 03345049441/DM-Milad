@@ -6151,7 +6151,8 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
       const allFundItems = [], memberOptionsMap = new Map();
       let codeSnap = { forEach: () => {} };
       try { codeSnap = await getDocs(collection(db, "member_codes")); } catch (e) {}
-      codeSnap.forEach((d) => { const c = d.data(); const k = "code:" + d.id; memberNamesMap[k] = c.nameUr || d.id; memberOptionsMap.set(k, { phone: k, name: c.nameUr || d.id }); });
+      const codeOptions = new Map();
+      codeSnap.forEach((d) => { const c = d.data(); const k = "code:" + d.id; memberNamesMap[k] = c.nameUr || d.id; codeOptions.set(k, { phone: k, name: c.nameUr || d.id }); });
       allMembers.forEach((m) => { if (m.phone) memberOptionsMap.set(m.phone, { phone: m.phone, name: m.name || m.phone }); });
       fundsSnap.forEach((d) => {
         const norm = window.normalizeFundRecord({ id: d.id, ...d.data() });
@@ -6160,6 +6161,9 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
         allFundItems.push({ ...norm, memberPhone: mKey, memberName: mName, amount: amt });
       });
       allFundItems.sort((a, b) => window.dateSortValue(b) - window.dateSortValue(a));
+      // a code is shown in the member list only when fund records really use it (not every saved code)
+      const usedKeys = new Set(allFundItems.map((x) => x.memberPhone));
+      codeOptions.forEach((opt, k) => { if (usedKeys.has(k)) memberOptionsMap.set(k, opt); });
       cachedFundItems = allFundItems; cachedFundMemberOptions = Array.from(memberOptionsMap.values());
       const activeSubTab = window.appState.activeFundsMembersTab;
       const ur = window.appState.lang !== "en";

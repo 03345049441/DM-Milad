@@ -6782,6 +6782,17 @@ function buildLedgerExpenseReportFragment(wrap, title, sig) {
         if (!silent) area.innerHTML = `<div class='item-box'>${err && err.message ? err.message : "Error loading section."}</div>`;
       }
     };
+    // ---- window waiting logo: shown only when opening a window takes longer than 0.3 s ----
+    const __rawSelectSection = window.appState.handlers.selectSection;
+    window.appState.handlers.selectSection = async (sectionKey, opts = {}) => {
+      const showTimer = opts && opts.silent ? null : setTimeout(() => mwShow(8000), 300);
+      try {
+        return await __rawSelectSection(sectionKey, opts);
+      } finally {
+        if (showTimer) clearTimeout(showTimer);
+        mwHide();
+      }
+    };
     window.appState.handlers.loginUser = async (phone, password, selectedDocId = "") => {
       const l = window.appState.lang;
       if (!db) return window.showAuthMsg(l === "en" ? "Database not connected." : "ڈیٹا بیس کنیکٹ نہیں ہے۔", "error");

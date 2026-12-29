@@ -4696,7 +4696,7 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
         + "<div " + lab + ">" + L.year + '</div><select id="arYear" ' + inp + ">" + years.map((y) => '<option value="' + y + '"' + (String(y) === year ? " selected" : "") + ">" + y + "</option>").join("") + "</select>"
         + "<div " + lab + ">" + L.open + '</div><input id="arOpening" type="number" inputmode="numeric" ' + inp + " />"
         + "<div " + lab + ">" + L.other + '</div><textarea id="arOther" rows="5" ' + inp + "></textarea>"
-                        + '<div style="display:flex;gap:8px;align-items:center;"><button type="button" id="arMake" class="btn btn-primary" style="flex:1;">' + L.make + "</button>" + window.logoBtnHtml("annual") + "</div>"
+                        + '<div style="display:flex;gap:8px;align-items:center;"><button type="button" id="arMake" class="btn btn-primary" style="flex:1;">' + L.make + '</button><button type="button" id="arJpg" class="btn btn-secondary" style="flex:0 0 auto;">JPG</button>' + window.logoBtnHtml("annual") + "</div>"
         + '<div id="arStatus" style="margin-top:12px; font-size:14px; font-weight:600; min-height:20px;"></div><div style="font-size:12px; color:var(--text-muted); margin-top:10px;">' + L.note + '</div><div style="font-size:11px; color:#94a3b8; margin-top:6px;">v55</div></div>';
       const fill = () => {
         const yc = (cfg.years && cfg.years[year]) || {};
@@ -4722,6 +4722,19 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
       const T = ur
         ? { saving: "محفوظ ہو رہا ہے...", saved: "محفوظ ہو گیا", slow: "انٹرنیٹ سست ہے، محفوظ ہونے میں دیر ہو رہی ہے", loading: "ڈیٹا لایا جا رہا ہے...", building: "رپورٹ بنائی جا رہی ہے...", opening: "پرنٹ سکرین کھل رہی ہے...", err: "مسئلہ: " }
         : { saving: "Saving...", saved: "Saved", slow: "Internet is slow, saving is taking time", loading: "Loading data...", building: "Building the report...", opening: "Opening the print screen...", err: "Problem: " };
+      el("arJpg").addEventListener("click", async () => {
+        const btn = el("arJpg");
+        btn.disabled = true;
+        try {
+          const f = readForm();
+          const data = await withTimeout(gatherAnnualData(year, true, f), 30000);
+          const html = await buildAnnualReportHtml(data, f);
+          await saveAnnualJpg(html, "milad-annual-" + year, window.isPdfLogoOn("annual"));
+        } catch (e) {
+          status((e && e.message) ? e.message : String(e), true);
+        }
+        btn.disabled = false;
+      });
       el("arMake").addEventListener("click", async () => {
         const btn = el("arMake");
         btn.disabled = true;
@@ -6256,9 +6269,66 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
         document.head.appendChild(s);
       });
     }
-    // Table -> JPG pages: same layout as the PDF. Each A4 page is saved as its own picture.
-    // Rows are never cut in half, the table heading repeats at the top of the next pages,
-    // and the logo appears on each page when the PDF has it.
+    // ---- JPG helpers: one picture per A4 page ----
+    async function deliverJpgFiles(files) {
+      const bridge = window.AndroidBridge;
+      for (const f of files) {
+        if (bridge && typeof bridge.saveImage === "function") {
+          const base64 = await new Promise((res, rej) => {
+            const fr = new FileReader();
+            fr.onload = () => res(String(fr.result).split(",")[1] || "");
+            fr.onerror = () => rej(new Error("read failed"));
+            fr.readAsDataURL(f.blob);
+          });
+          bridge.saveImage(f.name, base64);
+        } else {
+          triggerDownload(f.blob, f.name);
+        }
+        await new Promise((r) => setTimeout(r, 400));
+      }
+    }
+    async function saveJpgFiles(canvases, baseName, logoOn) {
+      const PAGE_W = 794, PAGE_H = 1123, SCALE = 2;
+      let logoImg = null;
+      if (logoOn) {
+        logoImg = await new Promise((res) => {
+          const im = new Image();
+          im.onload = () => res(im); im.onerror = () => res(null);
+          im.src = window.CREDIT_IMG_SRC || "credit_logo.jpg";
+        });
+      }
+      const stamp = new Date().toISOString().slice(0, 10);
+      const files = [];
+      for (let i = 0; i < canvases.length; i++) {
+        const page = document.createElement("canvas");
+        page.width = PAGE_W * SCALE; page.height = PAGE_H * SCALE;
+        const ctx = page.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, page.width, page.height);
+        ctx.drawImage(canvases[i], 0, 0, page.width, page.height);
+        if (logoImg) {
+          const w = 0.267 * page.width, lh = w * logoImg.height / logoImg.width;
+          ctx.globalAlpha = 0.133;
+          [0.22, 0.5, 0.78].forEach((f) => ctx.drawImage(logoImg, (page.width - w) / 2, f * page.height - lh / 2, w, lh));
+          ctx.globalAlpha = 1;
+        }
+        const blob = await new Promise((res, rej) => page.toBlob((b) => (b ? res(b) : rej(new Error("no image"))), "image/jpeg", 0.92));
+        files.push({ name: baseName + "-" + stamp + "-p" + (i + 1) + ".jpg", blob });
+      }
+      await deliverJpgFiles(files);
+    }
+    function makeLayoutFrame(html) {
+      const frame = document.createElement("iframe");
+      frame.setAttribute("aria-hidden", "true");
+      frame.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;background:#ffffff;";
+      document.body.appendChild(frame);
+      return new Promise((res) => {
+        frame.onload = () => setTimeout(() => res(frame), 500);
+        frame.srcdoc = html;
+      });
+    }
+
+    // Table -> JPG: same layout as the PDF. Each page holds whole rows only,
+    // the heading repeats on the next pages, and the logo is drawn on each page when the PDF has it.
     async function saveTableJpg(wrap) {
       const ur = window.appState.lang !== "en";
       const PAGE_W = 794, PAGE_H = 1123, MARGIN = 36, SCALE = 2;
@@ -6269,101 +6339,79 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
         if (!html) throw new Error("layout not ready");
         const logoOn = /class="pdf-credit"/.test(html);
         const h2c = await loadHtml2Canvas();
-        frame = document.createElement("iframe");
-        frame.setAttribute("aria-hidden", "true");
-        frame.style.cssText = "position:fixed;left:-10000px;top:0;width:" + PAGE_W + "px;height:" + PAGE_H + "px;border:0;background:#ffffff;";
-        document.body.appendChild(frame);
-        await new Promise((res) => { frame.onload = res; frame.srcdoc = html; });
-        await new Promise((r) => setTimeout(r, 500));
+        frame = await makeLayoutFrame(html);
         const doc = frame.contentDocument;
         doc.querySelectorAll(".pdf-credit").forEach((n) => n.remove());
-        const H = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
-        frame.style.height = H + "px";
-
+        frame.style.height = PAGE_H + "px";
+        const table = doc.querySelector("table");
+        if (!table) throw new Error("no table");
+        const CH = PAGE_H - 2 * MARGIN;
         const bodyTop = doc.body.getBoundingClientRect().top;
-        const rel = (el) => { const r = el.getBoundingClientRect(); return { top: r.top - bodyTop, bottom: r.bottom - bodyTop }; };
-        const bodyH = Math.max(H - bodyTop, doc.body.scrollHeight);
-
-        // where each page starts and ends (cuts only between rows)
-        const contentH = PAGE_H - 2 * MARGIN;
-        const thead = doc.querySelector("thead");
-        const headRect = thead ? rel(thead) : null;
-        const headH = headRect ? headRect.bottom - headRect.top : 0;
-        const nextLimit = contentH - (headH ? headH + 8 : 0);
-        const rows = Array.from(doc.querySelectorAll("tr")).filter((tr) => !tr.closest("thead")).map(rel);
-        const segs = [];
-        let from = 0, limit = contentH, lastBottom = 0;
-        rows.forEach((r) => {
-          if (r.bottom - from > limit && r.top > from) {
-            segs.push({ from, to: lastBottom });
-            from = r.top; limit = nextLimit;
-          }
-          lastBottom = Math.max(lastBottom, r.bottom);
-        });
-        // whatever comes after the last row (footer, signature) goes on the last page(s)
-        let rest = bodyH;
-        while (rest - from > limit) {
-          const cut = from + limit;
-          segs.push({ from, to: cut });
-          from = cut; limit = nextLimit;
-        }
-        segs.push({ from, to: Math.max(from + 1, rest) });
-
-        // helpers
-        const capture = (y, hgt) => h2c(doc.body, { x: 0, y, width: PAGE_W, height: hgt, windowWidth: PAGE_W, windowHeight: H, scale: SCALE, backgroundColor: "#ffffff", useCORS: true, logging: false });
-        let headCanvas = null;
-        if (headRect && headH > 0) headCanvas = await capture(headRect.top, headH);
-
-        let logoImg = null;
-        if (logoOn) {
-          logoImg = await new Promise((res) => {
-            const im = new Image();
-            im.onload = () => res(im); im.onerror = () => res(null);
-            im.src = window.CREDIT_IMG_SRC || "credit_logo.jpg";
+        const tableRect = table.getBoundingClientRect();
+        const topH = Math.max(0, tableRect.top - bodyTop);
+        const afterH = Math.max(0, doc.body.getBoundingClientRect().bottom - tableRect.bottom);
+        // blocks before and after the table (titles, signatures) are shown on the first / last page only
+        const before = [], after = [];
+        let node = table;
+        while (node && node.parentElement && node !== doc.body) {
+          const parent = node.parentElement;
+          Array.from(parent.children).forEach((c) => {
+            if (c === node) return;
+            if (node.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_PRECEDING) before.push(c);
+            else after.push(c);
           });
+          node = parent;
         }
+        const headRows = Array.from(table.tBodies).length ? Array.from(table.tHead ? table.tHead.rows : []) : [];
+        const headH = headRows.reduce((sum, r) => sum + r.getBoundingClientRect().height, 0);
+        const bodyRows = Array.from(table.tBodies).flatMap((tb) => Array.from(tb.rows));
+        const rh = (r) => r.getBoundingClientRect().height;
+        // split rows into pages by real heights
+        const pages = [];
+        let idx = 0;
+        while (idx < bodyRows.length) {
+          const avail = CH - headH - (pages.length === 0 ? topH : 0);
+          let sum = 0; const start = idx;
+          while (idx < bodyRows.length && sum + rh(bodyRows[idx]) <= avail) { sum += rh(bodyRows[idx]); idx++; }
+          if (idx === start) { sum = rh(bodyRows[idx]); idx++; }
+          pages.push({ start, end: idx, sum });
+        }
+        if (pages.length === 0) pages.push({ start: 0, end: 0, sum: 0 });
+        const lastAvail = CH - headH - (pages.length === 1 ? topH : 0);
+        if (pages[pages.length - 1].sum + afterH > lastAvail) pages.push({ start: bodyRows.length, end: bodyRows.length, sum: 0 });
 
-        const stamp = new Date().toISOString().slice(0, 10);
-        const files = [];
-        for (let i = 0; i < segs.length; i++) {
-          const sg = segs[i];
-          const hgt = Math.max(1, Math.ceil(sg.to - sg.from));
-          const body = await capture(sg.from, hgt);
-          const page = document.createElement("canvas");
-          page.width = PAGE_W * SCALE; page.height = PAGE_H * SCALE;
-          const ctx = page.getContext("2d");
-          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, page.width, page.height);
-          let y = MARGIN * SCALE;
-          if (i > 0 && headCanvas) { ctx.drawImage(headCanvas, 0, y); y += headCanvas.height + 8 * SCALE; }
-          ctx.drawImage(body, 0, y);
-          if (logoImg) {
-            const w = 0.267 * page.width, lh = w * logoImg.height / logoImg.width;
-            ctx.globalAlpha = 0.133;
-            [0.22, 0.5, 0.78].forEach((f) => ctx.drawImage(logoImg, (page.width - w) / 2, f * page.height - lh / 2, w, lh));
-            ctx.globalAlpha = 1;
-          }
-          const blob = await new Promise((res, rej) => page.toBlob((b) => (b ? res(b) : rej(new Error("no image"))), "image/jpeg", 0.92));
-          files.push({ name: "milad-table-" + stamp + "-p" + (i + 1) + ".jpg", blob });
+        const canvases = [];
+        for (let p = 0; p < pages.length; p++) {
+          const isFirst = p === 0, isLast = p === pages.length - 1;
+          before.forEach((c) => { c.style.display = isFirst ? "" : "none"; });
+          after.forEach((c) => { c.style.display = isLast ? "" : "none"; });
+          bodyRows.forEach((r, i) => { r.style.display = (i >= pages[p].start && i < pages[p].end) ? "" : "none"; });
+          const canvas = await h2c(doc.body, { x: 0, y: 0, width: PAGE_W, height: PAGE_H, windowWidth: PAGE_W, windowHeight: PAGE_H, scale: SCALE, backgroundColor: "#ffffff", useCORS: true, logging: false });
+          canvases.push(canvas);
         }
-
-        const bridge = window.AndroidBridge;
-        for (const f of files) {
-          if (bridge && typeof bridge.saveImage === "function") {
-            const base64 = await new Promise((res, rej) => {
-              const fr = new FileReader();
-              fr.onload = () => res(String(fr.result).split(",")[1] || "");
-              fr.onerror = () => rej(new Error("read failed"));
-              fr.readAsDataURL(f.blob);
-            });
-            bridge.saveImage(f.name, base64);
-            await new Promise((r) => setTimeout(r, 400));
-          } else {
-            triggerDownload(f.blob, f.name);
-            await new Promise((r) => setTimeout(r, 400));
-          }
-        }
+        await saveJpgFiles(canvases, "milad-table", logoOn);
       } catch (e) {
         window.alert((ur ? "تصویر نہیں بن سکی: " : "Could not create image: ") + (e && e.message ? e.message : e));
+      } finally {
+        if (frame) frame.remove();
+      }
+    }
+
+    // Annual report -> JPG: each report page (.page) is saved as its own picture
+    async function saveAnnualJpg(html, baseName, logoOn) {
+      let frame = null;
+      try {
+        const h2c = await loadHtml2Canvas();
+        frame = await makeLayoutFrame(html);
+        const doc = frame.contentDocument;
+        doc.querySelectorAll(".pdf-credit").forEach((n) => n.remove());
+        const pageEls = Array.from(doc.querySelectorAll(".page"));
+        const targets = pageEls.length ? pageEls : [doc.body];
+        const canvases = [];
+        for (const el of targets) {
+          canvases.push(await h2c(el, { scale: 2, backgroundColor: "#ffffff", windowWidth: 794, useCORS: true, logging: false }));
+        }
+        await saveJpgFiles(canvases, baseName, logoOn);
       } finally {
         if (frame) frame.remove();
       }
@@ -6596,7 +6644,8 @@ function buildLedgerExpenseReportFragment(wrap, title, sig) {
       let totalSum = 0;
       if (amtIdx >= 0) tbl.querySelectorAll("tbody tr").forEach((tr) => { const c = tr.cells[amtIdx]; if (c) { const n = parseFloat(String(c.textContent || "").replace(/[^0-9.\-]/g, "")); if (!isNaN(n)) totalSum += n; } });
       const memberHead = isMemberView ? '<div style="font-weight:700;font-size:18px;color:#1e3a8a;margin:0 0 4px;">' + esc(selLabel) + '</div><div style="font-weight:700;font-size:15px;color:#1e3a8a;margin:0 0 8px;">' + (ur ? "مجموعی فنڈ: " : "Total fund: ") + totalSum.toLocaleString() + '</div>' : "";
-      const html = '<html dir="' + (ur ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:sans-serif;padding:12px;color:#000}h2{font-size:15px;margin:0 0 10px;text-align:left;color:#1e3a8a}thead{display:table-header-group}tr,td,th{page-break-inside:auto}td,th{padding:3px 4px !important;line-height:1.25 !important}table{width:100%;border-collapse:collapse;font-size:12px}thead th{background:#14532d;color:#fff;border-color:#fff !important}tbody tr:nth-child(odd) td{background:#f0fdf4}tbody tr:nth-child(even) td{background:#fefce8}tfoot td{background:#fde68a;font-weight:700;color:#422006}</style></head><body>' + nameLine + (isMemberView ? memberHead : '<h2>' + esc(title) + '</h2>') + tbl.outerHTML + '</body></html>';
+      const memberSig = await loadSignerForPrint();
+      const html = '<html dir="' + (ur ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:sans-serif;padding:12px;color:#000}h2{font-size:15px;margin:0 0 10px;text-align:left;color:#1e3a8a}thead{display:table-header-group}tr,td,th{page-break-inside:auto}td,th{padding:3px 4px !important;line-height:1.25 !important}table{width:100%;border-collapse:collapse;font-size:12px}thead th{background:#14532d;color:#fff;border-color:#fff !important}tbody tr:nth-child(odd) td{background:#f0fdf4}tbody tr:nth-child(even) td{background:#fefce8}tfoot td{background:#fde68a;font-weight:700;color:#422006}.lx-foot-img{display:block;width:100%;margin-top:14px;padding-top:6px}</style></head><body>' + nameLine + (isMemberView ? memberHead : '<h2>' + esc(title) + '</h2>') + tbl.outerHTML + buildLedgerFooterHtml(wrap, memberSig) + '</body></html>';
       window.printHtmlCredit(b, "milad-table-" + new Date().toISOString().slice(0, 10), html, logoOn, true);
     }
     function addTableTools() {

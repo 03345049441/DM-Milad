@@ -6109,7 +6109,17 @@ window.__toDataUrl("annual_banner.png").then(function (d) { ANNUAL_LOGO = d; }).
       });
     }
 
-    async function renderFundsAndMembersDetails(area, { silent = false } = {}) {
+    // ---- tabs inside Members Detail (Funds Details, Registered Members, Back) show the waiting logo while they load ----
+async function renderFundsAndMembersDetails(area, opts = {}) {
+  const showTimer = setTimeout(() => mwShow(8000), 300);
+  try {
+    return await renderFundsAndMembersDetailsRaw(area, opts);
+  } finally {
+    clearTimeout(showTimer);
+    mwHide();
+  }
+}
+async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
       const editPanelOpen = Boolean(el("fundEditPanel") && el("fundEditPanel").style.display !== "none");
       const confirmOpen = Boolean(area && area.querySelector(".confirm-inline-box"));
       if (silent && (editPanelOpen || confirmOpen)) return;

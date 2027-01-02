@@ -6271,7 +6271,8 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
       // every member who is in the committee or has a fund entry in this year
       const phoneSet = new Set(committeePhones);
       fundItems.forEach((x) => { if (x.memberPhone && inYear(x)) phoneSet.add(x.memberPhone); });
-      const phones = Array.from(phoneSet).sort((a, b) => (committeePhones.has(b) - committeePhones.has(a)) || nameOf(a).localeCompare(nameOf(b), "ur"));
+      const monthlyOn = (p) => { const mm = members.find((x) => x.phone === p); return !!mm && mm.monthlyFund !== false; };
+      const phones = Array.from(phoneSet).filter(monthlyOn).sort((a, b) => (committeePhones.has(b) - committeePhones.has(a)) || nameOf(a).localeCompare(nameOf(b), "ur"));
 
       const grid = new Map();   // monthly entries
       const gridY = new Map();  // yearly entries (shown under their month)
@@ -6308,9 +6309,9 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
       const fmt = (v) => { const r = Math.round(v); return r ? r.toLocaleString("en-US") : ""; };
       const cellOf = (p, k) => {
         const m = grid.get(p)[k], y = gridY.get(p)[k];
-        return `<td>${fmt(m + y)}${y ? `<span class="yf">سالانہ: ${fmt(y)}</span>` : ""}</td>`;
+        return `<td>${fmt(m + y)}${y ? `<span class="yf">سالانہ</span>` : ""}</td>`;
       };
-      const head = `<tr><th>سالانہ ٹوٹل</th>${order.map((k) => `<th>${MN[k]}</th>`).join("")}<th>ارکین کمیٹی</th><th>نمبر شمار</th></tr>`;
+      const head = `<tr><th>سالانہ ٹوٹل</th>${order.map((k) => `<th>${MN[k]}</th>`).join("")}<th>اراکین کمیٹی</th><th>نمبر شمار</th></tr>`;
       const rowsHtml = phones.map((p, i) => {
         const tot = MN.reduce((a, _, k) => a + grid.get(p)[k] + gridY.get(p)[k], 0);
         return `<tr><td class="yr">${fmt(tot)}</td>${order.map((k) => cellOf(p, k)).join("")}<td class="nm">${esc(nameOf(p))}</td><td>${i + 1}</td></tr>`;
@@ -6320,13 +6321,13 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
       const totRow = `<tr class="tot"><td>${fmt(grand)}</td>${order.map((k) => `<td>${fmt(colTot[k])}</td>`).join("")}<td>ماہانہ ٹوٹل</td><td></td></tr>`;
       const table = `<table><thead>${head}</thead><tbody>${rowsHtml}${totRow}</tbody></table>`;
       const title = "ماہانہ فنڈ کولیکشن " + year;
-      const docHtml = `<html dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=1123"><style>@page{size:A4 landscape;margin:5mm}html{width:1123px}${MF_CSS}#mfWrap{width:100%}#mfWrap table{width:100%;table-layout:fixed;font-size:17px}#mfWrap td,#mfWrap th{padding:10px 4px;white-space:normal;overflow:hidden}#mfWrap td:nth-child(1),#mfWrap th:nth-child(1){width:120px}#mfWrap td:nth-child(14),#mfWrap th:nth-child(14){width:190px}#mfWrap td:nth-child(15),#mfWrap th:nth-child(15){width:60px}body{width:1123px;box-sizing:border-box;margin:0;font-family:sans-serif;padding:6px;color:#000}h2{text-align:center;color:#1e3a8a;font-size:20px;margin:0 0 8px}</style></head><body><h2>${esc(title)} <small style="font-size:10px;color:#6b7280;">monthly-fit-7</small></h2><div id="mfWrap">${table}</div>${MF_FIT_SCRIPT}</body></html>`;
+      const docHtml = `<html dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=1123"><style>@page{size:A4 landscape;margin:5mm}html{width:1123px}${MF_CSS}#mfWrap{width:100%}#mfWrap table{width:100%;table-layout:fixed;font-size:17px}#mfWrap td,#mfWrap th{padding:10px 4px;white-space:normal;overflow:hidden}#mfWrap td:nth-child(1),#mfWrap th:nth-child(1){width:120px}#mfWrap td:nth-child(14),#mfWrap th:nth-child(14){width:190px}#mfWrap td:nth-child(15),#mfWrap th:nth-child(15){width:60px}body{width:1123px;box-sizing:border-box;margin:0;font-family:sans-serif;padding:6px;color:#000}h2{text-align:center;color:#1e3a8a;font-size:20px;margin:0 0 8px}</style></head><body><h2>${esc(title)} <small style="font-size:10px;color:#6b7280;">monthly-fit-8</small></h2><div id="mfWrap">${table}</div>${MF_FIT_SCRIPT}</body></html>`;
       window.appState.monthlyFundDoc = { html: docHtml, year };
 
       const yearBtns = yearList.map((y) => `<button type="button" class="btn btn-sm ${y === year ? "btn-primary" : "btn-secondary"}" data-my="${esc(y)}">${esc(y)}</button>`).join(" ");
-      box.innerHTML = `<style>${MF_CSS}</style><div style="font-size:11px;color:#6b7280;margin-bottom:8px;">نسخہ: monthly-fit-7</div>`
+      box.innerHTML = `<style>${MF_CSS}</style><div style="font-size:11px;color:#6b7280;margin-bottom:8px;">نسخہ: monthly-fit-8</div>`
         + `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${yearBtns}</div>`
-        + `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;"><button type="button" id="mfPdf" class="btn btn-sm btn-primary">PDF</button><button type="button" id="mfJpg" class="btn btn-sm btn-secondary">JPG</button></div>`
+        + `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;"><button type="button" id="mfPdf" class="btn btn-sm btn-primary">PDF</button><button type="button" id="mfJpg" class="btn btn-sm btn-secondary">JPG</button>${window.logoBtnHtml("monthly")}</div>`
         + `<div id="mfWrap" style="overflow-x:auto; border:1px solid #cbd5e1; border-radius:10px; background:#fff;">${table}</div>`;
 
       box.querySelectorAll("[data-my]").forEach((b) => b.addEventListener("click", () => {
@@ -6334,17 +6335,19 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
         renderMonthlyFund(area, members, fundItems, ur);
       }));
       box.querySelector("#mfPdf").addEventListener("click", () => {
+        const baseHtml = window.appState.monthlyFundDoc.html;
+        const outHtml = window.isPdfLogoOn("monthly") ? window.withPdfCredit(baseHtml, true) : baseHtml;
         const hasLandscape = !!(window.AndroidBridge && typeof window.AndroidBridge.printHtmlLandscape === "function");
         const b = hasLandscape ? window.AndroidBridge
           : (window.AndroidBridge && typeof window.AndroidBridge.printHtml === "function") ? window.AndroidBridge
           : { printHtml: (name, out) => { const w = window.open("", "_blank"); if (!w) return; w.document.write(out); w.document.close(); setTimeout(() => w.print(), 800); } };
-        if (hasLandscape) b.printHtmlLandscape("milad-monthly-" + year, docHtml); else b.printHtml("milad-monthly-" + year, docHtml);
+        if (hasLandscape) b.printHtmlLandscape("milad-monthly-" + year, outHtml); else b.printHtml("milad-monthly-" + year, outHtml);
       });
-      box.querySelector("#mfJpg").addEventListener("click", () => saveMonthlyJpg(docHtml, year, true));
+      box.querySelector("#mfJpg").addEventListener("click", () => saveMonthlyJpg(window.appState.monthlyFundDoc.html, year, true, window.isPdfLogoOn("monthly")));
     }
 
     // Monthly fund table -> one JPG (the whole table, as wide as it is)
-    async function saveMonthlyJpg(html, year, ur) {
+    async function saveMonthlyJpg(html, year, ur, logoOn = false) {
       jpgNotice(ur ? "تصویر ڈاؤن لوڈ ہو رہی ہے..." : "Downloading image...");
       let frame = null;
       try {
@@ -6367,6 +6370,15 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
         const pctx = page.getContext("2d");
         pctx.fillStyle = "#ffffff"; pctx.fillRect(0, 0, PW, PH);
         pctx.drawImage(canvas, M, M, canvas.width * fit, canvas.height * fit);
+        if (logoOn) {
+          const logoImg = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = window.CREDIT_IMG_SRC || "credit_logo.jpg"; });
+          if (logoImg) {
+            const lw = 0.267 * PW, lh = lw * logoImg.height / logoImg.width;
+            pctx.globalAlpha = 0.133;
+            [0.22, 0.5, 0.78].forEach((f) => pctx.drawImage(logoImg, (PW - lw) / 2, f * PH - lh / 2, lw, lh));
+            pctx.globalAlpha = 1;
+          }
+        }
         const blob = await new Promise((res, rej) => page.toBlob((b) => (b ? res(b) : rej(new Error("no image"))), "image/jpeg", 0.92));
         const stamp = new Date().toISOString().slice(0, 10);
         await deliverJpgFiles([{ name: "milad-monthly-" + year + "-" + stamp + ".jpg", blob }]);

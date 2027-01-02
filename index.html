@@ -6245,7 +6245,7 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
       const yearOfYearly = (x) => String(x.fundYear || ((window.fundPeriodsOf(x)[0] || {}).year) || "");
       const years = new Set([String(new Date().getFullYear())]);
       fundItems.forEach((x) => {
-        if (isYearlyRec(x)) { const y = yearOfYearly(x); if (y) years.add(y); }
+        if (isYearlyRec(x)) { const y = yearOfYearly(x) || (function () { const m = [x.purposeEn, x.purposeUr, x.purpose, x.date, x.dateStr, x.fundDate, x.entryDate].filter((v) => typeof v === "string").join(" ").match(/(20\d{2})/); return m ? m[1] : ""; })(); if (y) years.add(y); }
         window.fundPeriodsOf(x).forEach((p) => { if (p.year) years.add(String(p.year)); });
       });
       const yearList = Array.from(years).sort();
@@ -6254,7 +6254,15 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
       window.appState.monthlyFundYear = year;
 
       const isMonthlyRec = (x) => !isYearlyRec(x) && /monthly|ماہانہ/i.test([x.purposeEn, x.purposeUr, x.purpose].filter(Boolean).join(" "));
-      const inYear = (x) => window.fundPeriodsOf(x).some((p) => String(p.year) === year);
+      // the year of an entry: from its saved year, else from a 4-digit year in its text or its date
+      const yearInEntry = (x) => {
+        const periodYears = window.fundPeriodsOf(x).map((p) => String(p.year)).filter(Boolean);
+        if (periodYears.length) return periodYears;
+        const txt = [x.purposeEn, x.purposeUr, x.purpose, x.date, x.dateStr, x.fundDate, x.entryDate].filter((v) => typeof v === "string" || typeof v === "number").join(" ");
+        const m = txt.match(/(20\d{2})/);
+        return m ? [m[1]] : [];
+      };
+      const inYear = (x) => yearInEntry(x).includes(year);
       const isCommittee = (m) => m.role === "management" && m.status !== "pending_approval" && m.status !== "rejected" && m.monthlyFund !== false;
       const committeePhones = new Set(members.filter(isCommittee).map((m) => m.phone));
       const names = (typeof memberNamesMap !== "undefined" && memberNamesMap) ? memberNamesMap : {};
@@ -6312,11 +6320,11 @@ async function renderFundsAndMembersDetailsRaw(area, { silent = false } = {}) {
       const totRow = `<tr class="tot"><td>${fmt(grand)}</td>${order.map((k) => `<td>${fmt(colTot[k])}</td>`).join("")}<td>ماہانہ ٹوٹل</td><td></td></tr>`;
       const table = `<table><thead>${head}</thead><tbody>${rowsHtml}${totRow}</tbody></table>`;
       const title = "ماہانہ فنڈ کولیکشن " + year;
-      const docHtml = `<html dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=1123"><style>@page{size:A4 landscape;margin:5mm}html{width:1123px}${MF_CSS}#mfWrap{width:100%}#mfWrap table{width:100%;table-layout:fixed;font-size:17px}#mfWrap td,#mfWrap th{padding:10px 4px;white-space:normal;overflow:hidden}#mfWrap td:nth-child(1),#mfWrap th:nth-child(1){width:120px}#mfWrap td:nth-child(14),#mfWrap th:nth-child(14){width:190px}#mfWrap td:nth-child(15),#mfWrap th:nth-child(15){width:60px}body{width:1123px;box-sizing:border-box;margin:0;font-family:sans-serif;padding:6px;color:#000}h2{text-align:center;color:#1e3a8a;font-size:20px;margin:0 0 8px}</style></head><body><h2>${esc(title)} <small style="font-size:10px;color:#6b7280;">monthly-fit-6</small></h2><div id="mfWrap">${table}</div>${MF_FIT_SCRIPT}</body></html>`;
+      const docHtml = `<html dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=1123"><style>@page{size:A4 landscape;margin:5mm}html{width:1123px}${MF_CSS}#mfWrap{width:100%}#mfWrap table{width:100%;table-layout:fixed;font-size:17px}#mfWrap td,#mfWrap th{padding:10px 4px;white-space:normal;overflow:hidden}#mfWrap td:nth-child(1),#mfWrap th:nth-child(1){width:120px}#mfWrap td:nth-child(14),#mfWrap th:nth-child(14){width:190px}#mfWrap td:nth-child(15),#mfWrap th:nth-child(15){width:60px}body{width:1123px;box-sizing:border-box;margin:0;font-family:sans-serif;padding:6px;color:#000}h2{text-align:center;color:#1e3a8a;font-size:20px;margin:0 0 8px}</style></head><body><h2>${esc(title)} <small style="font-size:10px;color:#6b7280;">monthly-fit-7</small></h2><div id="mfWrap">${table}</div>${MF_FIT_SCRIPT}</body></html>`;
       window.appState.monthlyFundDoc = { html: docHtml, year };
 
       const yearBtns = yearList.map((y) => `<button type="button" class="btn btn-sm ${y === year ? "btn-primary" : "btn-secondary"}" data-my="${esc(y)}">${esc(y)}</button>`).join(" ");
-      box.innerHTML = `<style>${MF_CSS}</style><div style="font-size:11px;color:#6b7280;margin-bottom:8px;">نسخہ: monthly-fit-6</div>`
+      box.innerHTML = `<style>${MF_CSS}</style><div style="font-size:11px;color:#6b7280;margin-bottom:8px;">نسخہ: monthly-fit-7</div>`
         + `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${yearBtns}</div>`
         + `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;"><button type="button" id="mfPdf" class="btn btn-sm btn-primary">PDF</button><button type="button" id="mfJpg" class="btn btn-sm btn-secondary">JPG</button></div>`
         + `<div id="mfWrap" style="overflow-x:auto; border:1px solid #cbd5e1; border-radius:10px; background:#fff;">${table}</div>`;
